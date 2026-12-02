@@ -1,0 +1,17 @@
+{
+  "name": "Vocaland 單字小島",
+  "short_name": "Vocaland",
+  "description": "每學會一個英文單字，就在你的小島種下一棵樹。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8fe0ff",
+  "theme_color": "#5cc6f5",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

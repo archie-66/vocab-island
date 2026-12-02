@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="單字小島：每學會一個英文單字，就在你的小島種下一棵樹。間隔重複複習、每日新字、看海放鬆。">
-<meta name="theme-color" content="#7fd3e3">
-<meta property="og:title" content="單字小島">
+<meta name="theme-color" content="#5cc6f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vocaland">
+<meta name="application-name" content="Vocaland">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Vocaland 單字小島">
 <meta property="og:description" content="種一座屬於你的英文單字小島">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='22' fill='%23ffc93a' stroke='%23e0a800' stroke-width='3'/%3E%3Cpath d='M33 13q8-10 18-5q-8 8-18 5z' fill='%237bc96f'/%3E%3C/svg%3E">
-<title>單字小島</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Vocaland 單字小島</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -134,6 +142,11 @@ html.night .isname,html.night h2{color:#fff8dc}
 .mode b{font-size:18px}.mode span{font-size:13px;color:var(--mut);line-height:1.45}
 .mode em{font-style:normal;font-weight:900;font-size:13px;color:var(--greenD)}
 .areas{display:grid;gap:8px;margin-top:10px}
+.a2s{margin:6px 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:16px}
+.agrp{font-weight:800;font-size:13px;color:var(--mut,#8a7a68);margin:6px 2px 0}.dot.bk{color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+.ipa{font-family:'Lucida Sans Unicode','Arial Unicode MS',system-ui,sans-serif;color:#7a6a58;font-size:16px}.lvls{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.lvl{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e6f4ff;color:#2f78b5}.lvl.c{background:#fff3d6;color:#b07a10}
+.senses{display:flex;flex-direction:column;gap:4px;margin-top:6px}.dlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}.drow{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--panel2,#f6efe2);border:0;font:inherit;color:inherit;cursor:pointer}.drow span:not(.lvl){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6a5a48}
+
 .area{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:3px solid transparent;border-radius:20px;background:var(--panel2);padding:10px 12px;cursor:pointer;text-align:left}
 .area[aria-pressed=true]{border-color:var(--green);background:var(--okbg)}
 .area .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
@@ -341,6 +354,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 .tg{display:flex;gap:8px;flex-wrap:wrap}
 .tg button{border:3px solid var(--line);background:var(--panel);border-radius:14px;padding:6px 14px;font-weight:800;cursor:pointer;min-height:44px}
 .tg button[aria-pressed=true]{border-color:var(--green);background:var(--okbg)}
+.tg button.btn{border:0;border-radius:999px;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--greenD)}.tg button.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
 /* place bar, toast */
 #pb{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;max-width:620px;margin:0 auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 #toast{white-space:nowrap;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);background:var(--panel);color:var(--ink);font-weight:900;padding:10px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:96;transition:transform .3s;display:flex;align-items:center;gap:6px;max-width:92vw;visibility:hidden}
@@ -801,7 +815,7 @@ let S=DEF();
 try{const l=JSON.parse(localStorage.getItem('vocab-island'));if(l&&l.v)S=Object.assign(DEF(),l)}catch(e){}
 let DB=null,saveT=0,saving=false,again=false;
 const saveLocal=()=>{try{localStorage.setItem('vocab-island',JSON.stringify(S))}catch(e){}};
-function save(){S.upd=now();saveLocal();if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
+function save(){try{lexSweep()}catch(e){}S.upd=now();saveLocal();if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 async function flush(){if(!DB)return;if(saving){again=true;return}saving=true;
  try{await DB.set({state:JSON.stringify(S),upd:S.upd});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
  saving=false;if(again){again=false;flush()}}
@@ -830,8 +844,92 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
  return `<svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="106" rx="38" ry="5" opacity=".1"/><ellipse cx="60" cy="82" rx="40" ry="24" fill="#c8946a" stroke="#6b4f3a" stroke-width="3"/><circle cx="34" cy="32" r="7.5" fill="#c8946a" stroke="#6b4f3a" stroke-width="3"/><circle cx="86" cy="32" r="7.5" fill="#c8946a" stroke="#6b4f3a" stroke-width="3"/><rect x="26" y="26" width="68" height="58" rx="28" fill="#d6a57a" stroke="#6b4f3a" stroke-width="3"/><ellipse cx="60" cy="67" rx="20" ry="13" fill="#c08a5f"/><ellipse cx="54" cy="63" rx="2" ry="3" fill="#6b4f3a"/><ellipse cx="66" cy="63" rx="2" ry="3" fill="#6b4f3a"/>${eyesG}${mouth}<circle cx="36" cy="60" r="5" fill="#ff9db1" opacity=".6"/><circle cx="84" cy="60" r="5" fill="#ff9db1" opacity=".6"/><circle cx="60" cy="21" r="12" fill="#ffcf3f" stroke="#e0a800" stroke-width="2.5"/><path d="M61 9q6-8 14-4q-6 6-14 4z" fill="#7bc96f" stroke="#4e9a43" stroke-width="1.5"/><circle cx="56" cy="17" r="3" fill="#fff" opacity=".6"/></svg>`}
 
 /* ================= words ================= */
-const ALL=()=>BASE.concat(BANK.map(b=>S.bx&&S.bx[b.id]?Object.assign({},b,S.bx[b.id]):b),S.custom.map(c=>Object.assign({deck:'my'},c)));
-const byId=id=>ALL().find(w=>w.id===id);
+
+/* ================= 加到主畫面 ================= */
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});addEventListener('appinstalled',()=>{S.a2hs=2;save();toast('Vocaland 已經加到主畫面了！')});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ICON_URL='icon-192.png';
+function a2hsCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!isStandalone()}catch(e){return false}}
+function a2hsAsk(force){if(!a2hsCan()&&!force)return;if(!force&&(S.a2hs||!S.island))return;if(!$('shb').hidden||!$('ov').hidden){clearTimeout(a2hsAsk.t);a2hsAsk.t=setTimeout(()=>a2hsAsk(force),2500);return}
+ openSheet(`<div class="res" style="padding-top:0"><img src="${ICON_URL}" alt="" width="84" height="84" style="border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.15)" onerror="this.remove()"><h2 style="color:var(--ink);text-shadow:none;margin:6px 0 0">把 Vocaland 加到主畫面？</h2>
+ <p class="mut" style="margin:4px 0 10px">像 App 一樣一點就打開，不用再找網址，每天背單字更方便。</p>
+ <div class="tg" style="justify-content:center"><button class="btn" id="a2Yes">好，幫我加入</button><button class="btn w" id="a2No">之後再說</button></div></div>`);
+ $('a2No').onclick=()=>{S.a2hs=1;save();closeSheet()};$('a2Yes').onclick=a2hsDo}
+async function a2hsDo(){S.a2hs=1;save();
+ if(DIP){const e=DIP;DIP=null;closeSheet();try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){S.a2hs=2;save();toast('加好了！主畫面上會出現 Vocaland')}else toast('沒關係，之後可以在「設定」再加')}catch(err){a2hsSteps()}return}
+ a2hsSteps()}
+function a2hsSteps(){const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),share='<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5" stroke="#2f78b5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7h14v-7" stroke="#2f78b5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const steps=ios?[`點瀏覽器的「分享」按鈕 ${share}（Safari 在畫面下方或網址列旁）`,'往下滑，選「加入主畫面」','右上角按「新增」，Vocaland 就會出現在主畫面']
+  :/android/i.test(ua)?['點瀏覽器右上角的「⋮」選單','選「安裝應用程式」或「加到主畫面」','按「安裝」或「新增」']
+  :['點網址列右邊的「安裝」圖示，或瀏覽器的「⋮」選單','選「安裝 Vocaland」或「建立捷徑」','電腦桌面和開始選單就會有 Vocaland'];
+ openSheet(`<h3>${ios?'iPhone / iPad 這樣加：':'這樣加到主畫面：'}</h3><ol class="a2s">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${ios?'<p class="mut">iPhone 不允許網頁自己加到主畫面，所以要麻煩你點三下，加完之後就跟 App 一樣了。</p>':''}<div class="tg"><button class="btn s" id="a2Ok">知道了</button></div>`);$('a2Ok').onclick=closeSheet}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+/* ================= Vocaland 大字典 + 考試詞書 ================= */
+const DICT=(()=>{const bases=['./dict/','https://archie-66.github.io/vocab-island/dict/'];const cache={};
+ function get(name){if(!cache[name]){cache[name]=(async()=>{let err;for(const b of bases){try{const r=await fetch(b+name);if(r.ok)return await r.json()}catch(e){err=e}}throw err||new Error('offline')})();cache[name].catch(()=>{delete cache[name]})}return cache[name]}
+ const key=k=>(k.toLowerCase()+'_').slice(0,2).replace(/[^a-z]/g,'_');
+ const ent=r=>({w:r[0],ph:r[1],pos:r[2],zh:r[3],s:r[4]||[],x:r[5]||{},d:r[6]||[],t:r[7]||[],c:r[8]||0,r:r[9]||0});
+ async function find(w){const rows=await get('w_'+key(w)+'.json');const lw=w.toLowerCase(),r=rows.find(x=>x[0]===w)||rows.find(x=>x[0].toLowerCase()===lw);return r?ent(r):null}
+ return{get,key,ent,find}})();
+const BOOKS=[['zk','國中基礎','#81c784',1601],['gk','高中必備','#4fc3f7',2122],['cet4','大學四級','#ffb74d',3151],['cet6','大學六級','#ff8a65',3291],['toefl','托福 TOEFL','#9575cd',5529],['ielts','雅思 IELTS','#f06292',3309],['gre','GRE 進階','#5c6bc0',6947],['ky','研究所','#26a69a',2530]];
+const TAGN={zk:'國中',gk:'高中',cet4:'四級',cet6:'六級',toefl:'托福',ielts:'雅思',gre:'GRE',ky:'研究所'};
+const XN={p:'過去式',d:'過去分詞',i:'現在分詞','3':'第三人稱單數',r:'比較級',t:'最高級',s:'複數'};
+const BK={},BKIDX={};let bkLoading={};
+const isBook=d=>typeof d==='string'&&d.startsWith('bk_');
+const bookOf=d=>BOOKS.find(b=>'bk_'+b[0]===d);
+const lexW=w=>'x_'+w.toLowerCase().replace(/\s+/g,'_');
+function loadBook(code){if(BK[code])return Promise.resolve(BK[code]);if(bkLoading[code])return bkLoading[code];
+ bkLoading[code]=DICT.get('book_'+code+'.json').then(rows=>{const known=new Map(BASE.concat(BANK,S.custom.map(c=>Object.assign({deck:'my'},c))).map(w=>[w.w.toLowerCase(),w]));BK[code]=rows.map(r=>{const kn=known.get(r[0].toLowerCase());if(kn)return kn;const id=lexW(r[0]);const o=BKIDX[id]||{id,w:r[0],ph:r[1],pos:r[2],zh:r[3],ex:'',exZh:'',tip:'',deck:'bk_'+code};BKIDX[id]=o;return o});delete bkLoading[code];return BK[code]}).catch(e=>{delete bkLoading[code];throw e});return bkLoading[code]}
+function lexSweep(){S.lex=S.lex||{};const cust=new Set(S.custom.map(c=>c.id));for(const id in S.words){if(id.startsWith('x_')&&!S.lex[id]&&!cust.has(id)&&BKIDX[id]){const o=BKIDX[id];S.lex[id]={w:o.w,pos:o.pos,zh:o.zh,ph:o.ph,deck:o.deck}}}}
+function bookReady(){const b=bookOf(S.deck);if(!b)return;loadBook(b[0]).then(()=>{if(S.dp&&S.dp.fb&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;if(view==='learn')renderLearn();if(view==='home')renderHome()}).catch(()=>{})}
+
+/* search */
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+async function dictSearch(q){const ql=q.toLowerCase().trim();
+ if(/[㐀-鿿]/.test(q)){const idx=await DICT.get('idx.json');const out=[];for(const r of idx){if(r[1].includes(q)){out.push({w:r[0],zh:r[1],pos:r[2]});if(out.length>=40)break}}return{list:out}}
+ if(!/^[a-z][a-z\-' ]*$/i.test(ql))return{list:[]};
+ const rows=await DICT.get('w_'+DICT.key(ql)+'.json');let exact=null;const pre=[];
+ for(const r of rows){const lw=r[0].toLowerCase();if(lw===ql){if(!exact||r[0]===ql)exact=r}else if(lw.startsWith(ql))pre.push(r)}
+ pre.sort((a,b)=>(a[9]||9e9)-(b[9]||9e9));let base=null,sug=[];
+ const obscure=exact&&!(exact[7]&&exact[7].length)&&(exact[9]||9e9)>20000;
+ if(!exact||obscure){for(const [suf,rep] of [['ies','y'],['ied','y'],['ing',''],['ing','e'],['ed',''],['ed','e'],['es',''],['s',''],['er',''],['est',''],['ly','']]){if(ql.endsWith(suf)&&ql.length>suf.length+2){const cand=ql.slice(0,-suf.length)+rep;try{const e=await DICT.find(cand);if(e&&Object.values(e.x).includes(ql)){base=e;break}if(e&&!base&&suf.length>1)base=e}catch(e){}}}
+  if((!pre.length||obscure)&&(!base||obscure)){sug=rows.map(r=>[r,lev(ql,r[0].toLowerCase())]).filter(x=>x[1]<=2&&x[1]>0&&(x[0][7]&&x[0][7].length||(x[0][9]||9e9)<30000)).sort((a,b)=>a[1]-b[1]||(a[0][9]||9e9)-(b[0][9]||9e9)).slice(0,6).map(x=>DICT.ent(x[0]))}}
+ return{exact:exact?DICT.ent(exact):null,base,list:pre.slice(0,25).map(DICT.ent),sug}}
+const tagHTML=t=>(t||[]).filter(x=>TAGN[x]).map(x=>`<span class="lvl">${TAGN[x]}</span>`).join('');
+function entHTML(e,full){const have=ALL().find(w=>w.w.toLowerCase()===e.w.toLowerCase());
+ return `<div class="wrow"><h2 class="word" style="color:var(--ink);text-shadow:none;font-size:${full?36:30}px">${esc(e.w)}</h2><button class="spk" data-say="${esc(e.w)}" aria-label="發音">${spkI}</button></div>
+ ${e.ph?`<div class="ipa">/${esc(e.ph)}/</div>`:''}<div class="lvls">${tagHTML(e.t)}${e.c?`<span class="lvl c">常用度 ${'★'.repeat(e.c)}</span>`:''}</div>
+ <div class="senses">${e.s.map(([p,z])=>`<div class="sense"><span class="pos">${esc(p||e.pos||'—')}</span><span>${esc(z)}</span></div>`).join('')}</div>
+ ${e.d&&e.d.length?`<div class="mut en" style="margin-top:6px">${esc(e.d[0])}</div>`:''}
+ ${Object.keys(e.x).length?`<div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div>`:''}
+ <div class="tg" style="margin-top:10px">${have?`<button class="btn s" data-open="${esc(have.id)}">打開我的單字卡</button>`:`<button class="btn s" data-add="${esc(e.w)}">加入學習，種到島上</button>`}</div>`}
+function addFromDict(e,learnNow){const id=lexW(e.w);if(!S.custom.some(c=>c.id===id)&&!ALL().some(w=>w.id===id)){S.custom.push({id,w:e.w,pos:e.pos||(e.s[0]&&e.s[0][0])||'',zh:e.zh,ph:e.ph,ex:'',exZh:'',tip:''});S.ext[id]={senses:e.s.slice(1).map(([p,z])=>({pos:p,zh:z,en:''})),syn:[],ant:[],family:Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>({w:v,pos:XN[k],zh:''}))}}
+ save();sfx('plant');track('lookup');if(learnNow){closeSheet();startSession('ids',[id])}else{toast(`<b class="en">${esc(e.w)}</b> 加進「我的單字」了`);if(view==='book')renderBook()}}
+async function dictSheet(w){openSheet(`<div class="mut">查字典中…</div>`);try{const e=await DICT.find(w);if(!e){openSheet('<p>找不到這個字</p>');return}
+ openSheet(entHTML(e,true)+`<div class="tg"><button id="dsClose">關閉</button></div>`);$('dsClose').onclick=closeSheet;bindEnt($('sh'),e)}catch(err){openSheet('<p>要連上網路才能查大字典喔</p><div class="tg"><button id="dsClose">關閉</button></div>');$('dsClose').onclick=closeSheet}}
+function bindEnt(root,e){root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=lexW(e.w);addFromDict(e,false);b.outerHTML=`<button class="btn s" data-learn="${esc(id)}">現在就學</button>`;const l=root.querySelector('[data-learn]');if(l)l.onclick=()=>{closeSheet();startSession('ids',[id])}});
+ root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>wordSheet(b.dataset.open))}
+let dictQ='';
+function renderAICard(q){const el=$('aiCard');q=(q||'').trim();dictQ=q;const zh=/[㐀-鿿]/.test(q);
+ if(!q||(!zh&&q.length<2)){el.innerHTML='';return}
+ el.innerHTML='<div class="pn aic"><div class="mut">在 Vocaland 大字典（15 萬字）裡找…</div></div>';
+ dictSearch(q).then(res=>{if(dictQ!==q)return;let h='';
+  if(res.exact)h+=`<div class="pn aic dex1">${entHTML(res.exact,true)}</div>`;
+  if(res.base)h+=`<div class="pn aic"><div class="mut">「${esc(q)}」是這個字的變化形：</div>${entHTML(res.base)}</div>`;
+  if(res.sug&&res.sug.length)h+=`<div class="pn aic"><div>${res.exact?'':'找不到「<b class="en">'+esc(q)+'</b>」，'}你是不是要找：</div><div class="ws">${res.sug.map(e=>`<button data-q="${esc(e.w)}">${esc(e.w)}</button>`).join('')}</div></div>`;
+  if(res.list&&res.list.length)h+=`<div class="pn aic"><b>大字典裡${res.exact?'還有':'找到'}</b><div class="dlist">${res.list.map(e=>`<button class="drow" data-dw="${esc(e.w)}"><b class="en">${esc(e.w)}</b><span>${esc(e.pos||'')} ${esc(e.zh)}</span>${tagHTML((e.t||[]).slice(0,2))}</button>`).join('')}</div></div>`;
+  if(!h)h=`<div class="pn aic"><div>大字典裡也找不到「<b class="en">${esc(q)}</b>」</div><div class="tg"><button id="aiMan">自己新增</button></div></div>`;
+  el.innerHTML=h;el.querySelectorAll('.pn').forEach((pn,i)=>{const e=i===0&&res.exact?res.exact:res.base;if(e&&pn.querySelector('[data-add],[data-open]'))bindEnt(pn,e)});
+  el.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>dictSheet(b.dataset.dw));if($('aiMan'))$('aiMan').onclick=()=>{addSheet();$('aw').value=q}})
+ .catch(()=>{if(dictQ===q)el.innerHTML='<div class="pn aic"><div class="mut">要連上網路才能查大字典，內建單字還是可以用。</div></div>'})}
+async function dictFill(w,el){if(!el)return;try{const e=await DICT.find(w.w);if(!e||!el.isConnected)return;
+ el.innerHTML=`${e.ph?`<div class="ipa">/${esc(e.ph)}/ ${tagHTML(e.t)}</div>`:''}${e.s.length>1||e.s[0]&&e.s[0][1]!==w.zh?`<div><b>字典解釋</b><div class="senses">${e.s.map(([p,z])=>`<div class="sense"><span class="pos">${esc(p||'—')}</span><span>${esc(z)}</span></div>`).join('')}</div></div>`:''}
+ ${e.d&&e.d.length?`<div class="mut en">${esc(e.d[0])}</div>`:''}${Object.keys(e.x).length?`<div><b>詞形變化</b><div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div></div>`:''}`}catch(err){}}
+
+function lexList(){const L=S.lex;if(!L)return[];const cs=new Set(S.custom.map(c=>c.id));const o=[];for(const id in L)if(!cs.has(id))o.push(Object.assign({id,ex:'',exZh:'',tip:''},L[id]));return o}
+const ALL=()=>BASE.concat(BANK.map(b=>S.bx&&S.bx[b.id]?Object.assign({},b,S.bx[b.id]):b),S.custom.map(c=>Object.assign({deck:'my'},c)),lexList());
+const byId=id=>ALL().find(w=>w.id===id)||BKIDX[id];
 const st=id=>S.words[id]||{b:0};
 const learned=()=>ALL().filter(w=>st(w.id).b>0);
 const hardList=()=>ALL().filter(w=>(st(w.id).l||0)>=1).sort((a,b)=>(st(b.id).l||0)-(st(a.id).l||0));
@@ -839,8 +937,8 @@ const isDue=id=>{const s=st(id);return s.b>0&&s.due<=now()};
 const dueList=()=>ALL().filter(w=>isDue(w.id)).sort((a,b)=>st(a.id).due-st(b.id).due);
 const mastered=()=>ALL().filter(w=>st(w.id).b>=4);
 const kindOf=w=>/^v/.test(w.pos)?'tree':/^adj/.test(w.pos)?'flower':/^n/.test(w.pos)?'house':'mush';
-const deckWords=d=>ALL().filter(w=>w.deck===d);
-function newPool(){const order=[S.deck].concat(DECKS.map(d=>d.id).filter(d=>d!==S.deck&&d!=='my'));return order.flatMap(d=>deckWords(d)).filter(w=>!st(w.id).b)}
+const deckWords=d=>isBook(d)?(BK[d.slice(3)]||[]):ALL().filter(w=>w.deck===d);
+function newPool(){const order=[S.deck].concat(DECKS.map(d=>d.id).filter(d=>d!==S.deck&&d!=='my'));const seen=new Set();return order.flatMap(d=>deckWords(d)).filter(w=>!st(w.id).b&&!seen.has(w.id)&&seen.add(w.id))}
 const newToday=()=>S.newDays[today()]||0;
 const newLeft=()=>Math.max(0,S.goal-newToday());
 const stars=()=>{const s=learned().length+mastered().length;return s>=140?5:s>=80?4:s>=40?3:s>=15?2:1};
@@ -927,7 +1025,10 @@ $('isl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g
  if(v.t==='w')wordSheet(v.id);else if(v.t==='r')resTalk(v.k)});
 
 /* ================= daily new words ================= */
-function dailyPack(){const t=today();if(!S.dp||S.dp.d!==t){let i=S.dpi||0;const ids=[];let guard=0;while(ids.length<10&&guard<BANK.length){const w=BANK[i%BANK.length];if(!st(w.id).b)ids.push(w.id);i++;guard++}S.dpi=i%BANK.length;S.dp={d:t,ids};saveLocal()}return S.dp}
+function dailyPack(){const t=today(),b=bookOf(S.deck);if(S.dp&&S.dp.d===t&&b&&S.dp.bk!==b[0]&&!S.dp.ids.some(id=>st(id).b))S.dp=null;
+ if(!S.dp||S.dp.d!==t){const ids=[];let fb=0;if(b&&BK[b[0]]){for(const w of BK[b[0]]){if(!st(w.id).b)ids.push(w.id);if(ids.length>=10)break}}
+  else{fb=b?1:0;let i=S.dpi||0,guard=0;while(ids.length<10&&guard<BANK.length){const w=BANK[i%BANK.length];if(!st(w.id).b)ids.push(w.id);i++;guard++}S.dpi=i%BANK.length}
+  S.dp={d:t,ids,fb,bk:b?b[0]:''};saveLocal()}return S.dp}
 function renderPack(){const P=dailyPack(),ws=P.ids.map(byId).filter(Boolean),left=ws.filter(w=>!st(w.id).b);const [y,m,d]=today().split('-');
  $('dpack').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>今日新字到貨 <span class="mut">${+m}/${+d}</span></b><span class="mut">${ws.length-left.length}/${ws.length} 已種下</span></div>
  <div class="mut" style="margin:2px 0 8px">每天都會有 10 個新字送到島上${AI?'，點單字可以用 AI 看例句':''}。</div>
@@ -951,7 +1052,7 @@ function track(k,n=1){ensureQuests();S.tot=S.tot||{};
 const BADGES=[['seed','第一顆種子','種下第一個單字',()=>learned().length>=1,10],['w30','小島成形','學會 30 個字',()=>learned().length>=30,30],['w100','百字森林','學會 100 個字',()=>learned().length>=100,80],['w200','單字王國','學會 200 個字',()=>learned().length>=200,150],['w300','字典全收','學會全部 300 個內建字',()=>BASE.every(w=>st(w.id).b>0),300],
  ['m25','精熟達人','25 個字變成精熟',()=>mastered().length>=25,60],['st3','三天不間斷','連續學習 3 天',()=>S.streak>=3,20],['st7','一週好習慣','連續學習 7 天',()=>S.streak>=7,50],['st30','一個月的島主','連續學習 30 天',()=>S.streak>=30,200],
  ['cb15','手感火熱','一次連續答對 15 題',()=>(S.tot?.combo||0)>=15,40],['fast','閃電配對','配對遊戲 20 秒內完成',()=>S.best&&S.best<20000,40],['look5','字典探險家','用 AI 查 5 個新字',()=>(S.tot?.lookup||0)>=5,40],
- ['deco5','島嶼設計師','島上擺了 5 個裝飾',()=>Object.values(S.tiles).filter(v=>v.t==='d'&&!v.lm).length>=7,40],['res4','熱鬧小島','4 位島民都搬來了',()=>Object.values(S.tiles).filter(v=>v.t==='r').length>=4,80],['q10','任務高手','完成 10 天的全部每日任務',()=>(S.tot?.chest||0)>=10,100],['calm','海邊的午後','在海邊放鬆一次',()=>(S.tot?.relax||0)>=1,20],['fish1','第一條魚','釣到第一條魚',()=>(S.tot?.fish||0)>=1,15],['fish30','釣魚高手','總共釣到 30 條魚',()=>(S.tot?.fish||0)>=30,80],['dex10','圖鑑收藏家','圖鑑收集 10 種魚',()=>Object.keys(S.dex||{}).length>=10,100],['legend','傳說之魚','釣到一條傳說級的魚',()=>FISH.some(f=>f[2]===4&&(S.dex||{})[f[0]]),150]];
+ ['deco5','島嶼設計師','島上擺了 5 個裝飾',()=>Object.values(S.tiles).filter(v=>v.t==='d'&&!v.lm).length>=7,40],['res4','熱鬧小島','4 位島民都搬來了',()=>Object.values(S.tiles).filter(v=>v.t==='r').length>=4,80],['q10','任務高手','完成 10 天的全部每日任務',()=>(S.tot?.chest||0)>=10,100],['calm','海邊的午後','在海邊放鬆一次',()=>(S.tot?.relax||0)>=1,20],['fish1','第一條魚','釣到第一條魚',()=>(S.tot?.fish||0)>=1,15],['fish30','釣魚高手','總共釣到 30 條魚',()=>(S.tot?.fish||0)>=30,80],['dex10','圖鑑收藏家','圖鑑收集 10 種魚',()=>Object.keys(S.dex||{}).length>=10,100],['dex30','海洋博士','圖鑑收集 30 種魚',()=>Object.keys(S.dex||{}).length>=30,200],['dex50','魚類大師','50 種魚全部收集',()=>Object.keys(S.dex||{}).length>=50,500],['legend','傳說之魚','釣到一條傳說級的魚',()=>FISH.some(f=>f[2]===4&&(S.dex||{})[f[0]]),150]];
 function checkBadges(){S.badges=S.badges||{};for(const [id,n,d,ck,rw] of BADGES){if(!S.badges[id]&&ck()){S.badges[id]=today();S.coins+=rw;setTimeout(()=>{toast(`獲得徽章「${n}」+${rw} ${leafI}`);sfx('plant');leaves(12)},900)}}}
 function renderQuests(){ensureQuests();const Q=S.quests,all=Q.list.every(q=>q.done);
  $('quests').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>每日任務</b><span class="mut">每完成一項 +15 葉子幣</span></div>`+Q.list.map(q=>`<div class="qrow ${q.done?'done':''}"><span class="qc">${q.done?'✓':''}</span><div><div class="qt2">${QDEF[q.k][0](q.g)}</div><div class="qbar"><i style="width:${q.p/q.g*100}%;background:${QDEF[q.k][1]}"></i></div></div><span class="mut en">${q.p}/${q.g}</span></div>`).join('')+
@@ -1028,16 +1129,17 @@ function renderLearn(){
   ['quick','3 分鐘快速複習','零碎時間也能學：8 題就結束。',`${Math.min(8,L)} 題`,'#4db6ac','<circle cx="12" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 9v4l3 2M9 3h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'],
   ['hard','錯題特訓','專門練你答錯過的字。',`${hardList().length} 個常錯字`,'#ff7b6b','<path d="M12 3l9 16H3z" fill="#fff"/><path d="M12 9v5" stroke="#ff7b6b" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.3" fill="#ff7b6b"/>'],
   ['spell','拼字練習','看中文拼出英文，記得更牢。',`${Math.min(10,L)} 題`,'#9575cd','<path d="M5 18h14M7 14l5-10 5 10M9 10h6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-  ['fish','邊釣魚邊背單字','魚上鉤時答對單字題才拉得上來，收集 20 種魚！',`圖鑑 ${Object.keys(S.dex||{}).length}/20`,'#3a9ad9','<path d="M6 18L18 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M18 4q3 8-2 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="15.5" cy="16.5" r="2.4" fill="#fff"/>'],
+  ['fish','邊釣魚邊背單字','魚上鉤時答對單字題才拉得上來，收集 50 種魚！',`圖鑑 ${Object.keys(S.dex||{}).length}/${FISH.length}`,'#3a9ad9','<path d="M6 18L18 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M18 4q3 8-2 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="15.5" cy="16.5" r="2.4" fill="#fff"/>'],
   ['relax','看海放鬆','學累了？跟柚柚坐在海邊，聽海浪聲。','1～5 分鐘','#ff8a65','<path d="M3 15q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8" r="3.5" fill="#fff"/>'],
   ['flash','翻卡片','像 Anki 一樣自己評分：忘了、模糊、記得、簡單。',`${Math.min(20,Math.max(d,L)||0)} 張`,'#ffa94d','<rect x="4" y="6" width="12" height="14" rx="2" fill="#fff"/><rect x="8" y="3" width="12" height="14" rx="2" fill="#fff" opacity=".7"/>'],
   ['match','配對遊戲','英文和中文配成對，看你多快能清空！',S.best?`最佳 ${(S.best/1000).toFixed(1)} 秒`:'還沒有紀錄','#ff9db1','<rect x="3" y="4" width="8" height="8" rx="2" fill="#fff"/><rect x="13" y="12" width="8" height="8" rx="2" fill="#fff"/><path d="M11 8h4v4" stroke="#fff" stroke-width="2" fill="none"/>']];
  $('modes').innerHTML=M.map(m=>`<button class="pn mode" data-m="${m[0]}"><span class="mi" style="background:${m[4]}"><svg viewBox="0 0 24 24" width="28" height="28">${m[5]}</svg></span><b>${m[1]}</b><span>${m[2]}</span><em>${m[3]}</em></button>`).join('');
- $('areas').innerHTML=DECKS.map(dk=>{const ws=deckWords(dk.id),l=ws.filter(w=>st(w.id).b>0).length;if(dk.id==='my'&&!ws.length)return'';
+ $('areas').innerHTML=`<div class="agrp">考試詞書・從大字典挑出的分級單字</div>`+BOOKS.map(([c,n,col,cnt])=>{const id='bk_'+c,ws=BK[c],l=ws?ws.filter(w=>st(w.id).b>0).length:Object.keys(S.words).filter(k=>S.words[k].b&&S.lex&&S.lex[k]&&S.lex[k].deck===id).length;const tot=ws?ws.length:cnt;
+  return `<button class="area" data-d="${id}" aria-pressed="${S.deck===id}"><span class="dot bk" style="background:${col}">${n.slice(0,1)}</span><span><b>${n}</b> <span class="mut">${l}/${tot}</span><div class="bar"><i style="width:${tot?l/tot*100:0}%"></i></div></span><span class="mut">${S.deck===id?(ws?'學習中':'載入中…'):''}</span></button>`}).join('')+`<div class="agrp">柚柚精選・SAT 主題小島</div>`+DECKS.map(dk=>{const ws=deckWords(dk.id),l=ws.filter(w=>st(w.id).b>0).length;if(dk.id==='my'&&!ws.length)return'';
   return `<button class="area" data-d="${dk.id}" aria-pressed="${S.deck===dk.id}"><span class="dot" style="background:${dk.c}"><svg width="20" height="20"><use href="#s-${DICON[DECKS.indexOf(dk)]}"/></svg></span><span><b>${dk.n}</b> <span class="mut">${l}/${ws.length}</span><div class="bar"><i style="width:${ws.length?l/ws.length*100:0}%"></i></div></span><span class="mut">${S.deck===dk.id?'學習中':''}</span></button>`}).join('')}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sfx('tap');const m=b.dataset.m;
  if(m==='daily')startSession(dueList().length||Math.min(newLeft(),newPool().length)?'daily':'more');if(m==='review'){if(!dueList().length)return toast('現在沒有口渴的植物，太棒了！');startSession('review')}if(m==='flash')startFlash();if(m==='match')startMatch();if(m==='quick')startSession('quick');if(m==='spell')startSession('spell');if(m==='relax')openRelax();if(m==='fish')openFishing();if(m==='hard')startSession('hard')});
-$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.deck=b.dataset.d;save();sfx('tap');renderLearn()});
+$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.deck=b.dataset.d;save();sfx('tap');renderLearn();const bk=bookOf(S.deck);if(bk)loadBook(bk[0]).then(()=>{if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;renderLearn();if($('dpack'))renderPack()}).catch(()=>toast('要連上網路才能下載詞書'))});
 
 /* dictionary */
 let bDeck='all',bFilt='all',bLet='',lookBusy=false,lookRes=null,lookErr='';
@@ -1056,23 +1158,6 @@ async function lookup(q){
   senses:arr(r.senses,3).map(o=>({pos:str(o&&o.pos,8),zh:str(o&&o.zh,30),en:str(o&&o.en,90)})).filter(o=>o.zh||o.en),
   syn:arr(r.syn,4).map(x=>str(x,30)).filter(Boolean),ant:arr(r.ant,3).map(x=>str(x,30)).filter(Boolean),family:arr(r.family,4).map(o=>({w:str(o&&o.w,30),pos:str(o&&o.pos,8),zh:str(o&&o.zh,24)})).filter(o=>o.w)};
  if(!e.zh)throw{code:'not_found'};return e}
-function renderAICard(q){const ql=q.toLowerCase(),el=$('aiCard');
- if(lookRes&&lookRes.q===ql){const e=lookRes.e,have=ALL().find(w=>w.w.toLowerCase()===e.w.toLowerCase());
-  el.innerHTML=`<div class="pn aic"><div class="mut">AI 字典查到了</div><div class="wrow"><h2 class="word" style="color:var(--ink);text-shadow:none;font-size:38px">${esc(e.w)}</h2><button class="spk" data-say="${esc(e.w)}" aria-label="發音">${spkI}</button></div>
-  <div><span class="pos">${esc(e.pos)}</span> <span class="zh">${esc(e.zh)}</span></div>${exHTML(e)}${tipHTML(e)}${extHTML(e)}
-  <div class="tg">${have?`<button id="aiOpen">已經在字典裡，打開它</button>`:`<button class="btn s" id="aiAdd">加入我的單字</button>`}</div></div>`;
-  if($('aiAdd'))$('aiAdd').onclick=()=>{const id='c'+now().toString(36);S.custom.push({id,w:e.w,pos:e.pos,zh:e.zh,ex:e.ex,exZh:e.exZh,tip:e.tip});S.ext[id]={senses:e.senses,syn:e.syn,ant:e.ant,family:e.family};save();sfx('plant');
-   el.innerHTML=`<div class="pn aic"><div class="wrow"><b class="en" style="font-size:22px">${esc(e.w)}</b><span>加進「我的單字」了！</span></div><div class="tg"><button class="btn s" id="aiLearn">現在就學，種到島上</button><button id="aiLater">之後再學</button></div></div>`;
-   $('aiLearn').onclick=()=>{lookRes=null;startSession('ids',[id])};$('aiLater').onclick=()=>{lookRes=null;$('q').value='';renderBook()};renderList()};
-  if($('aiOpen'))$('aiOpen').onclick=()=>wordSheet(have.id);return}
- const isEn=/^[a-z][a-z\-' ]{1,30}$/i.test(q),exact=ALL().some(w=>w.w.toLowerCase()===ql);
- if(!isEn||exact){el.innerHTML='';return}
- el.innerHTML=`<div class="pn aic"><div>字典裡還沒有「<b class="en">${esc(q)}</b>」</div>${lookBusy?'<div class="mut">AI 正在查字典…</div>':lookErr?`<div class="mut">${esc(lookErr)}</div>`:''}
- <div class="tg">${AI?`<button class="btn s" id="aiGo" ${lookBusy?'disabled':''}>用 AI 查字典</button>`:''}<button id="aiMan">自己新增</button></div>${AI?'':'<div class="mut">內建字典沒有這個字，可以自己新增到「我的單字」。</div>'}</div>`;
- if($('aiGo'))$('aiGo').onclick=async()=>{lookBusy=true;lookErr='';renderAICard(q);
-  try{const e=await lookup(q);lookRes={q:ql,e};track('lookup')}catch(err){lookErr=err&&err.code==='not_found'?'查不到這個字，檢查一下拼字？':err&&err.code==='rate_limited'?'AI 有點忙，等一下再試':'AI 現在沒辦法用，可以先自己新增'}
-  lookBusy=false;if($('q').value.trim().toLowerCase()===ql)renderAICard(q)};
- $('aiMan').onclick=()=>{addSheet();$('aw').value=q}}
 function bookFiltered(){return ALL().filter(w=>bDeck==='all'||w.deck===bDeck).filter(w=>{const s=st(w.id);return bFilt==='all'||(bFilt==='new'&&!s.b)||(bFilt==='learn'&&s.b>0&&s.b<4)||(bFilt==='mast'&&s.b>=4)||(bFilt==='due'&&isDue(w.id))||(bFilt==='star'&&s.star)||(bFilt==='hard'&&(s.l||0)>=1)})}
 function renderList(){const q=$('q').value.trim(),ql=q.toLowerCase();const base=bookFiltered();
  const lc={};base.forEach(w=>{const L=(w.w[0]||'').toUpperCase();lc[L]=(lc[L]||0)+1});
@@ -1080,8 +1165,8 @@ function renderList(){const q=$('q').value.trim(),ql=q.toLowerCase();const base=
  let ws;
  if(q){ws=base.map(w=>{const e=w.w.toLowerCase();const sc=e===ql?4:e.startsWith(ql)?3:e.includes(ql)?2:w.zh.includes(q)?1:0;return[w,sc]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].w.localeCompare(b[0].w)).map(x=>x[0])}
  else ws=base.filter(w=>!bLet||(w.w[0]||'').toUpperCase()===bLet).sort((a,b)=>a.w.localeCompare(b.w));
- $('dcnt').textContent=q?`找到 ${ws.length} 個字`:`字典收錄 ${BASE.length+BANK.length} 個內建字${S.custom.length?`＋你加的 ${S.custom.length} 個`:''}${bLet?`・${bLet} 開頭 ${ws.length} 個`:''}`;
- $('list').innerHTML=ws.length?ws.map(w=>{const s=st(w.id),c=!s.b?'':s.b>=4?'s3':isDue(w.id)?'s1':'s2';return `<div class="row" data-w="${esc(w.id)}"><span class="st ${c}" title="${!s.b?'還沒學':s.b>=4?'精熟':isDue(w.id)?'要澆水':'學習中'}"></span><div><div class="w">${esc(w.w)}</div><div class="z">${esc(w.pos)} ${esc(w.zh)}</div></div><button class="star ${s.star?'on':''}" data-star="${esc(w.id)}" aria-label="收藏">★</button><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button></div>`}).join(''):`<div class="card mut" style="text-align:center">${q?'內建字典沒有這個字，可以用上面的 AI 查字典':'這裡還沒有單字'}</div>`}
+ $('dcnt').textContent=q?`找到 ${ws.length} 個字`:`你的單字 ${ALL().length} 個・上面搜尋可以查 15 萬字大字典${bLet?`・${bLet} 開頭 ${ws.length} 個`:''}`;
+ $('list').innerHTML=ws.length?ws.map(w=>{const s=st(w.id),c=!s.b?'':s.b>=4?'s3':isDue(w.id)?'s1':'s2';return `<div class="row" data-w="${esc(w.id)}"><span class="st ${c}" title="${!s.b?'還沒學':s.b>=4?'精熟':isDue(w.id)?'要澆水':'學習中'}"></span><div><div class="w">${esc(w.w)}</div><div class="z">${esc(w.pos)} ${esc(w.zh)}</div></div><button class="star ${s.star?'on':''}" data-star="${esc(w.id)}" aria-label="收藏">★</button><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button></div>`}).join(''):(q?'':`<div class="mut" style="text-align:center;padding:14px">這裡還沒有單字</div>`)}
 function renderBook(){
  $('deckChips').innerHTML=[['all','全部區域']].concat(DECKS.map(d=>[d.id,d.n])).map(([k,n])=>`<button data-bd="${k}" aria-pressed="${bDeck===k}">${n}</button>`).join('');
  $('filtChips').innerHTML=FILTS.map(([k,n])=>`<button data-bf="${k}" aria-pressed="${bFilt===k}">${n}</button>`).join('');
@@ -1120,9 +1205,9 @@ function wordSheet(id){const w=byId(id);if(!w)return;const s=st(id);const cell=O
  const nextR=s.b?(s.due<=now()?'現在就該澆水了':'下次複習：'+dstr(s.due)):'';
  openSheet(`<div class="wrow"><h2 class="word" style="color:var(--ink);text-shadow:none">${esc(w.w)}</h2><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button><button class="star ${s.star?'on':''}" id="shStar" aria-label="收藏">★</button></div>
  <div><span class="pos">${esc(w.pos)}</span> <span class="zh">${esc(w.zh)}</span></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${exHTML(w)}${tipHTML(w)}${extHTML(S.ext[id])}</div>${AI&&!S.ext[id]?`<div class="tg" style="margin-top:10px"><button id="shAI">AI 深入解釋：其他意思、同反義詞、詞性變化</button></div><div class="mut" id="shAIm"></div>`:''}
- <p class="mut">${status}${nextR?'・'+nextR:''}${s.l?`・忘記過 ${s.l} 次`:''}</p>
+ <div id="shDict" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div><p class="mut">${status}${nextR?'・'+nextR:''}${s.l?`・忘記過 ${s.l} 次`:''}</p>
  <div class="tg">${cell?'<button id="shFind">在島上找它</button>':''}${w.deck==='my'?'<button id="shDel">刪除這個字</button>':''}<button id="shClose">關閉</button></div>`);
- $('shStar').onclick=()=>{const o=S.words[id]||{b:0};o.star=!o.star;S.words[id]=o;save();$('shStar').classList.toggle('on',o.star);if(view==='book')renderBook()};
+ dictFill(w,$('shDict'));$('shStar').onclick=()=>{const o=S.words[id]||{b:0};o.star=!o.star;S.words[id]=o;save();$('shStar').classList.toggle('on',o.star);if(view==='book')renderBook()};
  $('shClose').onclick=closeSheet;
  if($('shAI'))$('shAI').onclick=async()=>{$('shAI').disabled=true;$('shAIm').textContent='AI 正在查…';try{const e=await lookup(w.w);S.ext[id]={senses:e.senses,syn:e.syn,ant:e.ant,family:e.family};if(!w.ex&&w.deck==='bank'){S.bx=S.bx||{};S.bx[id]={ex:e.ex,exZh:e.exZh,tip:e.tip}}const ks=Object.keys(S.ext);if(ks.length>400)delete S.ext[ks[0]];save();wordSheet(id)}catch(err){$('shAIm').textContent=err&&err.code==='rate_limited'?'AI 有點忙，等一下再試':'AI 現在查不到，等一下再試';$('shAI').disabled=false}};
  if($('shFind'))$('shFind').onclick=()=>{closeSheet();show('home');hiCell=cell;renderIsland();$('islWrap').scrollIntoView({behavior:'smooth'});setTimeout(()=>{hiCell=null;if(view==='home')renderIsland()},4000)};
@@ -1149,6 +1234,7 @@ function addSheet(){
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 function settingsSheet(){
  openSheet(`<h3>設定</h3><label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
+ ${a2hsCan()?'<div class="fld"><span>手機桌面</span><div class="tg"><button id="sA2">把 Vocaland 加到主畫面</button></div></div>':''}
  <div class="fld"><span>每天新單字目標</span><div class="tg">${[5,10,15,20].map(n=>`<button data-g="${n}" aria-pressed="${S.goal===n}">${n} 個</button>`).join('')}</div></div>
  <div class="fld"><span>新單字自動發音</span><div class="tg"><button data-au="1" aria-pressed="${S.auto}">開</button><button data-au="0" aria-pressed="${!S.auto}">關</button></div></div>
  <div class="fld"><span>動態效果（海浪、雲、蝴蝶、島民散步）</span><div class="tg"><button data-mo="1" aria-pressed="${S.motion!==false}">開</button><button data-mo="0" aria-pressed="${S.motion===false}">關</button></div></div>
@@ -1163,7 +1249,7 @@ function settingsSheet(){
  $('sReset').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='真的要全部清掉嗎？再按一次';return}const keep={island:S.island,name:S.name};S=Object.assign(DEF(),keep,{lastOpen:today()});save();closeSheet();renderView();toast('小島重新開始了')};
  $('sBk').onclick=backupSheet;$('sTour').onclick=()=>tour(0);
  $('sOk').onclick=()=>{S.island=$('sIs').value.trim().slice(0,12);S.name=$('sNm').value.trim().slice(0,12);save();closeSheet();renderView()}}
-$('bSet').onclick=settingsSheet;
+$('bSet').onclick=()=>{settingsSheet();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true)};
 
 /* residents */
 function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned();const t=today(),cnt=S.rq[t]||0;
@@ -1331,14 +1417,16 @@ function backupSheet(){openSheet(`<h3>備份與還原</h3><p class="mut" style="
 /* ================= onboarding & daily ================= */
 let ONB=false;
 function onboard(){ONB=true;$('ov').hidden=false;document.body.style.overflow='hidden';
- $('ov').innerHTML=`<div class="ovw" style="justify-content:center"><div class="res"><div class="cp">${capy('happy')}</div><h1>歡迎來到單字小島！</h1>
+ $('ov').innerHTML=`<div class="ovw" style="justify-content:center"><div class="res"><div class="cp">${capy('happy')}</div><h1>歡迎來到 Vocaland！</h1>
  <p style="margin:0">我是柚柚。這座島現在空空的，每學會一個英文單字，島上就會長出一棵樹、一朵花或一間小屋。<br>先幫小島取個名字吧！</p>
  <label class="fld" style="width:100%;text-align:left"><span>小島名字</span><input id="oIs" maxlength="12" placeholder="例如：柚子島"></label>
  <label class="fld" style="width:100%;text-align:left"><span>你的名字</span><input id="oNm" maxlength="12" placeholder="島主的名字"></label>
  <div class="fld" style="width:100%;text-align:left"><span>每天想種幾個新單字？（之後可以在設定改）</span><div class="tg" id="oGoal">${[[5,'輕鬆'],[10,'普通'],[15,'認真'],[20,'衝刺']].map(([n,l])=>`<button data-og="${n}" aria-pressed="${n===10}">${l} ${n} 個</button>`).join('')}</div></div>
- <button class="btn big" id="oGo">上島！</button><div class="mut">內建 100 個 SAT 常考單字，也可以加入自己的單字。</div></div></div>`;
+ <div class="fld" style="width:100%;text-align:left"><span>想從哪一本開始背？（隨時可以換）</span><div class="tg" id="oBook">${BOOKS.slice(0,7).map(([c,n])=>`<button data-ob="bk_${c}" aria-pressed="${c==='gk'}">${n}</button>`).join('')}<button data-ob="d1" aria-pressed="false">SAT 精選</button></div></div>
+ <button class="btn big" id="oGo">上島！</button><div class="mut">內建 15 萬字大字典＋8 本考試詞書，查得到的字都能種到島上。</div></div></div>`;S.deck='bk_gk';
+ $('oBook').onclick=e=>{const b=e.target.closest('[data-ob]');if(!b)return;S.deck=b.dataset.ob;$('oBook').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('oGoal').onclick=e=>{const b=e.target.closest('[data-og]');if(!b)return;S.goal=+b.dataset.og;$('oGoal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
- $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();closeOv();show('home');setTimeout(()=>tour(0),900);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
+ $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();bookReady();closeOv();show('home');setTimeout(()=>tour(0),900);setTimeout(()=>a2hsAsk(),2000);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
 function daily(){if(!S.island)return;const t=today(),yd=dstr(now()-DAY);
  if(S.lastStudy&&S.lastStudy!==t&&S.lastStudy!==yd&&S.streak>0){const gap=Math.round((new Date(yd+'T12:00')-new Date(S.lastStudy+'T12:00'))/DAY);
   if(gap>0&&(S.freeze||0)>=gap){S.freeze-=gap;S.lastStudy=yd;setTimeout(()=>{toast(`連續護身符幫你保住了 ${S.streak} 天紀錄！`);leaves(10)},700)}
@@ -1728,13 +1816,20 @@ function capyMenuSheet(){openSheet(`<div style="display:flex;gap:10px;align-item
 const FISH=[['sardine','沙丁魚',1,'S','any','#9fb7c9',10],['clown','小丑魚',1,'S','day','#ff8a3d',15],['mackerel','鯖魚',1,'M','any','#6f9fbf',15],['horse','竹筴魚',1,'M','any','#a8c0cc',18],['goby','蝦虎魚',1,'S','any','#c9b48a',12],
  ['bream','嘉鱲（鯛魚）',2,'M','day','#ff7f7f',40],['flounder','比目魚',2,'M','any','#b59a7a',45],['puffer','河豚',2,'S','any','#e8d27a',50],['squid','烏賊',2,'M','night','#f2c9bd',45],['octopus','章魚',2,'M','any','#d9746b',55],
  ['seahorse','海馬',3,'S','day','#ffb347',120],['dorado','鬼頭刀',3,'L','day','#7fcf6a',140],['tuna','鮪魚',3,'XL','any','#4a6fa5',180],['sunfish','翻車魚',3,'XL','day','#a9b6c2',200],['lantern','燈籠魚',3,'S','night','#6fb0ff',150],['shark','小鯊魚',3,'L','any','#8a9aa8',200],['turtle','海龜',3,'L','day','#7fae6b',160],
- ['oarfish','皇帶魚',4,'XL','night','#e0e6ff',400],['whaleshark','鯨鯊',4,'XL','day','#5d7fa6',500],['yuzufish','柚子魚',4,'M','any','#ffc93a',600]];
+ ['oarfish','皇帶魚',4,'XL','night','#e0e6ff',400],['whaleshark','鯨鯊',4,'XL','day','#5d7fa6',500],['yuzufish','柚子魚',4,'M','any','#ffc93a',600],
+ ['anchovy','鯷魚',1,'S','any','#b8c9d6',8],['herring','鯡魚',1,'S','any','#9fb3c8',12],['damsel','雀鯛',1,'S','day','#5aa9ff',14],['cardinal','天竺鯛',1,'S','night','#ff9e8a',14],['mullet','烏魚',1,'M','any','#8d9aa6',20],['pomfret','鯧魚',1,'M','any','#c8d0d8',25],['crab','螃蟹',1,'S','any','#e5673f',20],
+ ['rabbitfish','臭肚魚',2,'M','day','#c2b280',35],['grouper','石斑魚',2,'M','any','#a0785a',50],['snapper','紅笛鯛',2,'M','day','#ff6f61',45],['parrot','鸚哥魚',2,'M','day','#4dd0c8',55],['butterfly','蝴蝶魚',2,'S','day','#ffd84d',50],['angel','神仙魚',2,'S','day','#7ec8ff',55],['tang','藍倒吊',2,'S','day','#3d7dff',60],['eel','鰻魚',2,'M','night','#6b7a5a',60],['ray','魟魚',2,'M','any','#8fa3b0',65],['flying','飛魚',2,'M','day','#6aa8e0',50],['barracuda','梭魚',2,'L','any','#9aa8b0',70],['cuttle','花枝',2,'M','any','#c9a27e',45],['salmon','鮭魚',2,'L','any','#ff8f6b',70],['bonito','鰹魚',2,'M','any','#5e7fa8',45],['boxfish','箱魨',2,'S','day','#ffd23f',55],
+ ['lion','獅子魚',3,'M','night','#e86a4a',130],['moray','裸胸鯙',3,'L','night','#b5a642',140],['swordfish','劍旗魚',3,'XL','day','#4f6f9a',250],['hammer','雙髻鯊',3,'XL','any','#8899a6',260],['nautilus','鸚鵡螺',3,'S','night','#f0d9b5',150],
+ ['manta','鬼蝠魟',4,'XL','night','#3e4a63',450],['coelacanth','腔棘魚',4,'L','night','#4a5f7a',500],['moonfish','月光魚',4,'M','night','#cfe3ff',520]];
 const FSZ={S:[.32,8,25],M:[.5,25,60],L:[.72,60,150],XL:[1,150,400]},RARN=['','常見','少見','稀有','傳說'];
 const FI={phase:'off',bob:null,fishes:[],target:null,t0:0,nib:0,nextNib:0,biteEnd:0,q:null,catchAnim:null,splashes:[],foams:[],drops:[],rodB:0,rodV:0,bs:0,bv:0,hook:null};
 /* ================= 釣魚 v2：畫風、動畫、手感 ================= */
 const FSHAPE={sardine:['fish',{H:12,line:1}],clown:['fish',{H:17,bands:1}],mackerel:['fish',{H:13,wavy:1}],horse:['fish',{H:14,line:1,scute:1}],goby:['fish',{H:12,spots:'d',eye:6.5}],
  bream:['fish',{H:21,dots:1}],flounder:['flat'],puffer:['puffer'],squid:['squid'],octopus:['octo'],seahorse:['seahorse'],dorado:['fish',{H:16,crest:1,spots:'w'}],tuna:['fish',{H:18,finlets:1}],
- sunfish:['sunfish'],lantern:['fish',{H:15,lure:1,eye:6.5}],shark:['shark'],turtle:['turtle'],oarfish:['fish',{H:8,x0:6,x1:104,oar:1}],whaleshark:['shark',{spots:1,wide:1}],yuzufish:['fish',{H:20,yuzu:1}]};
+ sunfish:['sunfish'],lantern:['fish',{H:15,lure:1,eye:6.5}],shark:['shark'],turtle:['turtle'],oarfish:['fish',{H:8,x0:6,x1:104,oar:1}],whaleshark:['shark',{spots:1,wide:1}],yuzufish:['fish',{H:20,yuzu:1}],
+ anchovy:['fish',{H:9,line:1}],herring:['fish',{H:12,line:1}],damsel:['fish',{H:16}],cardinal:['fish',{H:15,eye:6.5,line:1}],mullet:['fish',{H:13,wavy:1}],pomfret:['fish',{H:25}],crab:['crab'],rabbitfish:['fish',{H:17,dots:1}],grouper:['fish',{H:19,spots:'d'}],snapper:['fish',{H:18}],parrot:['fish',{H:18,dots:1}],
+ butterfly:['fish',{H:23,bands:1}],angel:['fish',{H:25,bands:1,crest:1}],tang:['fish',{H:21,dots:1}],eel:['fish',{H:7,x0:6,x1:106}],ray:['ray'],flying:['fish',{H:12,wing:1}],barracuda:['fish',{H:9,x0:8,x1:102,line:1}],cuttle:['squid'],salmon:['fish',{H:15,spots:'d'}],bonito:['fish',{H:16,wavy:1}],boxfish:['fish',{H:21,dots:1}],
+ lion:['fish',{H:18,bands:1,crest:1}],moray:['fish',{H:9,x0:6,x1:106,spots:'d'}],swordfish:['fish',{H:15,sword:1,crest:1}],hammer:['shark',{hammer:1}],nautilus:['naut'],manta:['ray',{big:1}],coelacanth:['fish',{H:17,spots:'w'}],moonfish:['fish',{H:22,lure:1}]};
 function shadeHex(h,k){const c=hex3(h).map(v=>k<0?v*(1+k):v+(1-v)*k);return'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')}
 let FSID=0;
 function fishSvg(f,sz=64,lock){const id='fs'+(++FSID),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}],c=lock?'#cfc8b9':f[5],dk=lock?'#b5ad9c':shadeHex(c,-.42),c2=lock?'#c3bcac':shadeHex(c,-.16),lt=lock?'#cfc8b9':shadeHex(c,.55),cy=40;
@@ -1760,7 +1855,8 @@ function fishSvg(f,sz=64,lock){const id='fs'+(++FSID),[fam,o={}]=FSHAPE[f[0]]||[
    if(o.oar)for(let x=x0+16;x<x1-6;x+=9)s+=`<path d="M${x} ${cy+1} l4 -3" stroke="${dk}" stroke-width="1.4" opacity=".5"/>`}
   s+=`</g><path d="${body}" fill="none" ${st}/>`+hi(m-6,cy-H*.55,(x1-x0)*.22,H*.18);
   if(L){s+=`<path d="M${x0+15} ${cy-H*.55} Q${x0+21} ${cy} ${x0+15} ${cy+H*.55}" fill="none" stroke="${dk}" stroke-width="1.8" opacity=".55"/>`;
-   s+=`<path d="M${x0+24} ${cy+3} q7 -1 9 6 q-7 2 -9 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`;
+   s+=o.wing?`<path d="M${x0+22} ${cy+2} Q${x0+40} ${cy-34} ${x0+66} ${cy-26} Q${x0+48} ${cy-10} ${x0+30} ${cy+4}Z" fill="${lt}" stroke="${dk}" stroke-width="1.8" opacity=".95"/>`:`<path d="M${x0+24} ${cy+3} q7 -1 9 6 q-7 2 -9 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`;
+   if(o.sword)s+=`<path d="M${x0+2} ${cy-3} L${x0-22} ${cy-1} L${x0+2} ${cy+1}Z" fill="${c2}" stroke="${dk}" stroke-width="1.8" stroke-linejoin="round"/>`;
    s+=eye(x0+9,cy-Math.min(5,H*.3),o.eye||(H<10?3.4:4.6))+blush(x0+12,cy+Math.min(6,H*.45))+`<path d="M${x0+1.5} ${cy+2.5} q3 2 6 0" fill="none" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`;
    if(o.lure)s+=`<path d="M${x0+10} ${cy-H*.9} Q${x0+4} ${cy-H-18} ${x0-6} ${cy-H-10}" fill="none" stroke="${dk}" stroke-width="2"/><circle cx="${x0-6}" cy="${cy-H-10}" r="9" fill="url(#${id}r)"/><circle cx="${x0-6}" cy="${cy-H-10}" r="3.4" fill="#fff6b0" stroke="#e0a800" stroke-width="1.2"/>`;
    if(o.yuzu)s+=`<path d="M${m-2} ${cy-H*.98} q-2 -6 2 -9" fill="none" stroke="#7a5a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M${m} ${cy-H-8} q12 -9 20 -2 q-10 8 -20 2Z" fill="#7cc55a" stroke="#4e8f3a" stroke-width="1.8"/>`+[[.35,-.3],[.55,-.55],[.7,-.15],[.45,.1]].map(([a,b])=>`<circle cx="${x0+(x1-x0)*a}" cy="${cy+H*b}" r="1.2" fill="${dk}" opacity=".35"/>`).join('');
@@ -1780,10 +1876,17 @@ function fishSvg(f,sz=64,lock){const id='fs'+(++FSID),[fam,o={}]=FSHAPE[f[0]]||[
   s+=`<path d="M46 18 L26 21 L26 26 L46 25Z" fill="${c2}" ${st}/><circle cx="52" cy="20" r="11" fill="${G}" ${st}/><path d="M50 9 l2 -6 l3 6 l3 -5 l1 7" fill="${c2}" stroke="${dk}" stroke-width="1.6" stroke-linejoin="round"/>`+eye(53,18,4)+blush(56,26)}
  else if(fam==='sunfish'){s+=`<path d="M58 15 Q66 0 74 15Z M58 65 Q66 80 74 65Z" fill="${c2}" ${st}/><path d="M86 18 Q96 22 92 30 Q98 36 92 42 Q98 50 92 54 Q96 60 86 62Z" fill="${c2}" ${st}/>`;
   s+=`<ellipse cx="56" cy="40" rx="34" ry="27" fill="${G}" ${st}/>`+(L?`<ellipse cx="54" cy="56" rx="26" ry="9" fill="${lt}" opacity=".7"/>`:'')+hi(50,22,14,5)+eye(32,34,4.6)+blush(34,44)+(L?`<circle cx="24" cy="44" r="2.6" fill="${c2}" stroke="${dk}" stroke-width="1.6"/><path d="M48 42 q8 -2 9 6 q-7 1 -9 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`:'')}
- else if(fam==='shark'){const W=o.wide;const body=W?`M10 40 C10 26 40 22 70 28 L92 36 L92 44 L70 52 C40 58 10 54 10 40Z`:`M8 42 C18 26 48 24 76 30 L94 37 L94 44 L76 52 C48 58 20 56 8 42Z`;
+ else if(fam==='shark'){const W=o.wide;if(o.hammer&&L)s+=`<path d="M10 30 L18 40 L10 52" fill="none" stroke="${dk}" stroke-width="9" stroke-linecap="round"/><path d="M10 30 L18 40 L10 52" fill="none" stroke="${c}" stroke-width="5.6" stroke-linecap="round"/>`;const body=W?`M10 40 C10 26 40 22 70 28 L92 36 L92 44 L70 52 C40 58 10 54 10 40Z`:`M8 42 C18 26 48 24 76 30 L94 37 L94 44 L76 52 C48 58 20 56 8 42Z`;
   s+=`<path d="M88 38 L114 14 L106 40 L112 56 L88 46Z" fill="${c2}" ${st}/><path d="M42 27 L56 6 L64 27Z" fill="${c2}" ${st}/><path d="M40 52 L34 68 L54 53Z" fill="${c2}" ${st}/>`;
   s+=`<clipPath id="${id}c"><path d="${body}"/></clipPath><path d="${body}" fill="${G}"/><g clip-path="url(#${id}c)">`+(L?`<ellipse cx="46" cy="58" rx="44" ry="12" fill="#fff" opacity=".85"/>`+(o.spots?[[30,34],[44,30],[58,34],[70,32],[36,44],[52,42],[66,42],[80,38],[24,40],[76,46]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.2" fill="#fff" opacity=".9"/>`).join(''):''):'')+`</g><path d="${body}" fill="none" ${st}/>`+hi(46,31,18,3.5);
   if(L)s+=[30,34,38].map(x=>`<path d="M${x} 38 q2 5 0 9" fill="none" stroke="${dk}" stroke-width="1.5" opacity=".6"/>`).join('')+eye(W?20:19,W?36:38,3.6)+blush(22,46)+`<path d="M${W?11:12} 46 q6 4 12 1" fill="none" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`}
+ else if(fam==='ray'){s+=`<path d="M88 40 Q104 42 116 54" fill="none" stroke="${dk}" stroke-width="4.4" stroke-linecap="round"/><path d="M88 40 Q104 42 116 54" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round"/>`;
+  s+=`<path d="M22 40 Q40 10 58 14 Q80 18 92 40 Q80 62 58 66 Q40 70 22 40Z" fill="${G}" ${st}/>`+(o.big&&L?`<path d="M22 36 l-8 -6 M22 44 l-8 6" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>`:'')+(L?`<ellipse cx="58" cy="48" rx="22" ry="10" fill="${lt}" opacity=".6"/>`+(o.big?'':[[48,30],[62,28],[70,40],[54,40]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.2" fill="#fff" opacity=".6"/>`).join('')):'')+hi(52,24,12,4)+eye(34,34,3.8)+eye(34,46,3.8)+blush(40,40)}
+ else if(fam==='crab'){for(const sd of[-1,1])for(let i=0;i<3;i++){const x=60+sd*(14+i*7);s+=`<path d="M${x} 50 q${sd*8} 6 ${sd*10} 18" fill="none" stroke="${dk}" stroke-width="5.4" stroke-linecap="round"/><path d="M${x} 50 q${sd*8} 6 ${sd*10} 18" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}
+  for(const sd of[-1,1])s+=`<path d="M${60+sd*22} 36 q${sd*10} -10 ${sd*16} -18" fill="none" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><path d="M${60+sd*38} 14 l${sd*-4} -6 l${sd*8} -2 q${sd*6} 8 ${sd*-2} 14 q${sd*-6} -2 ${sd*-2} -6Z" fill="${c}" ${st}/>`;
+  s+=`<ellipse cx="60" cy="44" rx="28" ry="18" fill="${G}" ${st}/>`+hi(54,34,10,4)+(L?`<path d="M52 24 v8 M68 24 v8" stroke="${dk}" stroke-width="2.4"/>`:'')+eye(52,22,4.2)+eye(68,22,4.2)+blush(46,48)+blush(74,48)+(L?`<path d="M56 50 q4 3 8 0" fill="none" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`:'')}
+ else if(fam==='naut'){for(let i=0;i<5;i++)s+=`<path d="M30 ${46+i*3} q-10 ${2+i*2} -20 ${i*3-2}" fill="none" stroke="${shadeHex(c,-.3)}" stroke-width="3.4" stroke-linecap="round"/>`;
+  s+=`<circle cx="62" cy="40" r="30" fill="${G}" ${st}/>`+(L?[0,1,2,3,4].map(i=>`<path d="M${62+Math.cos(-1.2+i*.55)*8} ${40+Math.sin(-1.2+i*.55)*8} L${62+Math.cos(-1.4+i*.55)*30} ${40+Math.sin(-1.4+i*.55)*30}" stroke="#c46a3c" stroke-width="4" stroke-linecap="round" opacity=".75"/>`).join('')+`<path d="M62 40 m-12 0 a12 12 0 1 1 12 12 a7 7 0 1 1 -6 -8" fill="none" stroke="${dk}" stroke-width="2" opacity=".6"/>`:'')+`<path d="M34 30 Q28 46 36 58 L44 54 Q38 44 42 32Z" fill="${shadeHex(c,-.25)}" ${st}/>`+hi(66,20,10,4)+eye(38,40,4.2)}
  else if(fam==='turtle'){s+=`<ellipse cx="34" cy="60" rx="13" ry="6" transform="rotate(30 34 60)" fill="${lt}" ${st}/><ellipse cx="86" cy="60" rx="9" ry="5" transform="rotate(-30 86 60)" fill="${lt}" ${st}/><ellipse cx="36" cy="22" rx="13" ry="6" transform="rotate(-30 36 22)" fill="${lt}" ${st}/><circle cx="17" cy="40" r="11" fill="${lt}" ${st}/>`;
   s+=`<ellipse cx="60" cy="40" rx="36" ry="24" fill="${G}" ${st}/>`+(L?`<path d="M50 30 L60 24 L70 30 L70 44 L60 50 L50 44Z" fill="none" stroke="${dk}" stroke-width="1.8" opacity=".6"/><path d="M50 30 L38 26 M70 30 L82 26 M70 44 L84 50 M50 44 L36 50 M60 24 L60 17 M60 50 L60 63" stroke="${dk}" stroke-width="1.6" opacity=".5"/>`:'')+hi(54,24,14,4)+eye(14,37,3.6)+blush(16,45)}
  const W=120,Hh=80;return `<svg width="${sz}" height="${Math.round(sz*2/3)}" viewBox="${fam==='seahorse'?'4 0 112 80':'0 0 '+W+' '+Hh}" aria-hidden="true" style="overflow:visible">${grad}${s}</svg>`}
@@ -1802,6 +1905,7 @@ function buildFishMesh(f){const g=Geo(),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}]
   if(o.spots||o.dots)for(let i=0;i<9;i++){const a=i*2.4,zz=(i/9-.5)*Lz*1.4,yy=Math.sin(a)*.5;for(const s of[-1,1])ell(g,ID,s*w*Math.sqrt(1-yy*yy)*.98,yy*h,zz,.006,.014,.014,o.spots==='w'?wh:o.dots?hex3('#7fd3ff'):c2.map(v=>v*.7),0,6,8)}
   if(o.yuzu){cyl(g,ID,0,h*.9,.02,.012,.01,.06,hex3('#7a5a2e'),0,12);ell(g,ID,.05,h+.06,.02,.055,.012,.03,hex3('#7cc55a'),0,6,10,0,-.3)}
   if(o.lure){cyl(g,ID,0,h*.8,Lz*.6,.006,.006,.12,c2,0,12);ell(g,ID,0,h*.8+.13,Lz*.75,.03,.03,.03,hex3('#fff3a0'),-1,6,10)}
+  if(o.wing)for(const sd of[-1,1])fin(g,[[sd*w*.9,0,Lz*.3],[sd*.32,h*.4,-Lz*.1],[sd*.26,0,-Lz*.6]],lt);if(o.sword)ell(g,ID,0,-h*.1,Lz+.12,.01,.012,.16,c2,0,6,8);
   eyes3(w*.78,h*.25,Lz*.62,.035*Math.min(1.3,o.eye?1.3:1));blush3(w*.85,-h*.15,Lz*.5)}
  else if(fam==='puffer'){const b0=g.p.length/3;ell(g,ID,0,0,0,.2,.19,.21,c,0,12,18);belly(g,b0,0,-.15,lt);for(let i=0;i<26;i++){const a=i*2.39996,yv=1-(i+.5)/26*2,r=Math.sqrt(1-yv*yv),d=[Math.cos(a)*r,yv,Math.sin(a)*r];if(d[2]>.85)continue;const P=[d[0]*.2,d[1]*.19,d[2]*.21];ell(g,ID,P[0]*1.08,P[1]*1.08,P[2]*1.08,.018,.018,.018,c2,0,6,8)}
   ell(g,ID,0,0,-.24,.012,.07,.06,c2,0,6,10);eyes3(.12,.06,.15,.045);blush3(.14,-.04,.13);ell(g,ID,0,-.02,.21,.03,.025,.02,hex3('#ff8f8f'),0,6,8)}
@@ -1810,9 +1914,12 @@ function buildFishMesh(f){const g=Geo(),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}]
  else if(fam==='octo'){ell(g,ID,0,.08,-.03,.17,.16,.17,c,0,9,14);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;ell(g,ID,Math.cos(a)*.12,-.08,Math.sin(a)*.12,.035,.1,.035,c2,0,6,10,-a,.5)}eyes3(.08,.08,.12,.04);blush3(.11,0,.12)}
  else if(fam==='seahorse'){ell(g,ID,0,.12,0,.08,.16,.09,c,0,8,12);ell(g,ID,0,.3,.02,.075,.075,.075,c,0,8,12);cyl(g,ID,0,.29,.06,.022,.016,.09,c2,0,12);ell(g,ID,0,.28,.15,.02,.02,.04,c2,0,6,8);ell(g,ID,0,-.08,-.04,.05,.08,.05,c2,0,6,10);ell(g,ID,0,-.16,.02,.04,.04,.04,c2,0,6,10);ell(g,ID,0,.15,-.09,.01,.06,.04,c2,0,6,8);eyes3(.05,.33,.04,.025)}
  else if(fam==='sunfish'){const b0=g.p.length/3;ell(g,ID,0,0,0,.07,.26,.3,c,0,12,18);belly(g,b0,-.02,-.22,lt);ell(g,ID,0,.34,-.06,.012,.14,.06,c2,0,6,10);ell(g,ID,0,-.34,-.06,.012,.14,.06,c2,0,6,10);ell(g,ID,0,0,-.31,.03,.22,.04,c2,0,6,10);eyes3(.055,.06,.18,.035);blush3(.06,-.03,.17)}
- else if(fam==='shark'){const W=o.wide?1.25:1;const b0=g.p.length/3;ell(g,ID,0,0,0,.1*W,.1,.36,c,0,12,20);belly(g,b0,.0,-.07,wh);fin(g,[[0,.08,.06],[0,.3,-.06],[0,.08,-.12]],c2);fin(g,[[0,.02,-.3],[0,.26,-.5],[0,.03,-.4],[0,-.14,-.46]],c2);for(const s of[-1,1])ell(g,ID,s*.12*W,-.05,.06,.09,.012,.05,c2,0,6,10,s*.5);
+ else if(fam==='shark'){const W=o.wide?1.25:1;const b0=g.p.length/3;ell(g,ID,0,0,0,.1*W,.1,.36,c,0,12,20);belly(g,b0,.0,-.07,wh);if(o.hammer)ell(g,ID,0,.01,.3,.2,.035,.05,c,0,8,14);fin(g,[[0,.08,.06],[0,.3,-.06],[0,.08,-.12]],c2);fin(g,[[0,.02,-.3],[0,.26,-.5],[0,.03,-.4],[0,-.14,-.46]],c2);for(const s of[-1,1])ell(g,ID,s*.12*W,-.05,.06,.09,.012,.05,c2,0,6,10,s*.5);
   if(o.spots)for(let i=0;i<14;i++){const zz=(i/14-.5)*.6,a=(i*1.7)%1*.8+.1;for(const s of[-1,1])ell(g,ID,s*.1*W*Math.cos(a)*.98,Math.sin(a)*.1,zz,.008,.014,.014,wh,0,6,8)}
   eyes3(.075*W,.03,.24,.028)}
+ else if(fam==='ray'){const B=o.big?1.3:1;ell(g,ID,0,0,0,.34*B,.035,.24*B,c,0,8,20);ell(g,ID,0,-.012,0,.3*B,.025,.2*B,lt,0,6,18);ell(g,ID,0,0,-.42*B,.01,.01,.22*B,c2,0,6,8);eyes3(.06,.03,.14*B,.025)}
+ else if(fam==='crab'){ell(g,ID,0,0,0,.2,.1,.15,c,0,10,16);for(const sd of[-1,1]){for(let i=0;i<3;i++)ell(g,ID,sd*.24,-.04,-.06+i*.06,.09,.016,.016,c2,0,6,8,0,sd*-.5);ell(g,ID,sd*.2,.04,.18,.06,.05,.05,c,0,8,12);ell(g,ID,sd*.07,.13,.1,.012,.05,.012,c2,0,6,8)}eyes3(.06,.18,.11,.03);blush3(.15,.0,.13)}
+ else if(fam==='naut'){ell(g,ID,0,.02,-.04,.1,.2,.2,c,0,10,16);for(let i=0;i<5;i++)ell(g,ID,0,.02,-.04,.104,.2-i*.005,.012,hex3('#c46a3c'),0,6,16,0,i*.6-1.2);for(let i=0;i<6;i++)ell(g,ID,(i%3-1)*.03,-.08+(i>2?.03:0),.2,.012,.012,.08,c2,0,6,8);eyes3(.07,.02,.14,.03)}
  else if(fam==='turtle'){ell(g,ID,0,.04,0,.22,.1,.27,c,0,12,18);ell(g,ID,0,.0,0,.215,.035,.265,lt,0,8,18);for(let i=0;i<5;i++)ell(g,ID,(i%2?.08:-.08)*(i>2?1:0)+(i===0?0:0),.12,(i-2)*.08,.05,.02,.05,c2,0,6,10);ell(g,ID,0,.03,.33,.07,.065,.08,lt,0,8,12);for(const [x,z,a] of [[.2,.14,.6],[-.2,.14,-.6],[.16,-.18,-.4],[-.16,-.18,.4]])ell(g,ID,x,-.01,z,.11,.02,.05,lt,0,6,10,a);eyes3(.05,.06,.37,.022)}
  return g}
 
@@ -1983,7 +2090,7 @@ $('fxBtn').onclick=fishAction;$('fxX').onclick=closeFishing;$('fxDex').onclick=d
 function repair(){const have=new Set(Object.values(S.tiles).filter(v=>v.t==='w').map(v=>v.id));let n=0;for(const w of learned())if(!have.has(w.id)&&plant({t:'w',id:w.id}))n++;for(const [k,v] of Object.entries(S.tiles))if(v.t==='w'&&!byId(v.id))delete S.tiles[k];if(n)saveLocal()}
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
-if(!S.island)onboard();else daily();
+S.lex=S.lex||{};if(!S.island)onboard();else{daily();setTimeout(()=>a2hsAsk(),1500)}bookReady();
 caps();cloud();
 }
 </script>
