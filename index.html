@@ -184,6 +184,20 @@ html.night .isname,html.night h2{color:#fff8dc}
 @media(prefers-reduced-motion:reduce){.rxBreath .ring{animation:none}}
 /* fishing */
 #fx{position:fixed;inset:0;z-index:80;background:#000;overflow:hidden}
+#fxCv::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(10,30,60,.42));opacity:0;transition:opacity .5s}#fx.tense #fxCv::after{opacity:1}
+.emo .bang{display:block;font:900 40px/1 system-ui,sans-serif;color:#ff5a4e;-webkit-text-stroke:2px #fff;text-shadow:0 3px 8px rgba(0,0,0,.25);animation:bang .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bang{0%{transform:scale(.2) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+.fq-fish{position:relative;width:200px;height:132px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 55%,#d8f3ff 0,#bfe8ff 45%,rgba(191,232,255,0) 70%);animation:fpop .55s cubic-bezier(.3,1.5,.5,1)}
+.fq-fish svg{position:relative;z-index:1;animation:fwig 1.6s ease-in-out .5s infinite;filter:drop-shadow(0 6px 6px rgba(40,80,120,.22))}
+.fq-fish i{position:absolute;bottom:10px;width:10px;height:10px;border-radius:50%;border:2px solid rgba(120,190,230,.7);background:rgba(255,255,255,.5);animation:bub 2.4s ease-in infinite}
+.fq-fish i:nth-child(1){left:22%}.fq-fish i:nth-child(2){left:70%;width:7px;height:7px;animation-delay:.8s}.fq-fish i:nth-child(3){left:48%;width:6px;height:6px;animation-delay:1.5s}
+.fq-fish.r3{background:radial-gradient(circle at 50% 55%,#fff3c4 0,#ffe39a 40%,rgba(255,227,154,0) 70%)}.fq-fish.r4{background:conic-gradient(from 0deg,#ffe08a,#ffb3c7,#bde6ff,#c9f2b4,#ffe08a);-webkit-mask:radial-gradient(circle,#000 52%,transparent 71%);mask:radial-gradient(circle,#000 52%,transparent 71%)}
+.fq-fish.r4{-webkit-mask:none;mask:none;background:radial-gradient(circle at 50% 55%,#fff7d6 0,#ffd6e4 35%,#d6efff 55%,rgba(214,239,255,0) 72%)}
+@keyframes fpop{0%{transform:scale(.3) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fwig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.dx svg{filter:drop-shadow(0 3px 3px rgba(40,80,120,.15))}.dx.lock svg{filter:none;opacity:.8}
+@media(prefers-reduced-motion:reduce){.fq-fish,.fq-fish svg,.fq-fish i{animation:none}}
 #fxCv{position:absolute;inset:0}#fxCv canvas{display:block;width:100%;height:100%;touch-action:none}
 #fx .rxTop .chip{pointer-events:auto}
 .fxMsg{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);max-width:88vw;background:rgba(255,251,239,.94);color:#5b4636;border-radius:18px;padding:10px 16px;font-weight:800;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;z-index:2}
@@ -803,6 +817,7 @@ function say(t){webSpeak(t)}
 let AC=null;
 function sfx(k){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  if(k==='splash'||k==='swish'){const n=AC.currentTime,len=AC.sampleRate*.5|0,bf=AC.createBuffer(1,len,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,k==='splash'?2:3);const sr=AC.createBufferSource();sr.buffer=bf;const f=AC.createBiquadFilter();f.type=k==='splash'?'lowpass':'bandpass';f.frequency.setValueAtTime(k==='splash'?1800:900,n);f.frequency.exponentialRampToValueAtTime(k==='splash'?300:2600,n+.4);const g=AC.createGain();g.gain.value=k==='splash'?.35:.18;sr.connect(f).connect(g).connect(AC.destination);sr.start(n);return}
+ if(k==='reel'){const n=AC.currentTime;for(let i=0;i<14;i++){const o=AC.createOscillator(),g=AC.createGain(),q=n+i*.075;o.type='square';o.frequency.value=1500+i*30;g.gain.setValueAtTime(.05,q);g.gain.exponentialRampToValueAtTime(.0001,q+.025);o.connect(g).connect(AC.destination);o.start(q);o.stop(q+.03)}return}
  if(k==='plop'){const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(700,n);o.frequency.exponentialRampToValueAtTime(180,n+.12);g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.18);return}
  if(k==='win'){const n=AC.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n+i*.09);g.gain.exponentialRampToValueAtTime(.12,n+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,n+i*.09+.35);o.connect(g).connect(AC.destination);o.start(n+i*.09);o.stop(n+i*.09+.4)});return}
  const seq={ok:[[784,.09],[1047,.14]],no:[[330,.16],[262,.2]],coin:[[1319,.06],[1760,.12]],pop:[[523,.08]],plant:[[523,.08],[659,.08],[784,.16]],tap:[[880,.04]]}[k];let t=AC.currentTime;
@@ -1538,7 +1553,7 @@ function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;const vis=E3.where==='r
  if(E3.dirty){free(E3.stat);E3.stat=upload(buildIslandGeo());E3.dirty=false;if(!E3.sb)E3.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E3.spr),gl.STATIC_DRAW);E3.sn=E3.spr.length/8}
  if(E3.auto&&mo)E3.tgt.yaw+=dt*.12;if(E3.where==='relax'&&mo&&!E3.auto&&performance.now()-(E3.touched||0)>6000)E3.tgt.yaw+=Math.sin(t*.07)*dt*.02;
  const c=E3.cam,g=E3.tgt,k=1-Math.exp(-dt*3.2);let dy=g.yaw-c.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.yaw+=dy*k;for(const p of['pitch','dist','tx','ty','tz'])c[p]+=(g[p]-c[p])*k;
- const eye=eyeOf(c),P=M4.per(.95,W/H,.1,260),V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),VP=M4.mul(P,V);E3.VP=VP;
+ const eye=eyeOf(c);if(E3.shk>.002){const a=E3.shk;eye[0]+=(Math.random()-.5)*a;eye[1]+=(Math.random()-.5)*a;eye[2]+=(Math.random()-.5)*a;E3.shk*=Math.exp(-dt*8)}const P=M4.per(.95,W/H,.1,260),V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),VP=M4.mul(P,V);E3.VP=VP;
  const T=TOD[curTod()],fog=hex3(T.hor),Ln=Math.hypot(...T.L),L=T.L.map(v=>v/Ln),fd=E3.where==='relax'?.011:.016;
  gl.viewport(0,0,W,H);gl.clearColor(fog[0],fog[1],fog[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  /* sky */
@@ -1668,7 +1683,7 @@ function capyFrame(t,dt,b,eye,mo){if(!E3.cp)E3.cp=buildCapyParts();const relax=E
  const br=mo?Math.sin(t*2.2)*.018:0,base=M4.mul(Mx(px,py+jy,pz,ry+spin,0,0,sc,sc,sc),Mx(0,0,0,0,0,0,sqx,sqy,sqx));
  if(!relax&&!fishing)drawMesh(E3.cp.shadow,Mx(px,py+.006,pz,ry,0,0,sc*(1-jy*.8),1,sc*(1-jy*.8)));
  drawMesh(E3.cp.body,M4.mul(base,Mx(0,0,0,0,0,0,1,1+br,1)));
- if(fishing){const bend=FI.phase==='bite'?.55+Math.sin(t*30)*.05:FI.phase==='reel'?.7:(FI.dip&&t-FI.dip<.25)?.22:FI.phase==='cast'?-.4+Math.min(1,(t-(FI.cast?FI.cast.t0:t))/.25)*.4:0;const Mr=M4.mul(base,Mx(.26,.4,.24,0,.78+bend,-.12,1,1,1));drawMesh(E3.rod,Mr);const tp=M4.xf(Mr,[0,1.35,0,1]);E3.rodTip=[tp[0],tp[1],tp[2]]}
+ if(fishing){const bend=Math.max(-1,Math.min(1.3,FI.rodB||0));const Mr=M4.mul(base,Mx(.26,.4,.24,0,.78+bend,-.12,1,1,1));if(!(FI.catchAnim&&FI.catchAnim.held))drawMesh(S.rod==='gold'&&E3.rodG?E3.rodG:E3.rod,Mr);const tp=M4.xf(Mr,[0,1.35,0,1]);E3.rodTip=[tp[0],tp[1],tp[2]]}
  const Hm=M4.mul(base,Mx(0,.42+br*.6,.2,CA.hy,CA.hp,CA.hr,1,1,1));drawMesh(E3.cp.head,Hm);
  drawMesh(closed?E3.cp.closed:E3.cp.eyes,M4.mul(Hm,Mx(0,.215,.335,0,0,0,1,1,1)));
  const of=S.outfit||'none';let yy=.5;if(of==='flower')drawMesh(E3.cp.hats.flower,M4.mul(Hm,Mx(0,.41,.1,0,0,0,1,1,1)));if(of==='straw'){drawMesh(E3.cp.hats.straw,M4.mul(Hm,Mx(0,.4,.08,0,-.08,0,1,1,1)));yy=.6}if(of==='grad'){drawMesh(E3.cp.hats.grad,M4.mul(Hm,Mx(0,.41,.08,0,-.06,0,1,1,1)));yy=.6}if(of==='ribbon')drawMesh(E3.cp.hats.ribbon,M4.mul(Hm,Mx(.19,.43,.06,0,0,-.4,1,1,1)));
@@ -1715,28 +1730,218 @@ const FISH=[['sardine','沙丁魚',1,'S','any','#9fb7c9',10],['clown','小丑魚
  ['seahorse','海馬',3,'S','day','#ffb347',120],['dorado','鬼頭刀',3,'L','day','#7fcf6a',140],['tuna','鮪魚',3,'XL','any','#4a6fa5',180],['sunfish','翻車魚',3,'XL','day','#a9b6c2',200],['lantern','燈籠魚',3,'S','night','#6fb0ff',150],['shark','小鯊魚',3,'L','any','#8a9aa8',200],['turtle','海龜',3,'L','day','#7fae6b',160],
  ['oarfish','皇帶魚',4,'XL','night','#e0e6ff',400],['whaleshark','鯨鯊',4,'XL','day','#5d7fa6',500],['yuzufish','柚子魚',4,'M','any','#ffc93a',600]];
 const FSZ={S:[.32,8,25],M:[.5,25,60],L:[.72,60,150],XL:[1,150,400]},RARN=['','常見','少見','稀有','傳說'];
-const FI={phase:'off',bob:null,fishes:[],target:null,t0:0,nib:0,nextNib:0,biteEnd:0,q:null,catchAnim:null,splashes:[]};
-function fishSvg(f,sz=64){const c=f[5];return `<svg width="${sz}" height="${sz*.6}" viewBox="0 0 100 60" aria-hidden="true"><path d="M78 30L98 12V48Z" fill="${c}" stroke="#2a3a4a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="45" cy="30" rx="38" ry="22" fill="${c}" stroke="#2a3a4a" stroke-width="2.5"/><path d="M40 9q10 -8 22 2" fill="${c}" stroke="#2a3a4a" stroke-width="2.5"/><ellipse cx="38" cy="36" rx="22" ry="9" fill="#fff" opacity=".35"/><circle cx="22" cy="25" r="5" fill="#fff"/><circle cx="21" cy="25" r="3" fill="#2a3a4a"/><path d="M30 38q4 3 8 0" stroke="#2a3a4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+const FI={phase:'off',bob:null,fishes:[],target:null,t0:0,nib:0,nextNib:0,biteEnd:0,q:null,catchAnim:null,splashes:[],foams:[],drops:[],rodB:0,rodV:0,bs:0,bv:0,hook:null};
+/* ================= 釣魚 v2：畫風、動畫、手感 ================= */
+const FSHAPE={sardine:['fish',{H:12,line:1}],clown:['fish',{H:17,bands:1}],mackerel:['fish',{H:13,wavy:1}],horse:['fish',{H:14,line:1,scute:1}],goby:['fish',{H:12,spots:'d',eye:6.5}],
+ bream:['fish',{H:21,dots:1}],flounder:['flat'],puffer:['puffer'],squid:['squid'],octopus:['octo'],seahorse:['seahorse'],dorado:['fish',{H:16,crest:1,spots:'w'}],tuna:['fish',{H:18,finlets:1}],
+ sunfish:['sunfish'],lantern:['fish',{H:15,lure:1,eye:6.5}],shark:['shark'],turtle:['turtle'],oarfish:['fish',{H:8,x0:6,x1:104,oar:1}],whaleshark:['shark',{spots:1,wide:1}],yuzufish:['fish',{H:20,yuzu:1}]};
+function shadeHex(h,k){const c=hex3(h).map(v=>k<0?v*(1+k):v+(1-v)*k);return'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')}
+let FSID=0;
+function fishSvg(f,sz=64,lock){const id='fs'+(++FSID),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}],c=lock?'#cfc8b9':f[5],dk=lock?'#b5ad9c':shadeHex(c,-.42),c2=lock?'#c3bcac':shadeHex(c,-.16),lt=lock?'#cfc8b9':shadeHex(c,.55),cy=40;
+ const L=!lock,eye=(x,y,r=4.6)=>L?`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${dk}" stroke-width="1.6"/><circle cx="${x-r*.18}" cy="${y+r*.08}" r="${r*.66}" fill="#2b2230"/><circle cx="${x-r*.42}" cy="${y-r*.3}" r="${r*.26}" fill="#fff"/>`:'',
+  blush=(x,y)=>L?`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#ff7f9f" opacity=".45"/>`:'',
+  grad=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${lt}"/></linearGradient><radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff9c4"/><stop offset=".45" stop-color="#ffe066" stop-opacity=".9"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient></defs>`,
+  st=`stroke="${dk}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`,G=`url(#${id}g)`,hi=(x,y,rx,ry)=>L?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".38"/>`:'';
+ let s='';
+ if(fam==='fish'){const H=o.H,x0=o.x0||16,x1=o.x1||86,T=Math.max(9,H*.95),m=(x0+x1)/2;
+  const body=`M${x0} ${cy} C${x0} ${cy-H*.95} ${x0+18} ${cy-H} ${m} ${cy-H*.98} C${x1-12} ${cy-H*.9} ${x1-2} ${cy-H*.38} ${x1} ${cy} C${x1-2} ${cy+H*.38} ${x1-12} ${cy+H*.9} ${m} ${cy+H*.98} C${x0+18} ${cy+H} ${x0} ${cy+H*.95} ${x0} ${cy}Z`;
+  s+=`<path d="M${x1-3} ${cy} L${x1+20} ${cy-T} Q${x1+12} ${cy} ${x1+20} ${cy+T}Z" fill="${c2}" ${st}/>`;
+  if(o.crest||o.oar)s+=`<path d="M${x0+6} ${cy-H*.8} C${x0+14} ${cy-H-14} ${x1-20} ${cy-H-10} ${x1-6} ${cy-H*.55}Z" fill="${o.oar&&L?'#ff6b6b':c2}" ${st}/>`;
+  else s+=`<path d="M${m-12} ${cy-H*.9} Q${m} ${cy-H-13} ${m+16} ${cy-H*.75}Z" fill="${c2}" ${st}/>`;
+  s+=`<path d="M${m+4} ${cy+H*.85} Q${m+12} ${cy+H+8} ${m+20} ${cy+H*.6}Z" fill="${c2}" ${st}/>`;
+  if(o.finlets&&L)for(let i=0;i<4;i++){const x=x1-20+i*5;s+=`<path d="M${x} ${cy-H*.62+i*1.6} l3 -4 l2 4Z M${x} ${cy+H*.62-i*1.6} l3 4 l2 -4Z" fill="#ffd54f" stroke="${dk}" stroke-width="1"/>`}
+  s+=`<clipPath id="${id}c"><path d="${body}"/></clipPath><path d="${body}" fill="${G}"/><g clip-path="url(#${id}c)">`;
+  if(L){s+=`<ellipse cx="${m-4}" cy="${cy+H*.75}" rx="${(x1-x0)*.48}" ry="${H*.55}" fill="${lt}" opacity=".85"/>`;
+   if(o.bands)for(const x of[x0+16,m+4,x1-10])s+=`<rect x="${x-4}" y="0" width="8" height="80" rx="3" fill="#fff" stroke="#2b2230" stroke-width="1.8"/>`;
+   if(o.wavy)for(const y of[cy-H*.75,cy-H*.45])s+=`<path d="M${x0+18} ${y} q5 -4 10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="${dk}" stroke-width="2.2" opacity=".75"/>`;
+   if(o.line)s+=`<path d="M${x0+14} ${cy+1} Q${m} ${cy-3} ${x1} ${cy}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/>`;
+   if(o.scute)for(let x=m;x<x1-2;x+=5)s+=`<path d="M${x} ${cy-2} l2.5 2.5 l-2.5 2.5" fill="none" stroke="${dk}" stroke-width="1.3" opacity=".6"/>`;
+   if(o.spots||o.dots){const pts=[[.35,-.5],[.5,-.2],[.62,-.6],[.75,-.3],[.45,.15],[.85,-.55],[.58,.1]];for(const [a,b] of pts)s+=`<circle cx="${x0+(x1-x0)*a}" cy="${cy+H*b}" r="${o.dots?1.8:2.4}" fill="${o.spots==='w'?'#fff':o.dots?'#7fd3ff':dk}" opacity=".8"/>`}
+   if(o.oar)for(let x=x0+16;x<x1-6;x+=9)s+=`<path d="M${x} ${cy+1} l4 -3" stroke="${dk}" stroke-width="1.4" opacity=".5"/>`}
+  s+=`</g><path d="${body}" fill="none" ${st}/>`+hi(m-6,cy-H*.55,(x1-x0)*.22,H*.18);
+  if(L){s+=`<path d="M${x0+15} ${cy-H*.55} Q${x0+21} ${cy} ${x0+15} ${cy+H*.55}" fill="none" stroke="${dk}" stroke-width="1.8" opacity=".55"/>`;
+   s+=`<path d="M${x0+24} ${cy+3} q7 -1 9 6 q-7 2 -9 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`;
+   s+=eye(x0+9,cy-Math.min(5,H*.3),o.eye||(H<10?3.4:4.6))+blush(x0+12,cy+Math.min(6,H*.45))+`<path d="M${x0+1.5} ${cy+2.5} q3 2 6 0" fill="none" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`;
+   if(o.lure)s+=`<path d="M${x0+10} ${cy-H*.9} Q${x0+4} ${cy-H-18} ${x0-6} ${cy-H-10}" fill="none" stroke="${dk}" stroke-width="2"/><circle cx="${x0-6}" cy="${cy-H-10}" r="9" fill="url(#${id}r)"/><circle cx="${x0-6}" cy="${cy-H-10}" r="3.4" fill="#fff6b0" stroke="#e0a800" stroke-width="1.2"/>`;
+   if(o.yuzu)s+=`<path d="M${m-2} ${cy-H*.98} q-2 -6 2 -9" fill="none" stroke="#7a5a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M${m} ${cy-H-8} q12 -9 20 -2 q-10 8 -20 2Z" fill="#7cc55a" stroke="#4e8f3a" stroke-width="1.8"/>`+[[.35,-.3],[.55,-.55],[.7,-.15],[.45,.1]].map(([a,b])=>`<circle cx="${x0+(x1-x0)*a}" cy="${cy+H*b}" r="1.2" fill="${dk}" opacity=".35"/>`).join('');
+   if(o.oar)s+=`<path d="M${x0+6} ${cy-H*.8} l-4 -14 M${x0+9} ${cy-H*.85} l0 -17 M${x0+12} ${cy-H*.9} l4 -15" stroke="#ff6b6b" stroke-width="2.6" stroke-linecap="round"/>`}}
+ else if(fam==='puffer'){const X=58,Y=42,R=26;s+=`<path d="M${X+R-4} ${Y} L${X+R+18} ${Y-12} Q${X+R+12} ${Y} ${X+R+18} ${Y+12}Z" fill="${c2}" ${st}/>`;
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.1,ca=Math.cos(a),sa=Math.sin(a);s+=`<path d="M${X+ca*(R-2)-sa*3} ${Y+sa*(R-2)+ca*3} L${X+ca*(R+7)} ${Y+sa*(R+7)} L${X+ca*(R-2)+sa*3} ${Y+sa*(R-2)-ca*3}Z" fill="${c2}" stroke="${dk}" stroke-width="1.6" stroke-linejoin="round"/>`}
+  s+=`<circle cx="${X}" cy="${Y}" r="${R}" fill="${G}" ${st}/>`+(L?`<ellipse cx="${X+2}" cy="${Y+12}" rx="${R*.8}" ry="${R*.45}" fill="${lt}" opacity=".8"/>`+[[-8,-14],[6,-18],[14,-8],[-2,-6]].map(([a,b])=>`<circle cx="${X+a}" cy="${Y+b}" r="2.2" fill="${dk}" opacity=".45"/>`).join(''):'')+hi(X-6,Y-14,9,5)+eye(X-12,Y-6,6)+blush(X-12,Y+6)+(L?`<circle cx="${X-R+3}" cy="${Y+4}" r="3" fill="#ff8f8f" stroke="${dk}" stroke-width="1.6"/><path d="M${X+4} ${Y+2} q8 -2 10 6 q-8 2 -10 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`:'')}
+ else if(fam==='flat'){s+=`<path d="M96 40 L114 28 Q108 40 114 52Z" fill="${c2}" ${st}/><ellipse cx="56" cy="40" rx="46" ry="25" fill="${c2}" stroke="${dk}" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round"/><ellipse cx="56" cy="40" rx="46" ry="25" fill="none" stroke="${dk}" stroke-width="1.2" opacity=".5"/>`;
+  s+=`<ellipse cx="56" cy="40" rx="38" ry="19" fill="${G}" ${st}/>`+(L?[[44,48],[62,32],[72,46],[52,30],[80,38],[38,40]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${dk}" opacity=".35"/>`).join(''):'')+hi(50,30,16,4)+eye(28,32,4.2)+eye(38,27,4.2)+(L?`<path d="M19 44 q4 2 7 -1" fill="none" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`:'')}
+ else if(fam==='squid'){s+=`<path d="M86 30 L108 18 L104 40Z M86 50 L108 62 L104 40Z" fill="${c2}" ${st}/>`;
+  for(let i=0;i<5;i++){const y=34+i*3.4;s+=`<path d="M32 ${y} q-8 ${(i-2)*3} -14 ${(i-2)*2.5} t-12 ${(i-2)*4}" fill="none" stroke="${c2}" stroke-width="4.2" stroke-linecap="round"/>`}
+  s+=`<path d="M34 28 Q78 18 106 40 Q78 62 34 52 Z" fill="${G}" ${st}/><ellipse cx="34" cy="40" rx="11" ry="13" fill="${G}" ${st}/>`+(L?[[56,34],[70,42],[62,48],[80,38]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="${dk}" opacity=".35"/>`).join(''):'')+hi(62,30,14,3.5)+eye(33,36,5.6)+blush(37,46)}
+ else if(fam==='octo'){for(let i=0;i<6;i++){const x=36+i*9,d=i%2?1:-1;s+=`<path d="M${x} 44 q${-d*3} 14 ${d*4} 22 q${d*4} 4 ${d*8} -1" fill="none" stroke="${dk}" stroke-width="9.6" stroke-linecap="round"/><path d="M${x} 44 q${-d*3} 14 ${d*4} 22 q${d*4} 4 ${d*8} -1" fill="none" stroke="${c}" stroke-width="6.4" stroke-linecap="round"/>`}
+  s+=`<ellipse cx="60" cy="32" rx="28" ry="24" fill="${G}" ${st}/>`+(L?[[48,18],[66,14],[74,26],[56,24]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${lt}" opacity=".7"/>`).join(''):'')+hi(52,18,10,5)+eye(50,36,4.6)+eye(70,36,4.6)+blush(46,45)+blush(74,45)+(L?`<ellipse cx="60" cy="45" rx="3.4" ry="2.6" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`:'')}
+ else if(fam==='seahorse'){s+=`<path d="M60 58 C62 74 42 76 44 66 C46 58 55 61 52 66" fill="none" stroke="${dk}" stroke-width="9" stroke-linecap="round"/><path d="M60 58 C62 74 42 76 44 66 C46 58 55 61 52 66" fill="none" stroke="${c}" stroke-width="5.6" stroke-linecap="round"/>`;
+  s+=`<path d="M74 40 q12 0 10 12 q-8 -2 -10 -12Z" fill="${c2}" ${st}/><path d="M54 26 C70 24 76 46 62 60 C54 66 46 52 50 42 C52 34 50 30 54 26Z" fill="${G}" ${st}/>`+(L?[34,40,46,52].map(y=>`<path d="M${y<40?52:53} ${y} q6 2 10 0" fill="none" stroke="${dk}" stroke-width="1.3" opacity=".45"/>`).join(''):'');
+  s+=`<path d="M46 18 L26 21 L26 26 L46 25Z" fill="${c2}" ${st}/><circle cx="52" cy="20" r="11" fill="${G}" ${st}/><path d="M50 9 l2 -6 l3 6 l3 -5 l1 7" fill="${c2}" stroke="${dk}" stroke-width="1.6" stroke-linejoin="round"/>`+eye(53,18,4)+blush(56,26)}
+ else if(fam==='sunfish'){s+=`<path d="M58 15 Q66 0 74 15Z M58 65 Q66 80 74 65Z" fill="${c2}" ${st}/><path d="M86 18 Q96 22 92 30 Q98 36 92 42 Q98 50 92 54 Q96 60 86 62Z" fill="${c2}" ${st}/>`;
+  s+=`<ellipse cx="56" cy="40" rx="34" ry="27" fill="${G}" ${st}/>`+(L?`<ellipse cx="54" cy="56" rx="26" ry="9" fill="${lt}" opacity=".7"/>`:'')+hi(50,22,14,5)+eye(32,34,4.6)+blush(34,44)+(L?`<circle cx="24" cy="44" r="2.6" fill="${c2}" stroke="${dk}" stroke-width="1.6"/><path d="M48 42 q8 -2 9 6 q-7 1 -9 -6Z" fill="${c2}" stroke="${dk}" stroke-width="1.6"/>`:'')}
+ else if(fam==='shark'){const W=o.wide;const body=W?`M10 40 C10 26 40 22 70 28 L92 36 L92 44 L70 52 C40 58 10 54 10 40Z`:`M8 42 C18 26 48 24 76 30 L94 37 L94 44 L76 52 C48 58 20 56 8 42Z`;
+  s+=`<path d="M88 38 L114 14 L106 40 L112 56 L88 46Z" fill="${c2}" ${st}/><path d="M42 27 L56 6 L64 27Z" fill="${c2}" ${st}/><path d="M40 52 L34 68 L54 53Z" fill="${c2}" ${st}/>`;
+  s+=`<clipPath id="${id}c"><path d="${body}"/></clipPath><path d="${body}" fill="${G}"/><g clip-path="url(#${id}c)">`+(L?`<ellipse cx="46" cy="58" rx="44" ry="12" fill="#fff" opacity=".85"/>`+(o.spots?[[30,34],[44,30],[58,34],[70,32],[36,44],[52,42],[66,42],[80,38],[24,40],[76,46]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.2" fill="#fff" opacity=".9"/>`).join(''):''):'')+`</g><path d="${body}" fill="none" ${st}/>`+hi(46,31,18,3.5);
+  if(L)s+=[30,34,38].map(x=>`<path d="M${x} 38 q2 5 0 9" fill="none" stroke="${dk}" stroke-width="1.5" opacity=".6"/>`).join('')+eye(W?20:19,W?36:38,3.6)+blush(22,46)+`<path d="M${W?11:12} 46 q6 4 12 1" fill="none" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`}
+ else if(fam==='turtle'){s+=`<ellipse cx="34" cy="60" rx="13" ry="6" transform="rotate(30 34 60)" fill="${lt}" ${st}/><ellipse cx="86" cy="60" rx="9" ry="5" transform="rotate(-30 86 60)" fill="${lt}" ${st}/><ellipse cx="36" cy="22" rx="13" ry="6" transform="rotate(-30 36 22)" fill="${lt}" ${st}/><circle cx="17" cy="40" r="11" fill="${lt}" ${st}/>`;
+  s+=`<ellipse cx="60" cy="40" rx="36" ry="24" fill="${G}" ${st}/>`+(L?`<path d="M50 30 L60 24 L70 30 L70 44 L60 50 L50 44Z" fill="none" stroke="${dk}" stroke-width="1.8" opacity=".6"/><path d="M50 30 L38 26 M70 30 L82 26 M70 44 L84 50 M50 44 L36 50 M60 24 L60 17 M60 50 L60 63" stroke="${dk}" stroke-width="1.6" opacity=".5"/>`:'')+hi(54,24,14,4)+eye(14,37,3.6)+blush(16,45)}
+ const W=120,Hh=80;return `<svg width="${sz}" height="${Math.round(sz*2/3)}" viewBox="${fam==='seahorse'?'4 0 112 80':'0 0 '+W+' '+Hh}" aria-hidden="true" style="overflow:visible">${grad}${s}</svg>`}
+
+/* ---------- 3D 魚模型（釣起來、舉高高時用） ---------- */
+function fin(g,pts,col){const n=pts.length,N=nrm([.35,1,.45]);for(let i=1;i<n-1;i++){const a=vtx(g,pts[0],N,col,0),b=vtx(g,pts[i],N,col,0),c=vtx(g,pts[i+1],N,col,0);g.i.push(a,b,c)}}
+function belly(g,b0,y0,y1,lt){for(let i=b0;i<g.p.length/3;i++){const y=g.p[i*3+1];let k=Math.max(0,Math.min(1,(y0-y)/(y0-y1)));k=k*k*(3-2*k);for(let j=0;j<3;j++)g.c[i*3+j]+=(lt[j]-g.c[i*3+j])*k}}
+function buildFishMesh(f){const g=Geo(),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}],c=hex3(f[5]),c2=c.map(v=>v*.8),lt=c.map(v=>v+(1-v)*.55),wh=COL.white,bk=COL.black,pk=COL.pink;
+ const eyes3=(x,y,z,r)=>{for(const s of[-1,1]){ell(g,ID,s*x,y,z,r*.5,r,r,wh,0,6,10);ell(g,ID,s*(x+r*.35),y,z+r*.1,r*.35,r*.72,r*.62,bk,0,6,10);ell(g,ID,s*(x+r*.55),y+r*.35,z+r*.35,r*.16,r*.22,r*.2,wh,0,6,8)}},
+  blush3=(x,y,z)=>{for(const s of[-1,1])ell(g,ID,s*x,y,z,.012,.022,.035,pk,0,6,8)};
+ if(fam==='fish'){const H=o.H/15,Lz=o.oar?.42:.3,w=.11*Math.min(1.3,H),h=.13*H;const b0=g.p.length/3;ell(g,ID,0,0,0,w,h,Lz,c,0,12,20);belly(g,b0,h*.05,-h*.6,lt);
+  const z0=-Lz*.85,tl=Math.max(.1,h*.85);fin(g,[[0,0,z0],[0,tl,z0-.17],[0,h*.15,z0-.1],[0,0,z0-.06]],c2);fin(g,[[0,0,z0],[0,0,z0-.06],[0,-h*.15,z0-.1],[0,-tl,z0-.17]],c2);
+  const cr=o.crest||o.oar;fin(g,cr?[[0,h*.8,Lz*.7],[0,h*1.45,Lz*.4],[0,h*1.25,-Lz*.4],[0,h*.75,-Lz*.7]]:[[0,h*.85,Lz*.15],[0,h*1.45,-Lz*.15],[0,h*.75,-Lz*.45]],o.oar?hex3('#ff6b6b'):c2);fin(g,[[0,-h*.8,-Lz*.15],[0,-h*1.25,-Lz*.45],[0,-h*.65,-Lz*.55]],c2);
+  for(const s of[-1,1])ell(g,ID,s*w*.95,-h*.25,Lz*.25,.012,.03,.06,c2,0,6,8,s*.4);
+  if(o.bands)for(const z of[Lz*.45,0,-Lz*.6])ell(g,ID,0,0,z,w*1.04,h*1.04*(1-Math.abs(z)/Lz*.3),.025,wh,0,8,14);
+  if(o.spots||o.dots)for(let i=0;i<9;i++){const a=i*2.4,zz=(i/9-.5)*Lz*1.4,yy=Math.sin(a)*.5;for(const s of[-1,1])ell(g,ID,s*w*Math.sqrt(1-yy*yy)*.98,yy*h,zz,.006,.014,.014,o.spots==='w'?wh:o.dots?hex3('#7fd3ff'):c2.map(v=>v*.7),0,6,8)}
+  if(o.yuzu){cyl(g,ID,0,h*.9,.02,.012,.01,.06,hex3('#7a5a2e'),0,12);ell(g,ID,.05,h+.06,.02,.055,.012,.03,hex3('#7cc55a'),0,6,10,0,-.3)}
+  if(o.lure){cyl(g,ID,0,h*.8,Lz*.6,.006,.006,.12,c2,0,12);ell(g,ID,0,h*.8+.13,Lz*.75,.03,.03,.03,hex3('#fff3a0'),-1,6,10)}
+  eyes3(w*.78,h*.25,Lz*.62,.035*Math.min(1.3,o.eye?1.3:1));blush3(w*.85,-h*.15,Lz*.5)}
+ else if(fam==='puffer'){const b0=g.p.length/3;ell(g,ID,0,0,0,.2,.19,.21,c,0,12,18);belly(g,b0,0,-.15,lt);for(let i=0;i<26;i++){const a=i*2.39996,yv=1-(i+.5)/26*2,r=Math.sqrt(1-yv*yv),d=[Math.cos(a)*r,yv,Math.sin(a)*r];if(d[2]>.85)continue;const P=[d[0]*.2,d[1]*.19,d[2]*.21];ell(g,ID,P[0]*1.08,P[1]*1.08,P[2]*1.08,.018,.018,.018,c2,0,6,8)}
+  ell(g,ID,0,0,-.24,.012,.07,.06,c2,0,6,10);eyes3(.12,.06,.15,.045);blush3(.14,-.04,.13);ell(g,ID,0,-.02,.21,.03,.025,.02,hex3('#ff8f8f'),0,6,8)}
+ else if(fam==='flat'){ell(g,ID,0,0,0,.25,.045,.3,c2,0,8,16);ell(g,ID,0,.008,0,.21,.05,.25,c,0,8,16);ell(g,ID,0,.03,-.33,.12,.02,.07,c2,0,6,10);for(const x of[-.04,.04])ell(g,ID,x,.05,.17,.025,.025,.025,wh,0,6,8),ell(g,ID,x,.065,.18,.014,.015,.015,bk,0,6,8)}
+ else if(fam==='squid'){ell(g,ID,0,0,-.08,.09,.09,.26,c,0,9,14);for(const s of[-1,1])ell(g,ID,s*.09,0,-.28,.08,.012,.06,c2,0,6,10);ell(g,ID,0,0,.18,.08,.08,.08,c,0,8,12);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;ell(g,ID,Math.cos(a)*.04,Math.sin(a)*.04,.3,.014,.014,.1,c2,0,6,8)}eyes3(.065,.02,.2,.035)}
+ else if(fam==='octo'){ell(g,ID,0,.08,-.03,.17,.16,.17,c,0,9,14);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;ell(g,ID,Math.cos(a)*.12,-.08,Math.sin(a)*.12,.035,.1,.035,c2,0,6,10,-a,.5)}eyes3(.08,.08,.12,.04);blush3(.11,0,.12)}
+ else if(fam==='seahorse'){ell(g,ID,0,.12,0,.08,.16,.09,c,0,8,12);ell(g,ID,0,.3,.02,.075,.075,.075,c,0,8,12);cyl(g,ID,0,.29,.06,.022,.016,.09,c2,0,12);ell(g,ID,0,.28,.15,.02,.02,.04,c2,0,6,8);ell(g,ID,0,-.08,-.04,.05,.08,.05,c2,0,6,10);ell(g,ID,0,-.16,.02,.04,.04,.04,c2,0,6,10);ell(g,ID,0,.15,-.09,.01,.06,.04,c2,0,6,8);eyes3(.05,.33,.04,.025)}
+ else if(fam==='sunfish'){const b0=g.p.length/3;ell(g,ID,0,0,0,.07,.26,.3,c,0,12,18);belly(g,b0,-.02,-.22,lt);ell(g,ID,0,.34,-.06,.012,.14,.06,c2,0,6,10);ell(g,ID,0,-.34,-.06,.012,.14,.06,c2,0,6,10);ell(g,ID,0,0,-.31,.03,.22,.04,c2,0,6,10);eyes3(.055,.06,.18,.035);blush3(.06,-.03,.17)}
+ else if(fam==='shark'){const W=o.wide?1.25:1;const b0=g.p.length/3;ell(g,ID,0,0,0,.1*W,.1,.36,c,0,12,20);belly(g,b0,.0,-.07,wh);fin(g,[[0,.08,.06],[0,.3,-.06],[0,.08,-.12]],c2);fin(g,[[0,.02,-.3],[0,.26,-.5],[0,.03,-.4],[0,-.14,-.46]],c2);for(const s of[-1,1])ell(g,ID,s*.12*W,-.05,.06,.09,.012,.05,c2,0,6,10,s*.5);
+  if(o.spots)for(let i=0;i<14;i++){const zz=(i/14-.5)*.6,a=(i*1.7)%1*.8+.1;for(const s of[-1,1])ell(g,ID,s*.1*W*Math.cos(a)*.98,Math.sin(a)*.1,zz,.008,.014,.014,wh,0,6,8)}
+  eyes3(.075*W,.03,.24,.028)}
+ else if(fam==='turtle'){ell(g,ID,0,.04,0,.22,.1,.27,c,0,12,18);ell(g,ID,0,.0,0,.215,.035,.265,lt,0,8,18);for(let i=0;i<5;i++)ell(g,ID,(i%2?.08:-.08)*(i>2?1:0)+(i===0?0:0),.12,(i-2)*.08,.05,.02,.05,c2,0,6,10);ell(g,ID,0,.03,.33,.07,.065,.08,lt,0,8,12);for(const [x,z,a] of [[.2,.14,.6],[-.2,.14,-.6],[.16,-.18,-.4],[-.16,-.18,.4]])ell(g,ID,x,-.01,z,.11,.02,.05,lt,0,6,10,a);eyes3(.05,.06,.37,.022)}
+ return g}
+
+/* ---------- 網格、粒子 ---------- */
+function initFishMeshes(){const gl=E3.gl,nv=hex3('#0d2a46');
+ const sb=Geo();ell(sb,ID,0,0,.05,.4,.001,.95,nv,0,6,20);E3.fshB=upload(sb);
+ const stl=Geo();const T=(a,b,c)=>{const i0=vtx(stl,a,[0,1,0],nv,0),i1=vtx(stl,b,[0,1,0],nv,0),i2=vtx(stl,c,[0,1,0],nv,0);stl.i.push(i0,i1,i2)};T([0,0,-.05],[-.34,0,-.58],[0,0,-.36]);T([0,0,-.05],[0,0,-.36],[.34,0,-.58]);E3.fshT=upload(stl);
+ const bo=Geo();ell(bo,ID,0,.05,0,.075,.065,.075,hex3('#ff5a4e'),0,8,14);cyl(bo,ID,0,.0,0,.078,.078,.022,COL.white,0,16);ell(bo,ID,0,-.02,0,.07,.06,.07,COL.white,0,8,14);cyl(bo,ID,0,.1,0,.01,.008,.09,hex3('#333'),0,12);ell(bo,ID,0,.195,0,.016,.016,.016,hex3('#ffd54f'),-1,6,8);E3.bob=upload(bo);
+ const rg=Geo();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,b=(i+1)/32*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.88,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.88,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);
+ const fm=Geo();ell(fm,ID,0,0,0,1,.001,1,COL.white,0,6,20);E3.foam=upload(fm);
+ const rod=Geo();cyl(rod,ID,0,0,0,.024,.009,1.4,hex3('#a27a52'),0,12);cyl(rod,ID,0,0,0,.03,.028,.32,hex3('#5b6fa8'),0,12);ell(rod,ID,.04,.2,0,.035,.045,.03,hex3('#c9ccd6'),0,8,10);for(const y of[.6,.95,1.25])ell(rod,ID,0,y,.02,.012,.012,.008,hex3('#e0e0e0'),0,6,8);E3.rod=upload(rod);
+ const gold=Geo();cyl(gold,ID,0,0,0,.024,.009,1.4,hex3('#f2c14e'),0,12);cyl(gold,ID,0,0,0,.03,.028,.32,hex3('#b04a4a'),0,12);ell(gold,ID,.04,.2,0,.035,.045,.03,hex3('#fff2b0'),0,8,10);E3.rodG=upload(gold);
+ const N=48,L={};for(const [k,sz,val] of [['p',3,0],['n',3,1],['c',3,.97],['w',1,0]]){const a=new Float32Array(N*sz);for(let i=0;i<N;i++)for(let j=0;j<sz;j++)a[i*sz+j]=k==='n'?(j===1?1:0):val;L[k]=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,L[k]);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW)}E3.lineBuf=L;E3.lineArr=new Float32Array(N*3);
+ E3.dropBuf=gl.createBuffer();E3.dropArr=new Float32Array(400*8);E3.fmC={}}
+function fishMesh(f){if(!E3.fmC[f[0]])E3.fmC[f[0]]=upload(buildFishMesh(f));return E3.fmC[f[0]]}
+function drops(x,y,z,n,pow=1,col){for(let i=0;i<n&&FI.drops.length<380;i++){const a=Math.random()*Math.PI*2,r=(.4+Math.random()*.9)*pow;FI.drops.push({x,y,z,vx:Math.cos(a)*r,vy:(1.6+Math.random()*1.8)*pow,vz:Math.sin(a)*r,s:.05+Math.random()*.06,c:col||[.86,.95,1]})}}
+function splashAt(x,z,s=1){FI.splashes.push({x,z,t0:E3.time,s});FI.foams.push({x,z,t0:E3.time,s});drops(x,waterY(x,z,E3.time)+.02,z,Math.round(10+16*s),.75+s*.35)}
+function ripple(x,z,s=.5){FI.splashes.push({x,z,t0:E3.time,s})}
+function fishCam(){const p=fishSpot();Object.assign(E3.tgt,{tx:p.x+.1,ty:0,tz:p.z+3.4,yaw:Math.PI+.22,pitch:.52,dist:7})}
+function fxTense(on){$('fx').classList.toggle('tense',!!on)}
+function fishBang(){const q=E3.capyHead&&scr(E3.capyHead[0],E3.capyHead[1]+.25,E3.capyHead[2]);if(!q)return;const e=document.createElement('div');e.className='emo';e.innerHTML='<b class="bang">！</b>';e.style.left=q[0]+'px';e.style.top=q[1]+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+
+/* ---------- 動作 ---------- */
+function castAt(tx,tz){FI.phase='cast';FI.cast={x1:tx,z1:tz,t0:E3.time,fly:null};FI.rodV-=2;fishUI()}
+function fishAction(){const P=FI.phase;
+ if(P==='ready'||P==='miss'){const p=fishSpot();castAt(p.x+(Math.random()-.5)*2.4,p.z+3.4+Math.random()*2.2);return}
+ if(P==='wait'){if(FI.target&&FI.target.mode==='nibble'){fxSay('太早拉了！魚嚇跑了～');FI.rodV+=3;fishFlee();return}fxSay('魚還沒咬鉤，再等等…',1.6);return}
+ if(P==='bite'){sfx('ok');vib([30,20,60]);FI.phase='quiz';FI.target.mode='hooked';FI.hook={x:FI.bob.x,z:FI.bob.z};E3.shk=.1;FI.rodV+=4;splashAt(FI.bob.x,FI.bob.z,.8);fishUI();startFishQuiz()}}
+function fishFlee(){const f=FI.target;if(f){f.mode='flee';f.h=Math.atan2(f.x-(FI.bob?FI.bob.x:f.x),f.z-(FI.bob?FI.bob.z+1:f.z+1));f.v=3;if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.6)}FI.target=null;FI.bob=null;FI.hook=null;FI.phase='miss';fxTense(0);fishUI()}
+function fishTug(){const f=FI.target;if(!f||!FI.hook)return;const p=fishSpot();FI.hook.x+=(p.x-FI.hook.x)*.35;FI.hook.z+=(p.z+1.3-FI.hook.z)*.35;FI.rodV+=5;E3.shk=.08;vib(40);sfx('splash');splashAt(FI.hook.x,FI.hook.z,1)}
+function reelIn(){const f=FI.target;if(!f){caught();return}const p=fishSpot();FI.phase='reel';fishUI();fxTense(1);
+ FI.catchAnim={t0:E3.time,x0:FI.hook.x,z0:FI.hook.z,x1:p.x+.15,z1:p.z+1.25,f:f.f,leap:null,held:null};sfx('reel');vib([20,30,20,30,20,30,20]);
+ const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.target=null}
+function caught(){fxTense(0);const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
+ S.coins+=f[6];S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
+ if(f[2]>=3)leaves(22);
+ $('fxQ').hidden=false;$('fxQ').classList.add('catch');$('fxQ').innerHTML=`<div class="fq-c"><div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="color:var(--ink);text-shadow:none;margin:2px 0">釣到了${f[1]}！</h2>
+ <div class="mut">${RARN[f[2]]}・${len} 公分${isNewDex?'・<b style="color:var(--orange)">圖鑑新增！</b>':rec?'・<b style="color:var(--orange)">最大紀錄！</b>':''}</div>
+ <div class="rk" style="margin-top:10px"><div><b>+${f[6]}</b><span>葉子幣</span></div><div><b>${FI.q?FI.q.words.length:1}</b><span>複習了幾個字</span></div></div>
+ <div class="fq-w">${(FI.q?FI.q.words:[]).map(x=>`<span><b class="en">${esc(x.w.w)}</b> ${esc(x.w.zh)}${x.isNew?' <em>新種下</em>':''}</span>`).join('')}</div>
+ <div class="center"><button class="btn" id="fqAgain">繼續釣</button><button class="btn w" id="fqDex">看圖鑑</button></div></div>`;
+ $('fqAgain').onclick=()=>{$('fxQ').hidden=true;$('fxQ').classList.remove('catch');FI.catchAnim=null;FI.phase='ready';fishCam();fishUI()};$('fqDex').onclick=dexSheet;FI.phase='caught';fishUI();checkBadges()}
+
+/* ---------- 每一幀 ---------- */
+function steer(f,want,rate,dt){let w=want-f.h;w=Math.atan2(Math.sin(w),Math.cos(w));f.h+=Math.max(-rate*dt,Math.min(rate*dt,w))}
+function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return;const p=fishSpot();dt=Math.min(dt,.05);
+ const tip=E3.rodTip||[p.x+.3,1.4,p.z+.5];
+ /* rod spring */
+ let rT=0;const P=FI.phase;if(P==='cast'){const k=t-FI.cast.t0;rT=k<.28?-.75*Math.min(1,k/.18):(k<.45?.3:0)}else if(P==='bite')rT=.45+Math.sin(t*26)*.08;else if(P==='quiz')rT=.42+Math.sin(t*9)*.1+Math.sin(t*23)*.05;else if(P==='reel')rT=.85+Math.sin(t*30)*.06;else if(P==='wait')rT=Math.sin(t*1.3)*.03;
+ FI.rodV+=((rT-FI.rodB)*150-FI.rodV*13)*dt;FI.rodB+=FI.rodV*dt;
+ /* cast */
+ if(P==='cast'){const c=FI.cast,k=t-c.t0;if(k<.28){FI.bob={x:tip[0],z:tip[2],y:tip[1]-.18,air:1}}else{if(!c.fly){c.fly={t0:t,x0:tip[0],y0:tip[1],z0:tip[2]};sfx('swish')}
+   const q=Math.min(1,(t-c.fly.t0)/.62),e=1-Math.pow(1-q,2.2),wy=waterY(c.x1,c.z1,t);FI.bob={x:c.fly.x0+(c.x1-c.fly.x0)*e,z:c.fly.z0+(c.z1-c.fly.z0)*e,y:c.fly.y0+(wy-c.fly.y0)*q+Math.sin(Math.PI*q)*1.1,air:1};
+   if(q>=1){FI.bob={x:c.x1,z:c.z1,air:0};FI.bs=-.09;FI.bv=-.6;FI.phase='wait';FI.t0=t;FI.rip=t+1.2;sfx('plop');vib(15);splashAt(c.x1,c.z1,.55);fishUI();
+    let best=null,bd=1e9;for(const f of FI.fishes){if(f.mode==='flee')continue;const d=Math.hypot(f.x-c.x1,f.z-c.z1);if(d<bd){bd=d;best=f}}if(!best||bd>6){best=newFish();best.x=c.x1+(Math.random()-.5)*3;best.z=c.z1+1.5+Math.random()*1.5;FI.fishes.push(best)}FI.target=best;best.mode='notice';best.noticeT=t+.8+Math.random()*2.2}}}
+ /* bobber spring */
+ if(FI.bob&&!FI.bob.air){let tg=0;if(P==='bite')tg=-.2+Math.sin(t*22)*.02;if(P==='quiz')tg=-.15+Math.sin(t*7)*.04;FI.bv+=((tg-FI.bs)*60-FI.bv*6)*dt;FI.bs+=FI.bv*dt;
+  if(FI.hook&&(P==='quiz'||P==='bite')){FI.bob.x+=(FI.hook.x+Math.sin(t*3.1)*.18-FI.bob.x)*Math.min(1,dt*4);FI.bob.z+=(FI.hook.z+Math.cos(t*2.3)*.12-FI.bob.z)*Math.min(1,dt*4)}
+  if(P==='wait'&&t>FI.rip){FI.rip=t+1.6+Math.random();ripple(FI.bob.x,FI.bob.z,.35)}
+  if(P==='quiz'&&t>(FI.thr||0)){FI.thr=t+.7+Math.random()*.8;drops(FI.bob.x,waterY(FI.bob.x,FI.bob.z,t),FI.bob.z,6,.6);ripple(FI.bob.x,FI.bob.z,.5);if(Math.random()<.5)sfx('tap')}}
+ /* fish AI */
+ for(const f of FI.fishes){const fz=FSZ[f.f[3]][0];f.a=Math.min(1,(f.a||0)+dt*.8);let want=f.h,spd=f.sp*.55,rate=1.2;
+  if(f.mode==='wander'||f.mode==='notice'&&t<f.noticeT){if(t>f.turnT){f.wh=f.h+(Math.random()-.5)*2.2;f.turnT=t+1.5+Math.random()*2.5}want=f.wh??f.h;const cx=p.x,cz=p.z+4.8;if(Math.hypot(f.x-cx,f.z-cz)>3.4)want=Math.atan2(cx-f.x,cz-f.z);if(f.z<p.z+1.8)want=0;spd*=.8+.4*Math.sin(t*.7+f.x)}
+  else if(f.mode==='notice'&&FI.bob){const hx=f.x+Math.sin(f.h)*fz,hz=f.z+Math.cos(f.h)*fz,dx=FI.bob.x-hx,dz=FI.bob.z-hz,d=Math.hypot(dx,dz);want=Math.atan2(FI.bob.x-f.x,FI.bob.z-f.z);rate=2.2;spd=Math.max(.08,Math.min(.5,d*.6));
+   if(d<.1){f.mode='nibble';f.v=0;FI.nib=1+rnd(3);FI.nextNib=t+.7+Math.random()*.8}}
+  else if(f.mode==='nibble'&&FI.bob){want=Math.atan2(FI.bob.x-f.x,FI.bob.z-f.z);rate=3;spd=0}
+  else if(f.mode==='hooked'&&FI.hook){const hx=FI.bob?FI.bob.x:FI.hook.x,hz=FI.bob?FI.bob.z:FI.hook.z;want=Math.atan2(hx-f.x,hz-f.z)+Math.sin(t*5)*.8;rate=5;spd=0;f.x+=(hx-Math.sin(f.h)*fz*.9-f.x)*Math.min(1,dt*5);f.z+=(hz-Math.cos(f.h)*fz*.9-f.z)*Math.min(1,dt*5)}
+  else if(f.mode==='flee'){spd=f.v;f.v=Math.max(.6,f.v-dt*1.5);f.a=Math.max(0,f.a-dt*1.1)-dt*.8;rate=0}
+  steer(f,want,rate,dt);if(f.mode!=='hooked'){f.v=f.mode==='flee'?f.v:(f.v||0)+(spd-(f.v||0))*Math.min(1,dt*2.2);f.x+=Math.sin(f.h)*f.v*dt;f.z+=Math.cos(f.h)*f.v*dt}
+  f.ph=(f.ph||0)+dt*(3+(f.mode==='hooked'?14:(f.v||0)*16));
+  if(f.poke){const k=(t-f.poke)/.3;f.pk=k<1?Math.sin(Math.PI*k)*.09:0}}
+ for(let i=FI.fishes.length-1;i>=0;i--)if(FI.fishes[i].mode==='flee'&&FI.fishes[i].a<=0){FI.fishes.splice(i,1);FI.fishes.push(newFish())}
+ if(P==='wait'&&FI.target&&FI.target.mode==='nibble'&&t>FI.nextNib){const f=FI.target;
+  if(FI.nib>0){FI.nib--;FI.bv-=1.1;FI.rodV+=1.6;f.poke=t;ripple(FI.bob.x,FI.bob.z,.45);sfx('tap');vib(12);FI.nextNib=t+.85+Math.random()*1}
+  else{FI.phase='bite';f.poke=t;FI.bv-=2.2;FI.rodV+=3;FI.hook={x:FI.bob.x,z:FI.bob.z};FI.biteEnd=t+(f.f[2]>=3?.9:1.15);sfx('splash');vib([50,30,50]);E3.shk=.09;splashAt(FI.bob.x,FI.bob.z,.9);fishBang();fxTense(1);fxSay('<b style="font-size:20px">咬鉤了！快按「拉！」</b>',1);fishUI()}}
+ if(P==='bite'&&t>FI.biteEnd){fxSay('太慢了，魚把餌吃掉溜走了～');fishFlee()}
+ if(P==='wait'&&FI.target&&FI.target.mode==='notice'&&t-FI.t0>14){fxSay('這裡好像沒魚，換個地方拋竿吧');FI.bob=null;FI.target.mode='wander';FI.target=null;FI.phase='ready';fishUI()}
+ /* catch: reel → leap → hold */
+ const C=FI.catchAnim;let fishPos=null;
+ if(C){const k=(t-C.t0)/1.15;if(P==='reel'&&k<1){const e=k*k*(3-2*k),x=C.x0+(C.x1-C.x0)*e+Math.sin(t*9)*.22*(1-e),z=C.z0+(C.z1-C.z0)*e;C.sx=x;C.sz=z;C.sh=Math.atan2(C.x0-C.x1,C.z0-C.z1)+Math.sin(t*14)*.7;
+   if(t>(C.dt||0)){C.dt=t+.09;drops(x,waterY(x,z,t),z,4,.7);if(Math.random()<.35)ripple(x,z,.5)}}
+  else if(P==='reel'&&!C.leap){C.leap=t;sfx('splash');sfx('swish');splashAt(C.sx,C.sz,1.4);E3.shk=.06;vib(60);const hp=E3.capyHead;C.hx=hp[0];C.hy=hp[1]+.32;C.hz=hp[2]}
+  if(C.leap&&!C.held){const q=Math.min(1,(t-C.leap)/.8),e=q,x=C.sx+(C.hx-C.sx)*e,z=C.sz+(C.hz-C.sz)*e,y=waterY(C.sx,C.sz,t)+(C.hy-waterY(C.sx,C.sz,t))*e+Math.sin(Math.PI*q)*1.5;fishPos=[x,y,z,Math.atan2(C.hx-C.sx,C.hz-C.sz),-1.2+q*2.4+Math.PI*2*q*q,Math.sin(t*25)*.3];
+   if(t>(C.dt||0)){C.dt=t+.04;FI.drops.push({x,y,z,vx:(Math.random()-.5)*.4,vy:Math.random()*.3,vz:(Math.random()-.5)*.4,s:.05,c:[.9,.97,1]})}
+   if(q>=1){C.held=t;sfx('win');vib([30,40,80]);capyDo('happy',1.5);setTimeout(()=>emote('hearts'),700);const hp=E3.capyPos;Object.assign(E3.tgt,{tx:hp[0],ty:.95,tz:hp[2],yaw:.3,pitch:.12,dist:3.6});FI.sparkT=t}}
+  if(C.held){const hp=E3.capyHead,w=Math.max(0,1-(t-C.held)/2.2);fishPos=[hp[0],hp[1]+.3+Math.abs(Math.sin((t-C.held)*7))*.04*w,hp[2]+.05,Math.PI/2+Math.sin(t*12)*.35*w,0,Math.sin(t*16)*.25*w];
+   if(t-C.held<1.4&&t>(C.dt||0)){C.dt=t+.08;const a=Math.random()*6.28;FI.drops.push({x:hp[0]+Math.cos(a)*.5,y:hp[1]+.3+Math.random()*.4,z:hp[2]+Math.sin(a)*.3,vx:0,vy:.35,vz:0,s:.035,c:[.95,.75,.3],g:0})}
+   if(P==='reel'&&t-C.held>1.25)caught()}}
+ /* foam patches + rings */
+ gl.depthMask(false);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-8);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ FI.foams=FI.foams.filter(s=>t-s.t0<1.4);for(const s of FI.foams){const k=(t-s.t0)/1.4;gl.uniform1f(u.uA,(1-k)*(1-k)*.5);const r=(.25+k*.55)*s.s;drawMesh(E3.foam,Mx(s.x,waterY(s.x,s.z,t)+.025,s.z,0,0,0,r,1,r))}
+ /* fish shadows (soft, 3 layers) */
+ for(const f of FI.fishes){const s=FSZ[f.f[3]][0],y=waterY(f.x,f.z,t)+.015,fx=f.x+Math.sin(f.h)*(f.pk||0),fz2=f.z+Math.cos(f.h)*(f.pk||0),wag=Math.sin(f.ph)*(.22+Math.min(.5,(f.v||0)*.8)+(f.mode==='hooked'?.4:0)),bw=Math.sin(f.ph-1)*.06;
+  for(const [k,a] of [[1.16,.08],[1,.1],[.84,.1]]){gl.uniform1f(u.uA,a*f.a);const M=Mx(fx,y,fz2,f.h+bw,0,0,s*k,1,s*k);drawMesh(E3.fshB,M);drawMesh(E3.fshT,M4.mul(M,Mx(0,0,-.8,wag,0,0,1,1,1)))}}
+ FI.splashes=FI.splashes.filter(sp=>t-sp.t0<1.1);for(const sp of FI.splashes){const k=(t-sp.t0)/1.1,e=1-Math.pow(1-k,2);gl.uniform1f(u.uA,(1-k)*.75);const r=(.18+e*.95)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r,1,r));if(sp.s>.6){gl.uniform1f(u.uA,(1-k)*.4);const r2=(.1+e*.6)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r2,1,r2))}}
+ gl.uniform1f(u.uA,1);gl.disable(gl.BLEND);gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);
+ /* bobber + line */
+ let end=null;
+ if(FI.bob){const air=FI.bob.air,by=air?FI.bob.y:waterY(FI.bob.x,FI.bob.z,t)+.02+FI.bs;const tl=air?0:Math.max(-.5,Math.min(.5,FI.bv*.25)),sway=air?0:Math.sin(t*1.7)*.08;
+  drawMesh(E3.bob,Mx(FI.bob.x,by,FI.bob.z,0,tl+sway,Math.sin(t*1.3)*.08,1,1,1));end=[FI.bob.x,by+.12,FI.bob.z]}
+ else if(C&&P==='reel'&&!C.leap)end=[C.sx,waterY(C.sx,C.sz,t),C.sz];
+ else if(fishPos&&!C.held)end=[fishPos[0],fishPos[1]+.05,fishPos[2]];
+ if(end&&!(C&&C.held)){const taut=P==='bite'||P==='quiz'||P==='reel'?1:P==='cast'?.7:0,n=24,A=E3.lineArr,d=Math.hypot(end[0]-tip[0],end[2]-tip[2]),sag=(1-taut)*(.25+d*.08)+.02;
+  for(let i=0;i<n;i++){const q=i/(n-1),x=tip[0]+(end[0]-tip[0])*q,z=tip[2]+(end[2]-tip[2])*q,y=tip[1]+(end[1]-tip[1])*q-Math.sin(Math.PI*q)*sag+(taut?Math.sin(q*Math.PI*6+t*40)*.006*(1-q)*taut:0);A[i*3]=x;A[i*3+1]=Math.max(y,waterY(x,z,t)+.015);A[i*3+2]=z}
+  const L=E3.lineBuf;gl.bindBuffer(gl.ARRAY_BUFFER,L.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,A.subarray(0,n*3));[[L.p,3],[L.n,3],[L.c,3],[L.w,1]].forEach(([b,sz],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sz,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(u.uM,false,Mx(0,0,0,0,0,0,1,1,1));gl.drawArrays(gl.LINE_STRIP,0,n)}
+ /* the fish itself */
+ if(fishPos){const f=C.f,s=.6+FSZ[f[3]][0]*.38;drawMesh(fishMesh(f),Mx(fishPos[0],fishPos[1],fishPos[2],fishPos[3],fishPos[4],fishPos[5],s,s,s))}
+ /* droplets (point sprites) */
+ const D=FI.drops;for(let i=D.length-1;i>=0;i--){const d=D[i];d.vy-=(d.g??7)*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;if(d.g===0){d.life=(d.life||0)+dt;if(d.life>.9)D.splice(i,1)}else if(d.y<waterY(d.x,d.z,t)-.02&&d.vy<0)D.splice(i,1)}
+ if(D.length){const A=E3.dropArr;for(let i=0;i<D.length;i++){const d=D[i],o=i*8,fade=d.g===0?1-(d.life||0)/.9:1;A[o]=d.x;A[o+1]=d.y;A[o+2]=d.z;A[o+3]=d.c[0]*fade;A[o+4]=d.c[1]*fade;A[o+5]=d.c[2]*fade;A[o+6]=d.s*2.2;A[o+7]=0}
+  gl.useProgram(E3.pp.p);const pu=E3.pp.u;gl.uniformMatrix4fv(pu.uVP,false,E3.VP);gl.uniform1f(pu.uT,t);gl.uniform1f(pu.uS,E3.cv.height*.5/Math.tan(.475));gl.uniform1f(pu.uNight,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindBuffer(gl.ARRAY_BUFFER,E3.dropBuf);gl.bufferData(gl.ARRAY_BUFFER,A.subarray(0,D.length*8),gl.DYNAMIC_DRAW);gl.disableVertexAttribArray(3);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);
+  gl.drawArrays(gl.POINTS,0,D.length);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(E3.pm.p)}}
+
 function waterY(x,z,t){calcR();const hw=COLS/2+1.05,hh=curR/2+1.05,r=RAD+1.05;const qx=Math.abs(x)-hw+r,qz=Math.abs(z)-hh+r;const sd=Math.hypot(Math.max(qx,0),Math.max(qz,0))+Math.min(Math.max(qx,qz),0)-r;
  const k=Math.max(0,Math.min(1,(sd+.3)/2.8)),kk=k*k*(3-2*k);return(.07*Math.sin(x*.7+t*1.1)+.05*Math.sin(z*.9-t*1.4)+.035*Math.sin((x+z)*1.6+t*2.1)+.02*Math.sin((x-z)*2.7-t*2.6))*kk}
 function fishSpot(){calcR();const hw=COLS/2,hh=curR/2,dc=Math.floor(COLS/2)-1;return{x:dc+1-hw,z:hh+2.35,hh}}
 function pickSpecies(){const night=curTod()==='night';const boost=S.rod==='gold'?1.6:1;const w={1:55,2:28,3:13*boost,4:4*boost};const pool=FISH.filter(f=>f[4]==='any'||(f[4]==='night')===night);let tot=pool.reduce((a,f)=>a+w[f[2]],0),r=Math.random()*tot;for(const f of pool){r-=w[f[2]];if(r<=0)return f}return pool[0]}
 function newFish(sp){const p=fishSpot();const f=pickSpecies();return{f,x:p.x+(Math.random()-.5)*5,z:p.z+2.2+Math.random()*4.5,h:Math.random()*6.28,sp:.35+Math.random()*.2,mode:'wander',turnT:0}}
-function fishUI(){const P=FI.phase,b=$('fxBtn');const lbl={ready:'拋竿',cast:'…',wait:'等待中…',bite:'拉！',quiz:'',reel:'',caught:'',miss:'再拋一次'}[P]||'拋竿';b.textContent=lbl;b.disabled=P==='cast'||P==='quiz'||P==='reel'||P==='caught';b.classList.toggle('hot',P==='bite');
+function fishUI(){const P=FI.phase,b=$('fxBtn');const lbl={ready:'拋竿',cast:'…',wait:'等待中…',bite:'拉！',quiz:'',reel:'',caught:'',miss:'再拋一次'}[P]||'拋竿';b.textContent=lbl;b.disabled=P==='cast'||P==='quiz'||P==='reel'||P==='caught';b.classList.toggle('hot',P==='bite');b.style.visibility=(P==='quiz'||P==='reel'||P==='caught')?'hidden':'';
  $('fxN').textContent=`今天釣到 ${(S.fday&&S.fday.d===today()?S.fday.n:0)} 條`;$('fxCoin').innerHTML=leafI+`<span class="en">${S.coins}</span>`}
 function fxSay(h,sec=2.6){const e=$('fxMsg');e.innerHTML=h;e.classList.add('on');clearTimeout(fxSay.t);fxSay.t=setTimeout(()=>e.classList.remove('on'),sec*1000)}
 function openFishing(){if(!E3.ok){toast('這台裝置不支援 3D，沒辦法釣魚');return}if(!$('ov').hidden)closeOv();$('cmenu').hidden=true;$('cbub').hidden=true;
  $('fx').hidden=false;document.body.style.overflow='hidden';$('fxCv').appendChild(E3.cv);E3.where='fish';E3.dirty=true;E3.tod=null;
- const p=fishSpot();Object.assign(E3.tgt,{tx:p.x+.1,ty:0,tz:p.z+3.4,yaw:Math.PI+.22,pitch:.52,dist:7});E3.auto=false;
+ fishCam();E3.auto=false;FI.catchAnim=null;FI.hook=null;FI.drops=[];FI.foams=[];FI.splashes=[];FI.rodB=FI.rodV=0;fxTense(0);$('fxQ').classList.remove('catch');
  FI.phase='ready';FI.bob=null;FI.fishes=[newFish(),newFish()];FI.target=null;$('fxQ').hidden=true;fishUI();if(S.rxSnd!==false)ocean(true);
  setTimeout(()=>fxSay(learned().length<4?'先跟柚柚釣幾條魚吧！每條魚都會帶來一個新單字。':'看到水裡的魚影了嗎？按「拋竿」開始釣魚！',4),600);E3.lastT=0;e3kick()}
-function closeFishing(){ocean(false);$('fx').hidden=true;document.body.style.overflow='';E3.where='home';E3.dirty=true;FI.phase='off';FI.bob=null;camTo('all');show('home')}
-function castAt(tx,tz){const p=fishSpot();FI.phase='cast';FI.cast={x0:p.x+.35,z0:p.z+.9,x1:tx,z1:tz,t0:E3.time};sfx('swish');fishUI()}
-function fishAction(){const P=FI.phase;
- if(P==='ready'||P==='miss'){const p=fishSpot();castAt(p.x+(Math.random()-.5)*2.4,p.z+3.4+Math.random()*2.2);return}
- if(P==='wait'){if(FI.target&&FI.target.mode==='nibble'){fxSay('太早拉了！魚嚇跑了～');fishFlee();return}fxSay('魚還沒咬鉤，再等等…',1.6);return}
- if(P==='bite'){sfx('ok');vib(40);FI.phase='quiz';fishUI();startFishQuiz()}}
-function fishFlee(){const f=FI.target;if(f){f.mode='flee';f.h=Math.atan2(f.x-FI.bob.x,f.z-FI.bob.z);f.sp=2.2;setTimeout(()=>{const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1,newFish())},1600)}FI.target=null;FI.bob=null;FI.phase='miss';fishUI()}
+function closeFishing(){ocean(false);fxTense(0);FI.catchAnim=null;$('fxQ').classList.remove('catch');$('fx').hidden=true;document.body.style.overflow='';E3.where='home';E3.dirty=true;FI.phase='off';FI.bob=null;camTo('all');show('home')}
 function fishWord(){const L=learned(),pack=dailyPack().ids.map(byId).filter(w=>w&&!st(w.id).b),np=pack.length?pack:newPool();
  const useNew=L.length<4||(np.length&&Math.random()<.25);if(useNew&&np.length){const w=np[rnd(Math.min(np.length,10))];return{w,isNew:true}}
  const due=dueList();const w=due.length&&Math.random()<.7?due[rnd(Math.min(due.length,8))]:L[rnd(L.length)];return{w,isNew:false}}
@@ -1757,57 +1962,16 @@ function fishAnswer(pick,ok,sec){const w=pick.w,t=now(),o=S.words[w.id]||{};S.da
  if(ok){sfx('ok');vib(25);track('ok');
   if(pick.isNew&&!o.b){S.words[w.id]=Object.assign(o,{b:1,due:t+DAY,n:1,l:0,at:t});S.newDays[today()]=newToday()+1;plant({t:'w',id:w.id});track('new');E3.dirty=true}
   else if(o.b&&o.due<=t){o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;o.n=(o.n||0)+1;track('water')}
-  FI.q.done++;if(FI.q.done<FI.q.need){setTimeout(nextFishQ,700);return}
+  FI.q.done++;if(FI.q.done<FI.q.need){fishTug();setTimeout(nextFishQ,700);return}
   setTimeout(()=>{$('fxQ').hidden=true;reelIn()},650)}
- else{sfx('no');vib([30,40,30]);if(o.b){o.l=(o.l||0)+1;if(o.due<=t){o.b=Math.max(1,o.b-1);o.due=t+DAY}}
+ else{sfx('no');vib([30,40,30]);FI.rodV-=4;if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.8);fxTense(0);if(o.b){o.l=(o.l||0)+1;if(o.due<=t){o.b=Math.max(1,o.b-1);o.due=t+DAY}}
   $('fxQ').innerHTML=`<div class="fq-p"><b style="font-size:20px">魚溜走了…</b><div style="margin-top:6px">正確答案：<b class="en" style="font-size:20px">${esc(w.w)}</b>　${esc(w.zh)}</div>${tipHTML(w)}</div><button class="btn" id="fqOk">再釣一次</button>`;say(w.w);
   $('fqOk').onclick=()=>{$('fxQ').hidden=true;fishFlee();fishUI()}}
  save()}
-function reelIn(){FI.phase='reel';fishUI();const f=FI.target;const p=fishSpot();FI.catchAnim={t0:E3.time,x0:FI.bob.x,z0:FI.bob.z,x1:p.x,z1:p.z+.45,f:f.f};sfx('splash');splashAt(FI.bob.x,FI.bob.z,1.4);const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.bob=null;FI.target=null;setTimeout(caught,1300)}
-function caught(){const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
- S.coins+=f[6];S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.catchAnim=null;FI.fishes.push(newFish());
- if(E3.ok)capyDo('happy',1.4);sfx('win');if(f[2]>=3)leaves(22);
- $('fxQ').hidden=false;$('fxQ').innerHTML=`<div class="fq-c"><div class="fq-fish">${fishSvg(f,150)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="color:var(--ink);text-shadow:none;margin:4px 0">釣到了${f[1]}！</h2>
- <div class="mut">${RARN[f[2]]}・${len} 公分${isNewDex?'・<b style="color:var(--orange)">圖鑑新增！</b>':rec?'・<b style="color:var(--orange)">最大紀錄！</b>':''}</div>
- <div class="rk" style="margin-top:10px"><div><b>+${f[6]}</b><span>葉子幣</span></div><div><b>${FI.q?FI.q.words.length:1}</b><span>複習了幾個字</span></div></div>
- <div class="fq-w">${(FI.q?FI.q.words:[]).map(x=>`<span><b class="en">${esc(x.w.w)}</b> ${esc(x.w.zh)}${x.isNew?' <em>新種下</em>':''}</span>`).join('')}</div>
- <div class="center"><button class="btn" id="fqAgain">繼續釣</button><button class="btn w" id="fqDex">看圖鑑</button></div></div>`;
- $('fqAgain').onclick=()=>{$('fxQ').hidden=true;FI.phase='ready';fishUI()};$('fqDex').onclick=dexSheet;FI.phase='caught';fishUI();checkBadges()}
-function splashAt(x,z,s=1){FI.splashes.push({x,z,t0:E3.time,s})}
 function dexSheet(){S.dex=S.dex||{};const got=FISH.filter(f=>S.dex[f[0]]).length;
  openSheet(`<h3>魚類圖鑑 <span class="mut">${got}/${FISH.length}</span></h3><div class="mut">有些魚只在白天或晚上出現。金釣竿可以讓稀有魚更常上鉤。</div>
- <div class="dex">${FISH.map(f=>{const d=S.dex[f[0]];return `<div class="dx ${d?'':'lock'}">${d?fishSvg(f,64):fishSvg([0,0,0,0,0,'#c9c3b4'],64)}<b>${d?f[1]:'？？？'}</b><small>${'★'.repeat(f[2])}・${f[4]==='night'?'晚上':f[4]==='day'?'白天':'全天'}</small><small>${d?`最大 ${d.max} 公分・${d.n} 條`:`${f[3]==='XL'?'超大':f[3]==='L'?'大':f[3]==='M'?'中':'小'}型魚影`}</small></div>`}).join('')}</div>
+ <div class="dex">${FISH.map(f=>{const d=S.dex[f[0]];return `<div class="dx ${d?'':'lock'}">${d?fishSvg(f,84):fishSvg(f,84,true)}<b>${d?f[1]:'？？？'}</b><small>${'★'.repeat(f[2])}・${f[4]==='night'?'晚上':f[4]==='day'?'白天':'全天'}</small><small>${d?`最大 ${d.max} 公分・${d.n} 條`:`${f[3]==='XL'?'超大':f[3]==='L'?'大':f[3]==='M'?'中':'小'}型魚影`}</small></div>`}).join('')}</div>
  <div class="center" style="margin-top:12px"><button class="btn s" id="dxOk">關閉</button></div>`);$('dxOk').onclick=closeSheet}
-function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return;const p=fishSpot();
- /* cast flight */
- if(FI.phase==='cast'){const c=FI.cast,k=Math.min(1,(t-c.t0)/.6);FI.bob={x:c.x0+(c.x1-c.x0)*k,z:c.z0+(c.z1-c.z0)*k,air:Math.sin(Math.PI*k)*1.6+(1-k)*1.1};if(k>=1){FI.bob={x:c.x1,z:c.z1,air:0};FI.phase='wait';FI.t0=t;sfx('plop');splashAt(c.x1,c.z1,.7);fishUI();
-  let best=null,bd=1e9;for(const f of FI.fishes){const d=Math.hypot(f.x-c.x1,f.z-c.z1);if(d<bd){bd=d;best=f}}if(!best||bd>6){best=newFish();FI.fishes.push(best)}FI.target=best;best.mode='notice';best.noticeT=t+1+Math.random()*2.5}}
- /* fish AI */
- for(const f of FI.fishes){if(f.mode==='wander'||f.mode==='notice'&&t<f.noticeT){if(t>f.turnT){f.h+=(Math.random()-.5)*2;f.turnT=t+1+Math.random()*2}const cx=p.x,cz=p.z+4.5;if(Math.hypot(f.x-cx,f.z-cz)>3.6)f.h=Math.atan2(cx-f.x,cz-f.z)+(Math.random()-.5)*.5;f.x+=Math.sin(f.h)*f.sp*dt*.6;f.z+=Math.cos(f.h)*f.sp*dt*.6;if(f.z<p.z+1.4)f.h=Math.atan2(0,1)}
-  else if(f.mode==='notice'&&FI.bob){const dx=FI.bob.x-f.x,dz=FI.bob.z-f.z,d=Math.hypot(dx,dz);let w=Math.atan2(dx,dz)-f.h;w=Math.atan2(Math.sin(w),Math.cos(w));f.h+=w*Math.min(1,dt*2.5);const fz=FSZ[f.f[3]][0];if(d>fz*.55+.12){f.x+=Math.sin(f.h)*dt*.5;f.z+=Math.cos(f.h)*dt*.5}else{f.mode='nibble';FI.nib=1+rnd(3);FI.nextNib=t+.5+Math.random()*.6}}
-  else if(f.mode==='flee'){f.x+=Math.sin(f.h)*f.sp*dt;f.z+=Math.cos(f.h)*f.sp*dt}}
- if(FI.phase==='wait'&&FI.target&&FI.target.mode==='nibble'&&t>FI.nextNib){if(FI.nib>0){FI.nib--;FI.dip=t;sfx('tap');FI.nextNib=t+.9+Math.random()*.9}else{FI.phase='bite';FI.dip=t;FI.biteEnd=t+(FI.target.f[2]>=3?.85:1.1);sfx('splash');vib(60);splashAt(FI.bob.x,FI.bob.z,.9);fxSay('<b style="font-size:20px">！咬鉤了，快按「拉！」</b>',1);fishUI()}}
- if(FI.phase==='bite'&&t>FI.biteEnd){fxSay('太慢了，魚把餌吃掉溜走了～');fishFlee()}
- if(FI.phase==='wait'&&FI.target&&FI.target.mode==='notice'&&t-FI.t0>14){fxSay('這裡好像沒魚，換個地方拋竿吧');FI.bob=null;FI.target.mode='wander';FI.target=null;FI.phase='ready';fishUI()}
- /* shadows (alpha) */
- gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.uA,.42);
- for(const f of FI.fishes){const s=FSZ[f.f[3]][0],wob=Math.sin(t*6+f.x)*.08;drawMesh(E3.fsh,Mx(f.x,waterY(f.x,f.z,t)+.02,f.z,f.h+wob,0,0,s*.45,1,s))}
- gl.uniform1f(u.uA,1);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);
- /* bobber + line */
- const rodTip=E3.rodTip;if(FI.bob&&rodTip){let by=waterY(FI.bob.x,FI.bob.z,t)+.03+(FI.bob.air||0);if(FI.dip&&t-FI.dip<.25)by-=.06;if(FI.phase==='bite')by-=.16+Math.sin(t*30)*.02;drawMesh(E3.bob,Mx(FI.bob.x,by,FI.bob.z,0,0,0,1,1,1));
-  const L=E3.lineBuf;gl.bindBuffer(gl.ARRAY_BUFFER,L.p);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([rodTip[0],rodTip[1],rodTip[2],(rodTip[0]+FI.bob.x)/2,Math.min(rodTip[1],by)-.35,(rodTip[2]+FI.bob.z)/2,FI.bob.x,by+.08,FI.bob.z]),gl.DYNAMIC_DRAW);
-  [[L.p,3],[L.n,3],[L.c,3],[L.w,1]].forEach(([b,sz],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sz,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(u.uM,false,Mx(0,0,0,0,0,0,1,1,1));gl.drawArrays(gl.LINE_STRIP,0,3)}
- /* jumping fish */
- if(FI.catchAnim){const c=FI.catchAnim,k=Math.min(1,(t-c.t0)/1.1);if(!E3.fm||E3.fm.id!==c.f[0]){if(E3.fm)free(E3.fm.m);E3.fm={id:c.f[0],m:upload(buildFishMesh(c.f))}}
-  const x=c.x0+(c.x1-c.x0)*k,z=c.z0+(c.z1-c.z0)*k,y=Math.sin(Math.PI*k)*1.8+.1,s=.5+FSZ[c.f[3]][0]*.6;drawMesh(E3.fm.m,Mx(x,y,z,Math.PI+Math.sin(t*20)*.3,-.6+k*1.2,Math.sin(t*25)*.3,s,s,s))}
- /* splash rings */
- FI.splashes=FI.splashes.filter(sp=>t-sp.t0<.9);if(FI.splashes.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);for(const sp of FI.splashes){const k=(t-sp.t0)/.9;gl.uniform1f(u.uA,(1-k)*.85);drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,(.25+k*.9)*sp.s,1,(.25+k*.9)*sp.s))}gl.uniform1f(u.uA,1);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST)}}
-function buildFishMesh(f){const g=Geo(),c=hex3(f[5]);ell(g,ID,0,0,0,.14,.12,.3,c,0,8,14);ell(g,ID,0,.0,-.33,.02,.11,.09,c,0,6,10);ell(g,ID,0,.12,-.02,.015,.06,.1,c,0,6,8);for(const s of[-1,1]){ell(g,ID,s*.09,.04,.18,.03,.035,.02,COL.white);ell(g,ID,s*.1,.04,.19,.016,.02,.012,COL.black)}ell(g,ID,0,-.03,.05,.11,.06,.2,COL.white.map(v=>v*.95),0,6,10);return g}
-function initFishMeshes(){const sh=Geo();disc(sh,0,0,0,1,1,hex3('#14304a'),24);E3.fsh=upload(sh);
- const bo=Geo();ell(bo,ID,0,.04,0,.07,.07,.07,hex3('#ff5a4e'),0,8,12);ell(bo,ID,0,-.03,0,.065,.05,.065,COL.white,0,8,12);cyl(bo,ID,0,.09,0,.012,.012,.08,hex3('#333'),0,8);E3.bob=upload(bo);
- const rg=Geo();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,b=(i+1)/24*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.85,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.85,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);
- const rod=Geo();cyl(rod,ID,0,0,0,.022,.01,1.35,hex3('#8d6e4a'),0,8);ell(rod,ID,0,.12,0,.04,.05,.04,hex3('#555'));E3.rod=upload(rod);
- const gl=E3.gl,L={};for(const [k,arr] of [['p',[0,0,0,0,0,0,0,0,0]],['n',[0,1,0,0,1,0,0,1,0]],['c',[.95,.95,.95,.95,.95,.95,.95,.95,.95]],['w',[0,0,0]]]){L[k]=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,L[k]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW)}E3.lineBuf=L}
 
 function fishTap(cx,cy){const r=E3.cv.getBoundingClientRect(),x=(cx-r.left)/r.width*2-1,y=1-(cy-r.top)/r.height*2,I=M4.inv(E3.VP);if(!I)return;const a=M4.xf(I,[x,y,-1,1]),b=M4.xf(I,[x,y,1,1]),o=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],f=[b[0]/b[3],b[1]/b[3],b[2]/b[3]],d=[f[0]-o[0],f[1]-o[1],f[2]-o[2]];
  if(E3.capyPos){const c=E3.capyPos,cy2=c[1]+.5,L=Math.hypot(...d),dn=d.map(v=>v/L),ox=o[0]-c[0],oy=o[1]-cy2,oz=o[2]-c[2],bq=ox*dn[0]+oy*dn[1]+oz*dn[2],cc=ox*ox+oy*oy+oz*oz-.3,h=bq*bq-cc;if(h>0){capyTap();return}}
