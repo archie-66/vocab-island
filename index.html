@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="單字小島：每學會一個英文單字，就在你的小島種下一棵樹。間隔重複複習、每日新字、看海放鬆。">
+<meta name="description" content="單字小島：每背 30 個英文單字，小島就會擴張一次。間隔重複複習、每日新字、看海放鬆。">
 <meta name="theme-color" content="#5cc6f5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -163,6 +163,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 @media(max-width:380px){.homeb{right:auto;left:12px}}
 #room{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 40%,#fff6e6,#f3dcc0 75%);flex-direction:column}#room:not([hidden]){display:flex}
 .rtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 0}.rtop b{font-size:20px}
+#i3 .editbar{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px;z-index:3}#i3 .editbar .btn{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 #roomCv{flex:1;min-height:0;position:relative}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}#roomCv .rf{touch-action:none;-webkit-user-select:none;user-select:none}#roomCv .rf.lift use{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));opacity:.9}#roomCv .rt.rhov{fill:#c8f0c0}
 .rcapy{animation:bob 2.6s ease-in-out infinite}
 .rbtns{display:flex;gap:8px;justify-content:center;padding:8px 12px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
@@ -516,7 +517,7 @@ html.night .isname,html.night h2{color:#fff8dc}
  </header>
 
  <section id="v-home">
-  <div class="i3" id="i3" hidden><div class="vbar" id="vbar"><button data-cam="all" aria-pressed="true">全島</button><button data-cam="shore">海邊</button><button data-cam="sea">望海</button><button data-cam="hill">山丘</button><button data-cam="orbit">環島</button><button id="b2d">平面圖</button></div><div class="hint3">拖曳旋轉・兩指縮放・點植物看單字</div><button class="btn s y rxb" id="bRelax">看海放鬆</button><button class="btn s fishb" id="bFish">釣魚</button><button class="btn s homeb" id="bHome">我的小屋</button></div>
+  <div class="i3" id="i3" hidden><div class="vbar" id="vbar"><button data-cam="all" aria-pressed="true">全島</button><button data-cam="shore">海邊</button><button data-cam="sea">望海</button><button data-cam="hill">山丘</button><button data-cam="orbit">環島</button><button id="b2d">平面圖</button></div><div class="hint3">拖曳旋轉・兩指縮放</div><button class="btn s y rxb" id="bRelax">看海放鬆</button><button class="btn s fishb" id="bFish">釣魚</button><button class="btn s homeb" id="bHome">我的小屋</button><div class="editbar"><button class="btn s w" id="bEdit">編輯小島</button><button class="btn s w" id="bIsle" hidden>去外島</button></div></div>
   <div id="i2" style="position:relative"><button class="btn s w" id="b3d" hidden style="position:absolute;left:8px;top:8px;z-index:3">回到 3D</button><div class="zoom"><button id="zIn" aria-label="放大小島">＋</button><button id="zOut" aria-label="縮小小島">－</button></div><div class="isl" id="islWrap"><svg id="isl" role="img" aria-label="你的單字小島"></svg></div></div>
   <div class="talk pn"><div class="cp" id="capy" role="button" tabindex="0" aria-label="柚柚"></div><div class="bub"><b>柚柚</b><p id="capyMsg"></p></div></div>
   <button class="btn big" id="bStart"><span id="bStartT">開始今日學習</span><small id="bStartS"></small></button>
@@ -537,7 +538,7 @@ html.night .isname,html.night h2{color:#fff8dc}
   <div class="pn card" style="margin-top:14px"><h3>新單字從哪一區種起？</h3><div class="mut">完成一區，那一區的植物就會種滿小島。</div><div class="areas" id="areas"></div></div>
   <div class="pn card" style="margin-top:14px">
    <h3>小島怎麼跟著你長大？</h3>
-   <div class="mut" style="line-height:1.7">每學會一個字，島上就會掉下一個新東西：<b>動詞是樹、形容詞是花、名詞是小屋</b>，其他詞是蘑菇。<br>用「間隔重複」複習：答對的字隔越久才會再出現，越熟植物就越大，樹還會結果。<br>到了該複習的時間，植物會頭上冒出<b>水滴</b>，代表口渴了，複習一下就是幫它澆水！</div>
+   <div class="mut" style="line-height:1.7">每背 <b>30 個單字</b>，小島就會擴張一次，土地變大；主島到第 5 級還能搭船去<b>外島</b>。<br>島上要放什麼由你決定：在主頁按「編輯小島」，把背包裡的裝飾擺上去。<br>用「間隔重複」複習：答對的字隔越久才會再出現，到了該複習的時間會提醒你。</div>
   </div>
  </section>
 
@@ -555,6 +556,7 @@ html.night .isname,html.night h2{color:#fff8dc}
  <section id="v-shop" hidden>
   <h2>小島商店</h2>
   <div class="pn card" style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="cp" id="shopCapy" style="width:64px;flex:none"></div><div><b>柚柚商店</b><div class="mut">複習和學習都能賺葉子幣，買裝飾放到島上吧！</div></div></div>
+  <div class="pn card" style="margin-bottom:12px"><b>小島擴建</b><div id="shopExp" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div>
   <div class="pn card" id="shopHome" style="margin-bottom:12px"></div>
   <div class="tg stabs" id="shopTabs"></div>
   <div class="shop" id="shop"></div>
@@ -896,11 +898,11 @@ const BANKRAW=`abbreviate|v.|縮寫;abolish|v.|廢除;abrupt|adj.|突然的;abso
 const BANK=(()=>{const have=new Set(RAW.map(r=>r[0]));return BANKRAW.split(';').map(x=>x.split('|')).filter(r=>r.length===3&&!have.has(r[0])&&r[0]===r[0].toLowerCase()&&!/^(erm|mhm|um|uh|hmm|ah|oh|wow|hey|hi|ok|okay|yeah|yep|huh|eh|ha|oops|ouch|alas)$/.test(r[0])&&!/人名|姓氏|地名|縮寫/.test(r[2])&&!/^int/.test(r[1])).map(r=>({id:'k_'+r[0],w:r[0],pos:r[1],zh:r[2],ex:'',exZh:'',tip:'',deck:'bank'}))})();
 const IV=[0,1,3,7,16,35,80],DAY=864e5,MIN=6e4;
 const ROOTS=[['bene','好的',['benevolent','benefit','beneficial']],['voc / voke','聲音、叫喊',['advocate','provoke','evoke']],['spect','看',['perspective','inspect','spectator']],['dict','說',['contradict','predict','dictionary']],['cred','相信',['credible','incredible','credit']],['duc / duce','引導',['deduce','induce','introduce']],['vers / vert','轉',['versatile','adverse','reverse']],['sequ','跟隨',['subsequent','sequence','consequence']],['tain','拿住',['retain','contain','obtain']],['cede','走',['concede','precedent','recede']],['flu / flux','流動',['fluctuate','fluid','influx']],['luc / lumin','光',['lucid','illuminate','luminous']],['nov','新的',['novel','innovative','renovate']],['gen','產生',['generate','gene','generation']],['port','搬運',['transport','export','portable']],['struct','建造',['structure','construct','destruction']],['mono','單一',['monotonous','monologue','monopoly']],['chron','時間',['chronic','chronological','synchronize']]];
-const QDEF={new:[n=>`學會 ${n} 個新單字`,'#5ec26a'],ok:[n=>`答對 ${n} 題`,'#5bbcf5'],water:[n=>`幫 ${n} 個植物澆水`,'#5bbcf5'],match:[()=>'玩一次配對遊戲','#ff9db1'],flash:[n=>`翻 ${n} 張卡片`,'#ffa94d'],combo:[n=>`一次連續答對 ${n} 題`,'#ffa94d'],chat:[()=>'跟一位島民聊天','#b39ddb'],quick:[()=>'完成一次 3 分鐘快速複習','#4db6ac'],fish:[n=>`釣到 ${n} 條魚`,'#5bbcf5']};
+const QDEF={new:[n=>`學會 ${n} 個新單字`,'#5ec26a'],ok:[n=>`答對 ${n} 題`,'#5bbcf5'],water:[n=>`複習 ${n} 個單字`,'#5bbcf5'],match:[()=>'玩一次配對遊戲','#ff9db1'],flash:[n=>`翻 ${n} 張卡片`,'#ffa94d'],combo:[n=>`一次連續答對 ${n} 題`,'#ffa94d'],chat:[()=>'跟一位島民聊天','#b39ddb'],quick:[()=>'完成一次 3 分鐘快速複習','#4db6ac'],fish:[n=>`釣到 ${n} 條魚`,'#5bbcf5']};
 const LM=[[50,'lighthouse','燈塔'],[120,'museum','單字博物館']];
 const SHOP=[['charm','連續護身符',60,'tool'],['rod','金釣竿',300,'tool'],['palm','椰子樹',25,'plant'],['lamp','路燈',30,'land'],['bed','花圃',35,'plant'],['bench','長椅',40,'furn'],['mail','郵筒',50,'land'],['tent','帳篷',80,'fun'],['fountain','噴水池',120,'land'],['mill','風車',160,'land']];
 const RES=[[10,'cat','麻糬'],[30,'frog','呱呱'],[60,'bear','可可'],[100,'duck','嘎嘎']];
-const RLINES=['我最喜歡看你在島上種單字了！','聽說每天複習一點點，比考前狂背有用多了喔～','今天的風好舒服，適合背單字！','你知道嗎？太久沒複習的字，植物頭上會冒水滴。','要不要我考你一題？答對送你葉子幣！'];
+const RLINES=['每背 30 個字，島就會變大一點喔！','聽說每天複習一點點，比考前狂背有用多了喔～','今天的風好舒服，適合背單字！','你知道嗎？太久沒複習的字，會被排進今天的複習裡。','要不要我考你一題？答對送你葉子幣！'];
 const PRAISE=['太棒了！','答對了！','好厲害！','完美！','記得超牢！','就是這樣！'];
 
 /* ================= 我的小屋 + 新裝飾 ================= */
@@ -1069,7 +1071,7 @@ function fsym(k){return `#f-${k}`}
 function openRoom(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';drawRoom();sfx('pop')}
 function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false}
 function drawRoom(){const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
- const tw=Math.min(110,(W-24)/N),th=tw/2,WH=tw*1.55,P=(r,c)=>[(c-r)*tw/2,(c+r)*th/2],ox=W/2,oy=Math.max(WH+30,(Hh-(N*th)-WH)/2+WH);
+ const tw=Math.min(240,(W-24)/N,(Hh-60)/(1.6+N/2)),th=tw/2,WH=tw*1.55,P=(r,c)=>[(c-r)*tw/2,(c+r)*th/2],ox=W/2,oy=Math.max(WH+30,(Hh-(N*th)-WH)/2+WH);
  RM.geo={tw,th,ox,oy,N};const pt=(r,c)=>{const p=P(r,c);return `${(p[0]+ox).toFixed(1)},${(p[1]+oy).toFixed(1)}`};
  const wp=WALLP[R.wp]||WALLP[0],fl=FLOORP[R.fl]||FLOORP[0],night=(new Date().getHours()>=18||new Date().getHours()<6);
  let s=`<defs><linearGradient id="wpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wp[0]}"/><stop offset="1" stop-color="${wp[1]}"/></linearGradient><radialGradient id="rglow"><stop offset="0" stop-color="#fff3a0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3a0" stop-opacity="0"/></radialGradient></defs>`;
@@ -1185,7 +1187,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-1152';
+const APP_VER='2026.12.03-1257';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1364,7 +1366,17 @@ function ivLabel(d){return d<1?'<10分':d<30?Math.round(d)+'天':Math.round(d/30
 let COLS=8;const T=36,M=40,RAD=2.4;
 function land(r,c){const x=c+.5,y=r+.5,R=curR;const dx=Math.max(RAD-x,0,x-(COLS-RAD)),dy=Math.max(RAD-y,0,y-(R-RAD));return dx*dx+dy*dy<=(RAD-.35)**2}
 let curR=7;
-function calcR(){const need=Object.keys(S.tiles).length+12;const maxC=Math.max(0,...Object.keys(S.tiles).map(k=>+k.split('_')[1]));COLS=Math.max(maxC+1,Math.min(16,Math.max(8,Math.ceil(Math.sqrt(need*1.2)))));let R=7;const cnt=R=>{let n=0;const o=curR;curR=R;for(let r=0;r<R;r++)for(let c=0;c<COLS;c++)if(land(r,c))n++;curR=o;return n};while(cnt(R)<need&&R<40)R++;curR=R;return R}
+const OUT_LV=5;
+function isl(){S.isl=S.isl||{at:'main',bm:0,bo:0,store:{},seen:0,seenO:0};return S.isl}
+function lvMain(){return Math.floor(learned().length/30)+isl().bm}
+function lvOut(){return isl().bo+Math.max(0,Math.floor(learned().length/30)-OUT_LV)}
+function outOpen(){return lvMain()>=OUT_LV}
+function curLv(){return isl().at==='outer'?lvOut():lvMain()}
+function expCost(o){const I=isl();return o?600+I.bo*300:400+I.bm*250}
+function goIsle(to){const I=isl();if(I.at===to)return;if(to==='outer'&&!outOpen())return toast(`小島擴張到第 ${OUT_LV} 級就能去外島`);const t=S.tiles;S.tiles=I.store||{};I.store=t;I.at=to;placing=null;save();E3.dirty=true;renderIsland();camTo('all');sfx('win');toast(to==='outer'?'搭船到外島了！這裡是一座新的小島，可以自由布置':'回到主島了');renderIsleBtn()}
+function renderIsleBtn(){const b=$('bIsle');if(!b)return;const I=isl();b.hidden=!outOpen();b.textContent=I.at==='outer'?'回主島':'去外島'}
+function islCheck(){const I=isl(),m=lvMain();if(m<=(I.seen||0)){I.seen=Math.max(I.seen||0,m);return false}const was=I.seen||0;I.seen=m;E3.dirty=true;renderIsleBtn();setTimeout(()=>{toast(`小島擴張了！現在是第 ${m} 級，土地變大了`);sfx('win');leaves(16)},700);if(was<OUT_LV&&m>=OUT_LV)setTimeout(()=>toast('外島開放了！到主頁按「去外島」搭船過去'),2600);return true}
+function calcR(){const need=Math.max(Object.keys(S.tiles).length+4,24+curLv()*8);const maxC=Math.max(0,...Object.keys(S.tiles).map(k=>+k.split('_')[1]));COLS=Math.max(maxC+1,Math.min(16,Math.max(8,Math.ceil(Math.sqrt(need*1.2)))));let R=7;const cnt=R=>{let n=0;const o=curR;curR=R;for(let r=0;r<R;r++)for(let c=0;c<COLS;c++)if(land(r,c))n++;curR=o;return n};while(cnt(R)<need&&R<40)R++;curR=R;return R}
 function freeCells(){calcR();const out=[];for(let r=0;r<curR;r++)for(let c=0;c<COLS;c++){const k=r+'_'+c;const dc=Math.floor(COLS/2)-1;if(land(r,c)&&!S.tiles[k]&&!(r===curR-1&&(c===dc||c===dc+1)))out.push(k)}return out}
 function plant(tile){const f=freeCells();const k=f.length?f[rnd(f.length)]:null;if(!k)return null;S.tiles[k]=tile;return k}
 let dropSet=new Set(),hiCell=null,placing=null;
@@ -1422,14 +1434,15 @@ function renderIsland(){
 let walkT=0;
 function walkers(){clearInterval(walkT);walkT=setInterval(()=>{if(S.motion===false||view!=='home'||document.hidden)return;document.querySelectorAll('#isl .wk').forEach(g=>{if(Math.random()<.45){const dx=Math.round((Math.random()-.5)*44),dy=Math.round((Math.random()-.5)*26);g.style.transform=`translate(${dx}px,${dy}px)`}})},2800)}
 $('zIn').onclick=()=>{S.zoom=2;saveLocal();renderIsland();const w=$('islWrap');setTimeout(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2},30)};
-$('bHome').onclick=()=>{sfx('tap');homeOf().lv?openRoom():homeSheet()};
+$('bEdit').onclick=()=>{sfx('tap');startPlace()};$('bIsle').onclick=()=>goIsle(isl().at==='outer'?'main':'outer');renderIsleBtn();
+$('bHome').onclick=()=>{sfx('tap');if(isl().at==='outer'&&homeOf().lv)return toast('小屋在主島，先按「回主島」');homeOf().lv?openRoom():homeSheet()};
 $('rX').onclick=()=>{closeRoom();sfx('tap')};$('rLook').onclick=()=>homeSheet();$('rShop').onclick=()=>furnSheet();$('rEdit').onclick=()=>{RM.edit=!RM.edit;if(RM.edit&&!RM.pick)RM.pick=Object.keys(roomOf().inv).find(k=>roomOf().inv[k]>0)||null;sfx('tap');drawRoom()};$('roomCv').addEventListener('click',roomTap);roomPointer();addEventListener('resize',()=>{if(!$('room').hidden)drawRoom()});
 $('zOut').onclick=()=>{S.zoom=1;saveLocal();renderIsland()};
 function ripple(e){const svg=$('isl');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',10);c.setAttribute('fill','none');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2.5');c.setAttribute('class','ripple');svg.appendChild(c);setTimeout(()=>c.remove(),1000)}
 $('isl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g){if(!placing){ripple(e);sfx('tap')}return}const k=g.dataset.k;
- if(placing){if(g.classList.contains('free')){if(!placing.k||!(S.inv[placing.k]>0))return toast('先在下面選一個要放的東西');S.tiles[k]=placing.k==='homeicon'?{t:'h',k:'homeicon'}:{t:'d',k:placing.k};S.inv[placing.k]--;setTimeout(checkBadges,100);if(!S.inv[placing.k])delete S.inv[placing.k];if(!S.inv[placing.k])placing.k=Object.keys(S.inv)[0]||null;dropSet.add(k);sfx('plant');save();renderIsland();renderPlace();return}
-  const v=S.tiles[k];if(v&&v.t==='d'&&v.lm)return toast('地標不能收起來喔');if(v&&v.t==='h'){S.inv.homeicon=1;delete S.tiles[k];placing.k='homeicon';sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='d'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}return}
+ if(placing){if(g.classList.contains('free')){if(!placing.k||!(S.inv[placing.k]>0))return toast('先在下面選一個要放的東西');S.tiles[k]=placing.k==='homeicon'?{t:'h',k:'homeicon'}:RES.some(x=>x[1]===placing.k)?{t:'r',k:placing.k}:{t:'d',k:placing.k};S.inv[placing.k]--;setTimeout(checkBadges,100);if(!S.inv[placing.k])delete S.inv[placing.k];if(!S.inv[placing.k])placing.k=Object.keys(S.inv)[0]||null;dropSet.add(k);sfx('plant');save();renderIsland();renderPlace();return}
+  const v=S.tiles[k];if(v&&v.t==='r'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='h'){S.inv.homeicon=1;delete S.tiles[k];placing.k='homeicon';sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='d'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}return}
  const v=S.tiles[k];if(!v)return;const inn=g.querySelector('.in');inn.classList.remove('wiggle');void inn.getBBox;inn.classList.add('wiggle');setTimeout(()=>inn.classList.remove('wiggle'),520);sfx('tap');
  if(v.t==='w')wordSheet(v.id);else if(v.t==='r')resTalk(v.k);else if(v.t==='h')openRoom()});
 
@@ -1458,7 +1471,7 @@ function track(k,n=1){ensureQuests();S.tot=S.tot||{};
  if(k==='combo')S.tot.combo=Math.max(S.tot.combo||0,n);else S.tot[k]=(S.tot[k]||0)+n;
  for(const q of S.quests.list){if(q.k!==k||q.done)continue;q.p=k==='combo'?Math.max(q.p,n):Math.min(q.g,q.p+n);if(q.p>=q.g){q.p=q.g;q.done=true;S.coins+=15;setTimeout(()=>{toast(`任務完成：${QDEF[q.k][0](q.g)}　+15 ${leafI}`);sfx('coin')},300)}}
  checkBadges();save()}
-const BADGES=[['seed','第一顆種子','種下第一個單字',()=>learned().length>=1,10],['w30','小島成形','學會 30 個字',()=>learned().length>=30,30],['w100','百字森林','學會 100 個字',()=>learned().length>=100,80],['w200','單字王國','學會 200 個字',()=>learned().length>=200,150],['w300','字典全收','學會全部 300 個內建字',()=>BASE.every(w=>st(w.id).b>0),300],
+const BADGES=[['seed','第一顆種子','學會第一個單字',()=>learned().length>=1,10],['w30','小島成形','學會 30 個字',()=>learned().length>=30,30],['w100','百字森林','學會 100 個字',()=>learned().length>=100,80],['w200','單字王國','學會 200 個字',()=>learned().length>=200,150],['w300','字典全收','學會全部 300 個內建字',()=>BASE.every(w=>st(w.id).b>0),300],
  ['m25','精熟達人','25 個字變成精熟',()=>mastered().length>=25,60],['st3','三天不間斷','連續學習 3 天',()=>S.streak>=3,20],['st7','一週好習慣','連續學習 7 天',()=>S.streak>=7,50],['st30','一個月的島主','連續學習 30 天',()=>S.streak>=30,200],
  ['cb15','手感火熱','一次連續答對 15 題',()=>(S.tot?.combo||0)>=15,40],['fast','閃電配對','配對遊戲 20 秒內完成',()=>S.best&&S.best<20000,40],['look5','字典探險家','用 AI 查 5 個新字',()=>(S.tot?.lookup||0)>=5,40],
  ['home1','有家了','在島上蓋好第一間小屋',()=>S.home&&S.home.lv>=1,30],['home5','海景別墅主人','把小屋升到最高級',()=>S.home&&S.home.lv>=5,300],['deco5','島嶼設計師','島上擺了 5 個裝飾',()=>Object.values(S.tiles).filter(v=>v.t==='d'&&!v.lm).length>=7,40],['res4','熱鬧小島','4 位島民都搬來了',()=>Object.values(S.tiles).filter(v=>v.t==='r').length>=4,80],['q10','任務高手','完成 10 天的全部每日任務',()=>(S.tot?.chest||0)>=10,100],['calm','海邊的午後','在海邊放鬆一次',()=>(S.tot?.relax||0)>=1,20],['fish1','第一條魚','釣到第一條魚',()=>(S.tot?.fish||0)>=1,15],['fish30','釣魚高手','總共釣到 30 條魚',()=>(S.tot?.fish||0)>=30,80],['dex10','圖鑑收藏家','圖鑑收集 10 種魚',()=>Object.keys(S.dex||{}).length>=10,100],['dex30','海洋博士','圖鑑收集 30 種魚',()=>Object.keys(S.dex||{}).length>=30,200],['dex50','魚類大師','50 種魚全部收集',()=>Object.keys(S.dex||{}).length>=50,500],['legend','傳說之魚','釣到一條傳說級的魚',()=>FISH.some(f=>f[2]===4&&(S.dex||{})[f[0]]),150]];
@@ -1486,13 +1499,13 @@ function handbookSheet(){const L=learned().length,st5=stars(),sc=L+mastered().le
  <h3 style="margin-top:14px">徽章 <span class="mut">${BADGES.filter(b=>S.badges[b[0]]).length}/${BADGES.length}</span></h3><div class="badges">${BADGES.map(([id,n,d,ck,rw])=>`<div class="bdg ${S.badges[id]?'':'lock'}"><svg viewBox="0 0 24 24"><use href="#s-star"/></svg><b>${n}</b><small>${d}<br>獎勵 ${rw} 葉子幣</small></div>`).join('')}</div>
  <div class="center" style="margin-top:14px"><button class="btn s" id="hbOk">關閉</button></div>`);$('hbOk').onclick=closeSheet}
 $('cStar').onclick=()=>{sfx('tap');handbookSheet()};
-function landmarks(planted){const L=learned().length,got=[];for(const [n,k,nm] of LM){if(L>=n&&!Object.values(S.tiles).some(v=>v.k===k)){const c=plant({t:'d',k,lm:1});if(c){planted&&planted.push(c);got.push(nm)}}}return got}
+function landmarks(planted){const L=learned().length,got=[];S.unl=S.unl||{};const all=Object.values(S.tiles).concat(Object.values(isl().store||{}));for(const [n,k,nm] of LM.concat(RES)){if(L>=n&&!S.unl[k]){S.unl[k]=1;if(!all.some(v=>v.k===k)){S.inv[k]=(S.inv[k]||0)+1;got.push(nm)}}}if(got.length)setTimeout(()=>toast(`解鎖了 ${got.join('、')}！放進背包了，可以按「編輯小島」擺上去`),900);islCheck();return got}
 function bumpStreak(){const t=now(),td=today(),yd=dstr(t-DAY);if(S.lastStudy===td)return null;S.streak=S.lastStudy===yd?S.streak+1:1;S.lastStudy=td;S.msc=S.msc||{};
  const ms=[3,7,14,30,50,100,200,365].find(x=>x===S.streak&&!S.msc[x]);if(ms){S.msc[ms]=1;const c=Math.min(300,ms*10);S.coins+=c;return{ms,c}}return null}
 
 /* ================= views ================= */
 let view='home';
-function show(v){view=v;if($('cmenu')){$('cmenu').hidden=true;$('cbub').hidden=true}['home','learn','book','shop'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
+function show(v){view=v;if(v!=='home')navPush();if($('cmenu')){$('cmenu').hidden=true;$('cbub').hidden=true}['home','learn','book','shop'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
  if(v!=='home'&&placing)endPlace();renderView();scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{sfx('tap');show(b.dataset.v)});
 function renderTop(){$('isName').textContent=S.island||'單字小島';const st5=stars();$('cStar').innerHTML=`<svg><use href="#s-star"/></svg>${st5}`;$('cStar').title='小島評價 '+st5+' 星';
@@ -1503,7 +1516,7 @@ let capyIdx=0;
 function capyMsgs(){const d=dueList().length,n=Math.min(newLeft(),newPool().length),nm=S.name?S.name+'，':'';const out=[];
  if(S.streak>0&&S.lastStudy===dstr(now()-DAY)&&new Date().getHours()>=17)out.push(`${nm}你的 ${S.streak} 天連續紀錄今天還沒保住喔！做一次 3 分鐘快速複習就可以～`);
  if(!(S.mail&&S.mail.d===today()&&S.mail.open))out.push('信箱裡有一封新的信！點右上角的信封看看。');
- if(!learned().length)out.push(`${nm}歡迎來到${esc(S.island||'單字小島')}！每學會一個英文單字，島上就會長出一樣東西喔。`);
+ if(!learned().length)out.push(`${nm}歡迎來到${esc(S.island||'單字小島')}！每背 30 個英文單字，小島就會擴張一次喔。`);
  if(d)out.push(`有 ${d} 個植物口渴了（頭上有水滴），幫它們澆水複習一下吧！`);
  if(n)out.push(`今天還可以種 ${n} 個新單字，種完小島會更熱鬧～`);
  if(!d&&!n)out.push('今天的任務都完成了！小島好舒服，明天見～');
@@ -1515,14 +1528,14 @@ function renderHome(){
  $('bStart').disabled=false;
  if(d||n){$('bStartT').textContent='開始今日學習';$('bStartS').textContent=`新單字 ${n}・澆水複習 ${Math.min(d,40)}`;$('bStart').onclick=()=>startSession('daily')}
  else if(newPool().length){$('bStartT').textContent='今日完成！再種 5 個字';$('bStartS').textContent='加碼學習，島會長更快';$('bStart').onclick=()=>startSession('more')}
- else{$('bStartT').textContent='全部單字都種下了！';$('bStartS').textContent='去玩配對遊戲或閃卡複習吧';$('bStart').onclick=()=>show('learn')}
+ else{$('bStartT').textContent='這本單字都學完了！';$('bStartS').textContent='去玩配對遊戲或閃卡複習吧';$('bStart').onclick=()=>show('learn')}
  const nt=newToday(),pct=Math.min(1,nt/S.goal),C=2*Math.PI*26;
  $('goalRing').innerHTML=`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--panel2)" stroke-width="9"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="currentColor">${Math.min(nt,S.goal)}/${S.goal}</text>`;
  $('goalTxt').innerHTML=nt>=S.goal?'新單字目標達成！':`再學 ${S.goal-nt} 個新單字`;
  const L=learned(),pool=L.length?L:BASE,w=pool[hash(today())%pool.length];
  $('wotd').innerHTML=`<b>每日一字</b><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span class="en" style="font-weight:900;font-size:20px">${esc(w.w)}</span><button class="spk" data-say="${esc(w.w)}" aria-label="發音" style="width:34px;height:34px">${spkI}</button></div><div class="mut">${esc(w.zh)}</div>`;
  renderQuests();renderPack();
- $('stats').innerHTML=[[L.length,'已種下'],[mastered().length,'精熟'],[d,'待澆水'],[ALL().length,'總單字']].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+ $('stats').innerHTML=[[L.length,'已學會'],[mastered().length,'精熟'],[d,'待複習'],[ALL().length,'總單字']].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
  let cal='';const td=new Date();td.setHours(12);
  const base=new Date(td.getTime()-((td.getDay())+77)*DAY);
  for(let i=0;i<84;i++){const dd=new Date(base.getTime()+i*DAY);if(dd>td){cal+='<i style="visibility:hidden"></i>';continue}const ds=dstr(dd),v=S.days[ds]||0;cal+=`<i class="${v>=30?'l3':v>=10?'l2':v>0?'l1':''}${ds===today()?' td':''}" title="${ds}：${v} 題"></i>`}
@@ -1538,7 +1551,7 @@ function renderLearn(){
   ['quick','3 分鐘快速複習','零碎時間也能學：8 題就結束。',`${Math.min(8,L)} 題`,'#4db6ac','<circle cx="12" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 9v4l3 2M9 3h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'],
   ['hard','錯題特訓','專門練你答錯過的字。',`${hardList().length} 個常錯字`,'#ff7b6b','<path d="M12 3l9 16H3z" fill="#fff"/><path d="M12 9v5" stroke="#ff7b6b" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.3" fill="#ff7b6b"/>'],
   ['spell','拼字練習','看中文拼出英文，記得更牢。',`${Math.min(10,L)} 題`,'#9575cd','<path d="M5 18h14M7 14l5-10 5 10M9 10h6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
-  ['fish','邊釣魚邊背單字','魚上鉤時答對單字題才拉得上來，收集 50 種魚！',`圖鑑 ${Object.keys(S.dex||{}).length}/${FISH.length}`,'#3a9ad9','<path d="M6 18L18 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M18 4q3 8-2 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="15.5" cy="16.5" r="2.4" fill="#fff"/>'],
+  ['fish','邊釣魚邊背單字',`魚上鉤時答對單字題才拉得上來，收集 ${FISH.length} 種魚！`,`圖鑑 ${Object.keys(S.dex||{}).length}/${FISH.length}`,'#3a9ad9','<path d="M6 18L18 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M18 4q3 8-2 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="15.5" cy="16.5" r="2.4" fill="#fff"/>'],
   ['relax','看海放鬆','學累了？跟柚柚坐在海邊，聽海浪聲。','1～5 分鐘','#ff8a65','<path d="M3 15q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8" r="3.5" fill="#fff"/>'],
   ['flash','翻卡片','像 Anki 一樣自己評分：忘了、模糊、記得、簡單。',`${Math.min(20,Math.max(d,L)||0)} 張`,'#ffa94d','<rect x="4" y="6" width="12" height="14" rx="2" fill="#fff"/><rect x="8" y="3" width="12" height="14" rx="2" fill="#fff" opacity=".7"/>'],
   ['match','配對遊戲','英文和中文配成對，看你多快能清空！',S.best?`最佳 ${(S.best/1000).toFixed(1)} 秒`:'還沒有紀錄','#ff9db1','<rect x="3" y="4" width="8" height="8" rx="2" fill="#fff"/><rect x="13" y="12" width="8" height="8" rx="2" fill="#fff"/><path d="M11 8h4v4" stroke="#fff" stroke-width="2" fill="none"/>']];
@@ -1590,7 +1603,7 @@ $('bAdd').onclick=()=>addSheet();
 
 /* shop */
 function renderShop(){$('shopCapy').innerHTML=capy('happy');const hm=homeOf();
- $('shopHome').innerHTML=`<div class="hcard"><div>${homeSVG(hm.lv?hm:Object.assign({},hm,{lv:1}))}</div><div style="flex:1"><b>${hm.lv?`我的小屋・${HOME_LV[hm.lv][0]}`:'蓋一間自己的小屋'}</b><div class="mut">${hm.lv<5?`下一級：${HOME_LV[hm.lv+1][0]}（學會 ${HOME_LV[hm.lv+1][2]} 字＋${HOME_LV[hm.lv+1][1]} 葉子幣）`:'已經是最高級了！可以換屋頂和牆壁顏色'}</div></div><button class="btn s" id="goHome">${hm.lv?'看看小屋':'開始蓋'}</button></div>`;$('goHome').onclick=homeSheet;
+ $('shopExp').innerHTML=expHTML();bindExp();$('shopHome').innerHTML=`<div class="hcard"><div>${homeSVG(hm.lv?hm:Object.assign({},hm,{lv:1}))}</div><div style="flex:1"><b>${hm.lv?`我的小屋・${HOME_LV[hm.lv][0]}`:'蓋一間自己的小屋'}</b><div class="mut">${hm.lv<5?`下一級：${HOME_LV[hm.lv+1][0]}（學會 ${HOME_LV[hm.lv+1][2]} 字＋${HOME_LV[hm.lv+1][1]} 葉子幣）`:'已經是最高級了！可以換屋頂和牆壁顏色'}</div></div><button class="btn s" id="goHome">${hm.lv?'看看小屋':'開始蓋'}</button></div>`;$('goHome').onclick=homeSheet;
  const cat=S.scat||'all';$('shopTabs').innerHTML=SCAT.map(([k,n])=>`<button data-sc="${k}" aria-pressed="${cat===k}">${n}</button>`).join('');
  $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=k==='rod'?(S.rod==='gold'?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);return `<div class="pn item">${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}<svg viewBox="0 0 40 48"><use href="#s-${k}"/></svg><b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${k==='rod'?(own?'已經在用了':'稀有魚更常上鉤'):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
  {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${x[0]}"/></svg>${x[1]}</span>`).join('')}</div>`}
@@ -1602,6 +1615,9 @@ $('shopTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sc]')
 $('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const it=SHOP.find(s=>s[0]===b.dataset.buy);if(S.coins<it[2])return;
  if(it[0]==='rod'){if(S.rod==='gold')return toast('你已經有金釣竿了');S.coins-=it[2];S.rod='gold';save();sfx('coin');toast('換上金釣竿了！稀有的魚會更常上鉤');renderView();return}
  if(it[0]==='charm'){if((S.freeze||0)>=2)return toast('護身符最多只能帶 2 個');S.coins-=it[2];S.freeze=(S.freeze||0)+1;save();sfx('coin');toast('帶上連續護身符了！哪天忘了學，它會幫你保住紀錄');renderView();return}S.coins-=it[2];S.inv[it[0]]=(S.inv[it[0]]||0)+1;save();sfx('coin');toast(`買到了${it[1]}！放進背包了`);renderView()});
+function expHTML(){const I=isl(),m=lvMain(),L=learned().length,nxt=30-L%30,ex=(k,nm,lv,c,ok,sub)=>`<div class="hcard"><div style="width:56px;height:56px;border-radius:16px;background:${k==='o'?'#fbe2cf':'#d8f0c0'};display:grid;place-items:center;font-weight:800;font-size:18px;color:#5a7a3a">Lv${lv}</div><div style="flex:1"><b>${nm}</b><div class="mut">${sub}</div></div><button class="btn s ${S.coins>=c&&ok?'':'w'}" data-exp="${k}" ${S.coins>=c&&ok?'':'disabled'}>${leafI}${c}</button></div>`;
+ return ex('m','擴張主島',m,expCost(0),m<30,`再背 ${nxt} 個單字會免費擴張一次；也可以花葉子幣直接擴張`)+(outOpen()?ex('o','擴張外島',lvOut(),expCost(1),lvOut()<30,'外島的土地比較貴一點'):`<div class="mut" style="margin-top:6px">主島到第 ${OUT_LV} 級會開放外島（現在第 ${m} 級）</div>`)}
+function bindExp(){$('shopExp').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const o=b.dataset.exp==='o',c=expCost(o);if(S.coins<c)return;S.coins-=c;const I=isl();if(o)I.bo++;else I.bm++;sfx('coin');if(!o)islCheck();else{E3.dirty=true;setTimeout(()=>toast(`外島擴張到第 ${lvOut()} 級了`),300)}save();renderView()})}
 function startPlace(){placing={k:Object.keys(S.inv).find(k=>S.inv[k]>0)||null};show('home');placing=placing||{k:null};renderPlace();renderIsland();$('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderPlace(){const pb=$('pb');if(!placing){pb.hidden=true;return}pb.hidden=false;const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
  pb.innerHTML=`<b>擺放模式</b><span class="mut">點虛線圓圈放下；點已放好的裝飾可以收回。</span><div class="tg">${inv.map(([k,v])=>`<button data-pk="${k}" aria-pressed="${placing.k===k}">${itemName(k)} ×${v}</button>`).join('')||'<span class="mut">背包空了</span>'}</div><button class="btn s" id="pDone">完成</button>`;
@@ -1739,14 +1755,14 @@ addEventListener('keydown',e=>{if(!SS||$('ov').hidden)return;if(e.target.tagName
 function finish(){
  const t=now(),planted=[],grown=[];let coins=0;
  for(const id of SS.fresh){const o=S.words[id]||{};const wrong=SS.wrong.has(id);S.words[id]=Object.assign(o,{b:1,due:t+(wrong?4*36e5:DAY),n:(o.n||0)+1,l:o.l||0,at:t});
-  const cell=plant({t:'w',id});if(cell)planted.push(cell);coins+=5}
+  coins+=5}
  S.newDays[today()]=newToday()+SS.fresh.length;
  let watered=0;for(const id of SS.rev){const o=S.words[id];if(!o)continue;o.n=(o.n||0)+1;
   if(SS.wrong.has(id)){o.b=Math.max(1,o.b-(SS.early.has(id)?1:2));o.l=(o.l||0)+1;o.due=t+DAY}else if(SS.early.has(id)){coins+=1}else{const was=o.b;o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;coins+=3;watered++;if(was<4&&o.b>=4)grown.push(id)}
   const cell=Object.keys(S.tiles).find(k=>S.tiles[k].t==='w'&&S.tiles[k].id===id);if(cell&&!SS.wrong.has(id))planted.push(cell)}
  const goalHit=newToday()>=S.goal&&!S.goalDay?.[today()];if(goalHit){S.goalDay=S.goalDay||{};S.goalDay[today()]=1;coins+=20}
  const msr=bumpStreak();
- const moved=[];const L=learned().length;for(const [n,k,nm] of RES){if(L>=n&&!Object.values(S.tiles).some(v=>v.t==='r'&&v.k===k)){const c=plant({t:'r',k});if(c){planted.push(c);moved.push(nm)}}}
+ const moved=[];
  const lms=landmarks(planted);
  S.coins+=coins;save();
  if(SS.fresh.length)track('new',SS.fresh.length);if(watered)track('water',watered);if(SS.kind==='quick'||SS.kind==='hard'||SS.kind==='spell')track('quick');
@@ -1765,7 +1781,7 @@ function finish(){
  $('sfb').innerHTML=`<button class="btn big" id="toIsl">去島上看看</button>${E3.ok?'<button class="btn big y" id="toSea">去海邊放鬆</button>':''}`;
  if($('toSea'))$('toSea').onclick=()=>{closeOv();openRelax()};
  leaves();sfx('plant');
- $('toIsl').onclick=()=>{const pl=SS.planted;closeOv();show('home');gainFr(3);setTimeout(()=>{if(E3.ok&&!$('i3').hidden){camTo('shore');capyDo('happy',1.4);capyBubble('你好棒！島又變熱鬧了～');setTimeout(()=>emote('hearts'),400)}},700);pl.forEach(k=>dropSet.add(k));renderIsland();$('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}}
+ $('toIsl').onclick=()=>{const pl=SS.planted;closeOv();show('home');gainFr(3);setTimeout(()=>{if(E3.ok&&!$('i3').hidden){camTo('shore');capyDo('happy',1.4);capyBubble('你好棒！再背 '+(30-learned().length%30)+' 個字島就會擴張～');setTimeout(()=>emote('hearts'),400)}},700);pl.forEach(k=>dropSet.add(k));renderIsland();$('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}}
 
 /* ================= flashcards ================= */
 let FC=null;
@@ -1788,7 +1804,7 @@ function renderFlash(){
  $('rate').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const k=r.dataset.r,o=S.words[w.id]||{},t=now();const isNew=!o.b;
   if(k==='again'){o.b=1;o.due=t+10*MIN;o.l=(o.l||0)+(isNew?0:1)}else if(k==='hard'){o.b=Math.max(1,o.b||1);o.due=t+iv.hard*DAY}else if(k==='good'){o.b=Math.min(6,(o.b||0)+1);o.due=t+iv.good*DAY}else{o.b=Math.min(6,(o.b||0)+2);o.due=t+iv.easy*DAY}
   o.n=(o.n||0)+1;S.words[w.id]=o;S.days[today()]=(S.days[today()]||0)+1;
-  if(isNew){o.at=t;S.newDays[today()]=newToday()+1;const c=plant({t:'w',id:w.id});if(c)FC.planted.push(c)}
+  if(isNew){o.at=t;S.newDays[today()]=newToday()+1}
   FC.n++;S.coins+=2;track('flash');if(isNew)track('new');if(k==='again')FC.cards.splice(Math.min(FC.cards.length,FC.i+4),0,w);FC.i++;sfx(k==='again'?'no':'ok');
   const ms=bumpStreak();if(ms){toast(`連續 ${ms.ms} 天！+${ms.c} ${leafI}`);leaves(12)}landmarks(FC.planted);save();renderFlash()};
  if(S.auto&&!b)say(w.w)}
@@ -1818,7 +1834,7 @@ function endMatch(){clearInterval(MG.tm);setTimeout(()=>track('match'),50);const
  $('mag').onclick=startMatch;$('mbk').onclick=()=>{closeOv();show('home')};if(rec)leaves(16);sfx('coin')}
 
 /* ================= tour & backup ================= */
-const TOUR=[['這是你的小島','用手指拖曳可以轉動小島，兩指可以縮放。每學會一個英文單字，島上就會長出一棵樹、一朵花或一間小屋。'],['每天從這裡開始','按「開始今日學習」，柚柚會教你新單字，也會提醒你幫口渴的植物澆水，也就是複習。'],['每日任務和新字','每天會有 3 個任務和 10 個新字送到島上。三個任務都完成可以開寶箱！'],['柚柚在海邊等你','點島上的柚柚可以摸摸頭、餵牠吃柚子、讓牠考你單字，好感度高還能幫牠換裝。學累了就按「看海放鬆」。']];
+const TOUR=[['這是你的小島','用手指拖曳可以轉動小島，兩指可以縮放。每背 30 個英文單字，小島就會擴張一次。'],['每天從這裡開始','按「開始今日學習」，柚柚會教你新單字，也會提醒你幫口渴的植物澆水，也就是複習。'],['每日任務和新字','每天會有 3 個任務和 10 個新字送到島上。三個任務都完成可以開寶箱！'],['柚柚在海邊等你','點島上的柚柚可以摸摸頭、餵牠吃柚子、讓牠考你單字，好感度高還能幫牠換裝。學累了就按「看海放鬆」。']];
 function tour(i=0){const [t,d]=TOUR[i];openSheet(`<div class="res" style="padding-top:0"><div class="cp" style="width:110px">${capy(i%2?'talk':'happy')}</div><h3 style="margin:0">${t}</h3><p style="margin:0">${d}</p>
  <div style="display:flex;gap:6px;justify-content:center">${TOUR.map((_,k)=>`<i style="width:${k===i?22:8}px;height:8px;border-radius:9px;background:${k===i?'var(--green)':'var(--line)'};display:block"></i>`).join('')}</div>
  <div class="center"><button class="btn s w" id="tSkip">${i<TOUR.length-1?'略過':'關閉'}</button>${i<TOUR.length-1?'<button class="btn s" id="tNext">下一步</button>':'<button class="btn s" id="tEnd">開始玩！</button>'}</div></div>`);
@@ -1835,7 +1851,7 @@ function backupSheet(){openSheet(`<h3>備份與還原</h3><p class="mut" style="
 let ONB=false;
 function onboard(){ONB=true;$('ov').hidden=false;document.body.style.overflow='hidden';
  $('ov').innerHTML=`<div class="ovw" style="justify-content:center"><div class="res"><div class="cp">${capy('happy')}</div><h1>歡迎來到 Vocaland！</h1>
- <p style="margin:0">我是柚柚。這座島現在空空的，每學會一個英文單字，島上就會長出一棵樹、一朵花或一間小屋。<br>先幫小島取個名字吧！</p>
+ <p style="margin:0">我是柚柚。這座島現在空空的，每背 30 個英文單字，小島就會擴張一次，島上要擺什麼都由你決定。<br>先幫小島取個名字吧！</p>
  <label class="fld" style="width:100%;text-align:left"><span>小島名字</span><input id="oIs" maxlength="12" placeholder="例如：柚子島"></label>
  <label class="fld" style="width:100%;text-align:left"><span>你的名字</span><input id="oNm" maxlength="12" placeholder="島主的名字"></label>
  <div class="fld" style="width:100%;text-align:left"><span>每天想種幾個新單字？（之後可以在設定改）</span><div class="tg" id="oGoal">${[[5,'輕鬆'],[10,'普通'],[15,'認真'],[20,'衝刺']].map(([n,l])=>`<button data-og="${n}" aria-pressed="${n===10}">${l} ${n} 個</button>`).join('')}</div></div>
@@ -1931,7 +1947,7 @@ function buildDot(c){const g=Geo();ell(g,ID,0,0,0,.05,.05,.05,c,-1);return g}
 function rr(hw,hh,r,off,seg=8){const P=[];const cs=[[hw-r,hh-r,0],[-(hw-r),hh-r,Math.PI/2],[-(hw-r),-(hh-r),Math.PI],[hw-r,-(hh-r),Math.PI*1.5]];for(const [cx,cz,a0] of cs)for(let i=0;i<=seg;i++){const a=a0+i/seg*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);P.push([cx+ca*(r+off),cz+sa*(r+off),ca,sa])}return P}
 function ring(g,A,B,ya,yb,ca,cb,na,nb){const n=A.length,b0=g.p.length/3;for(let i=0;i<n;i++){const a=A[i],b=B[i];vtx(g,[a[0],ya,a[1]],nrm(na(a)),ca,0);vtx(g,[b[0],yb,b[1]],nrm(nb(b)),cb,0)}for(let i=0;i<n;i++){const j=(i+1)%n,a=b0+i*2,c=b0+j*2;g.i.push(a,c,a+1,a+1,c,c+1)}}
 function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6;
- const grass=hex3('#a6dd76'),grass2=hex3('#99d469'),cliffT=hex3('#93c46a'),cliff=hex3('#b6926a'),cliffB=hex3('#9c7a55'),sand=hex3('#f6e6b4'),sandW=hex3('#e8d29a');
+ const OT=isl().at==='outer',grass=hex3(OT?'#bfe37a':'#a6dd76'),grass2=hex3(OT?'#b0d86c':'#99d469'),cliffT=hex3(OT?'#a9cf68':'#93c46a'),cliff=hex3(OT?'#c79a78':'#b6926a'),cliffB=hex3(OT?'#a77d5e':'#9c7a55'),sand=hex3(OT?'#fbe2cf':'#f6e6b4'),sandW=hex3(OT?'#f0cdb4':'#e8d29a');
  const inn=rr(hw,hh,RAD,-.2),edge=rr(hw,hh,RAD,0),foot=rr(hw,hh,RAD,.06),beach=rr(hw,hh,RAD,1.05),under=rr(hw,hh,RAD,2.3);
  const c0=vtx(g,[0,TOP,0],[0,1,0],grass,0);for(const p of inn)vtx(g,[p[0],TOP,p[1]],[0,1,0],grass,0);for(let i=0;i<inn.length;i++)g.i.push(c0,c0+1+i,c0+1+(i+1)%inn.length);
  ring(g,inn,edge,TOP,TOP-.12,grass,cliffT,p=>[p[2]*.25,1,p[3]*.25],p=>[p[2],.7,p[3]]);
@@ -2242,7 +2258,11 @@ const FISH=[['sardine','沙丁魚',1,'S','any','#9fb7c9',10],['clown','小丑魚
  ['anchovy','鯷魚',1,'S','any','#b8c9d6',8],['herring','鯡魚',1,'S','any','#9fb3c8',12],['damsel','雀鯛',1,'S','day','#5aa9ff',14],['cardinal','天竺鯛',1,'S','night','#ff9e8a',14],['mullet','烏魚',1,'M','any','#8d9aa6',20],['pomfret','鯧魚',1,'M','any','#c8d0d8',25],['crab','螃蟹',1,'S','any','#e5673f',20],
  ['rabbitfish','臭肚魚',2,'M','day','#c2b280',35],['grouper','石斑魚',2,'M','any','#a0785a',50],['snapper','紅笛鯛',2,'M','day','#ff6f61',45],['parrot','鸚哥魚',2,'M','day','#4dd0c8',55],['butterfly','蝴蝶魚',2,'S','day','#ffd84d',50],['angel','神仙魚',2,'S','day','#7ec8ff',55],['tang','藍倒吊',2,'S','day','#3d7dff',60],['eel','鰻魚',2,'M','night','#6b7a5a',60],['ray','魟魚',2,'M','any','#8fa3b0',65],['flying','飛魚',2,'M','day','#6aa8e0',50],['barracuda','梭魚',2,'L','any','#9aa8b0',70],['cuttle','花枝',2,'M','any','#c9a27e',45],['salmon','鮭魚',2,'L','any','#ff8f6b',70],['bonito','鰹魚',2,'M','any','#5e7fa8',45],['boxfish','箱魨',2,'S','day','#ffd23f',55],
  ['lion','獅子魚',3,'M','night','#e86a4a',130],['moray','裸胸鯙',3,'L','night','#b5a642',140],['swordfish','劍旗魚',3,'XL','day','#4f6f9a',250],['hammer','雙髻鯊',3,'XL','any','#8899a6',260],['nautilus','鸚鵡螺',3,'S','night','#f0d9b5',150],
- ['manta','鬼蝠魟',4,'XL','night','#3e4a63',450],['coelacanth','腔棘魚',4,'L','night','#4a5f7a',500],['moonfish','月光魚',4,'M','night','#cfe3ff',520]];
+ ['manta','鬼蝠魟',4,'XL','night','#3e4a63',450],['coelacanth','腔棘魚',4,'L','night','#4a5f7a',500],['moonfish','月光魚',4,'M','night','#cfe3ff',520],
+ ['tilapia','吳郭魚',1,'M','any','#8fa38a',15],['milkfish','虱目魚',1,'M','day','#c0ccd6',18],['silverside','銀漢魚',1,'S','any','#d0dde6',10],['blenny','鳚魚',1,'S','day','#b9a37a',12],['scad','藍圓鰺',1,'M','any','#7f9fb8',16],
+ ['trigger','炮彈魚',2,'M','day','#6c7bd1',55],['wrasse','隆頭魚',2,'M','day','#5fd08f',50],['amberjack','紅甘',2,'L','any','#d0a85a',65],['hairtail','白帶魚',2,'L','night','#e8eef4',60],['sole','鰨魚',2,'M','any','#a68b6a',45],['needle','水針魚',2,'M','day','#7fd0c0',45],
+ ['napoleon','龍王鯛',3,'XL','day','#3fa7a0',260],['frogfish','躄魚',3,'S','any','#ff9f5a',140],['blueshark','大青鯊',3,'XL','any','#4a7fc0',240],['mandarin','花斑連鰭鰤',3,'S','night','#3fb0d0',150],['sailfish','雨傘旗魚',3,'XL','day','#3c6fb0',250],
+ ['aurora','極光魚',4,'M','night','#9fffe0',540],['goldkoi','黃金錦鯉',4,'L','day','#ffcc33',560],['dragonfish','龍魚',4,'L','night','#d04a5a',580],['starfish','星空魟',4,'XL','night','#2c3a6e',600]];
 const FSZ={S:[.32,8,25],M:[.5,25,60],L:[.72,60,150],XL:[1,150,400]},RARN=['','常見','少見','稀有','傳說'];
 const FI={phase:'off',bob:null,fishes:[],target:null,t0:0,nib:0,nextNib:0,biteEnd:0,q:null,catchAnim:null,splashes:[],foams:[],drops:[],rodB:0,rodV:0,bs:0,bv:0,hook:null};
 /* ================= 釣魚 v2：畫風、動畫、手感 ================= */
@@ -2251,7 +2271,11 @@ const FSHAPE={sardine:['fish',{H:12,line:1}],clown:['fish',{H:17,bands:1}],macke
  sunfish:['sunfish'],lantern:['fish',{H:15,lure:1,eye:6.5}],shark:['shark'],turtle:['turtle'],oarfish:['fish',{H:8,x0:6,x1:104,oar:1}],whaleshark:['shark',{spots:1,wide:1}],yuzufish:['fish',{H:20,yuzu:1}],
  anchovy:['fish',{H:9,line:1}],herring:['fish',{H:12,line:1}],damsel:['fish',{H:16}],cardinal:['fish',{H:15,eye:6.5,line:1}],mullet:['fish',{H:13,wavy:1}],pomfret:['fish',{H:25}],crab:['crab'],rabbitfish:['fish',{H:17,dots:1}],grouper:['fish',{H:19,spots:'d'}],snapper:['fish',{H:18}],parrot:['fish',{H:18,dots:1}],
  butterfly:['fish',{H:23,bands:1}],angel:['fish',{H:25,bands:1,crest:1}],tang:['fish',{H:21,dots:1}],eel:['fish',{H:7,x0:6,x1:106}],ray:['ray'],flying:['fish',{H:12,wing:1}],barracuda:['fish',{H:9,x0:8,x1:102,line:1}],cuttle:['squid'],salmon:['fish',{H:15,spots:'d'}],bonito:['fish',{H:16,wavy:1}],boxfish:['fish',{H:21,dots:1}],
- lion:['fish',{H:18,bands:1,crest:1}],moray:['fish',{H:9,x0:6,x1:106,spots:'d'}],swordfish:['fish',{H:15,sword:1,crest:1}],hammer:['shark',{hammer:1}],nautilus:['naut'],manta:['ray',{big:1}],coelacanth:['fish',{H:17,spots:'w'}],moonfish:['fish',{H:22,lure:1}]};
+ lion:['fish',{H:18,bands:1,crest:1}],moray:['fish',{H:9,x0:6,x1:106,spots:'d'}],swordfish:['fish',{H:15,sword:1,crest:1}],hammer:['shark',{hammer:1}],nautilus:['naut'],manta:['ray',{big:1}],coelacanth:['fish',{H:17,spots:'w'}],moonfish:['fish',{H:22,lure:1}],
+ tilapia:['fish',{H:19,bands:1}],milkfish:['fish',{H:13,line:1}],silverside:['fish',{H:10,line:1}],blenny:['fish',{H:11,x0:10,x1:98,spots:'d',eye:6.5}],scad:['fish',{H:13,scute:1,line:1}],
+ trigger:['fish',{H:23,dots:1,crest:1}],wrasse:['fish',{H:15,wavy:1}],amberjack:['fish',{H:16,line:1}],hairtail:['fish',{H:7,x0:4,x1:108,oar:1}],sole:['flat'],needle:['fish',{H:7,x0:6,x1:104,sword:1}],
+ napoleon:['fish',{H:24,wavy:1,crest:1}],frogfish:['puffer'],blueshark:['shark'],mandarin:['fish',{H:17,wavy:1,dots:1}],sailfish:['fish',{H:14,sword:1,crest:1,wing:1}],
+ aurora:['fish',{H:18,lure:1,wavy:1}],goldkoi:['fish',{H:19,dots:1,crest:1}],dragonfish:['fish',{H:14,x0:6,x1:104,crest:1,spots:'w'}],starfish:['ray',{big:1,spots:1}]};
 function shadeHex(h,k){const c=hex3(h).map(v=>k<0?v*(1+k):v+(1-v)*k);return'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')}
 let FSID=0;
 function fishSvg(f,sz=64,lock){const id='fs'+(++FSID),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}],c=lock?'#cfc8b9':f[5],dk=lock?'#b5ad9c':shadeHex(c,-.42),c2=lock?'#c3bcac':shadeHex(c,-.16),lt=lock?'#cfc8b9':shadeHex(c,.55),cy=40;
@@ -2381,7 +2405,7 @@ function caught(){fxTense(0);const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(
  $('fxQ').hidden=false;$('fxQ').classList.add('catch');$('fxQ').innerHTML=`<div class="fq-c"><div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="color:var(--ink);text-shadow:none;margin:2px 0">釣到了${f[1]}！</h2>
  <div class="mut">${RARN[f[2]]}・${len} 公分${isNewDex?'・<b style="color:var(--orange)">圖鑑新增！</b>':rec?'・<b style="color:var(--orange)">最大紀錄！</b>':''}</div>
  <div class="rk" style="margin-top:10px"><div><b>+${f[6]}</b><span>葉子幣</span></div><div><b>${FI.q?FI.q.words.length:1}</b><span>複習了幾個字</span></div></div>
- <div class="fq-w">${(FI.q?FI.q.words:[]).map(x=>`<span><b class="en">${esc(x.w.w)}</b> ${esc(x.w.zh)}${x.isNew?' <em>新種下</em>':''}</span>`).join('')}</div>
+ <div class="fq-w">${(FI.q?FI.q.words:[]).map(x=>`<span><b class="en">${esc(x.w.w)}</b> ${esc(x.w.zh)}${x.isNew?' <em>新單字</em>':''}</span>`).join('')}</div>
  <div class="center"><button class="btn" id="fqAgain">繼續釣</button><button class="btn w" id="fqDex">看圖鑑</button></div></div>`;
  $('fqAgain').onclick=()=>{$('fxQ').hidden=true;$('fxQ').classList.remove('catch');FI.catchAnim=null;FI.phase='ready';fishCam();fishUI()};$('fqDex').onclick=dexSheet;FI.phase='caught';fishUI();checkBadges()}
 
@@ -2491,7 +2515,7 @@ function askFishQ(pick){const Q=FI.q,w=pick.w,en2zh=pick.isNew||Math.random()<.6
  $('fxQ').querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{clearTimeout(FI.qt);$('fxQ').querySelectorAll('[data-fo]').forEach(x=>{x.disabled=true;if(x.dataset.fo===w.id)x.classList.add('ok')});const ok=b.dataset.fo===w.id;if(!ok)b.classList.add('no');fishAnswer(pick,ok,(performance.now()-t0)/1000)})}
 function fishAnswer(pick,ok,sec){const w=pick.w,t=now(),o=S.words[w.id]||{};S.days[today()]=(S.days[today()]||0)+1;
  if(ok){sfx('ok');vib(25);track('ok');
-  if(pick.isNew&&!o.b){S.words[w.id]=Object.assign(o,{b:1,due:t+DAY,n:1,l:0,at:t});S.newDays[today()]=newToday()+1;plant({t:'w',id:w.id});track('new');E3.dirty=true}
+  if(pick.isNew&&!o.b){S.words[w.id]=Object.assign(o,{b:1,due:t+DAY,n:1,l:0,at:t});S.newDays[today()]=newToday()+1;track('new');landmarks();E3.dirty=true}
   else if(o.b&&o.due<=t){o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;o.n=(o.n||0)+1;track('water')}
   FI.q.done++;if(FI.q.done<FI.q.need){fishTug();setTimeout(nextFishQ,700);return}
   setTimeout(()=>{$('fxQ').hidden=true;reelIn()},650)}
@@ -2511,7 +2535,13 @@ function fishTap(cx,cy){const r=E3.cv.getBoundingClientRect(),x=(cx-r.left)/r.wi
 $('fxBtn').onclick=fishAction;$('fxX').onclick=closeFishing;$('fxDex').onclick=dexSheet;
 
 /* ================= init ================= */
-function repair(){const have=new Set(Object.values(S.tiles).filter(v=>v.t==='w').map(v=>v.id));let n=0;for(const w of learned())if(!have.has(w.id)&&plant({t:'w',id:w.id}))n++;for(const [k,v] of Object.entries(S.tiles))if(v.t==='w'&&!byId(v.id))delete S.tiles[k];if(n)saveLocal()}
+/* ---------- 手機返回鍵：回上一層 ---------- */
+function navOpen(){return $('sh').classList.contains('on')?'sh':!$('ov').hidden?'ov':!$('room').hidden?'room':!$('fx').hidden?'fx':!$('rx').hidden?'rx':placing?'place':view!=='home'?'view':''}
+function navPush(){try{if(!(history.state&&history.state.vi))history.pushState({vi:1},'')}catch(e){}}
+function navBack(){const o=navOpen();if(o==='sh')closeSheet();else if(o==='ov'){if(SS||FC||MG)save();closeOv()}else if(o==='room')closeRoom();else if(o==='fx')closeFishing();else if(o==='rx')closeRelax();else if(o==='place')endPlace();else if(o==='view')show('home');return o}
+addEventListener('popstate',()=>{const o=navBack();if(o&&navOpen())navPush()});
+{const mo=new MutationObserver(()=>{if(navOpen())navPush()});for(const id of ['sh','ov','room','fx','rx','pb'])if($(id))mo.observe($(id),{attributes:true,attributeFilter:['hidden','class']})}
+function repair(){let n=0;for(const T of [S.tiles,isl().store||{}])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
 S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
