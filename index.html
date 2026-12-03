@@ -44,7 +44,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{max-width:640px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:8px;padding:6px 0 12px;position:sticky;top:0;z-index:20}
-.isname{font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isname{font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:3.6em;flex:1 1 auto}
+@media(max-width:420px){.top{gap:5px}.top .chip{padding:4px 7px;font-size:13px;gap:3px}.top .chip svg{width:15px;height:15px}.top .icb{width:36px;height:36px}.isname{font-size:18px}}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.1);white-space:nowrap}
 .chip svg,.ic{width:18px;height:18px;flex:none}
 .icb{width:40px;height:40px;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.1);flex:none}
@@ -145,7 +146,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 .usg{margin-top:12px;display:flex;flex-direction:column;gap:8px}.usgT{font-size:14px;color:#8a6a3a;letter-spacing:.05em}
 .exr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#fff8ea}.exen{font-size:16px;line-height:1.45}.exzh{color:#7a6a58;font-size:14px;margin-top:2px}.hl{color:#e8743b}
 .spk.sm{width:32px;height:32px;min-width:32px;padding:0}.spk.sm svg{width:16px;height:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid #f0d9b0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:800;color:#6a4a20;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.cchip{border:2px solid #f0d9b0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:800;color:#6a4a20;cursor:pointer}
 .phr{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:#f6efe2;border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}.phr span{color:#6a5a48;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
 .lvlb{display:inline-flex;gap:8px;align-items:center;background:#efe6ff;color:#6a45c4;font-weight:900;border-radius:99px;padding:6px 14px}.lvlb b{background:#8e6cd8;color:#fff;border-radius:99px;padding:2px 10px}
 .tgl{display:flex;gap:10px;align-items:flex-start;line-height:1.5;cursor:pointer}.tgl input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#5ec26a}
@@ -285,7 +286,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 /* shop */
 .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .item{padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.item svg{width:76px;height:76px}
+.item>svg{width:76px;height:76px}.item .price svg{width:18px;height:18px}.item .price{font-size:17px}
 .item b{font-size:16px}
 .price{display:inline-flex;align-items:center;gap:3px;font:900 15px Nunito,sans-serif}
 /* overlay + sheet */
@@ -296,7 +297,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 .prog{flex:1;height:16px;background:var(--panel2);border-radius:99px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
 .combo{font-weight:900;color:var(--orange);white-space:nowrap;min-width:3em;text-align:right}
-.sq{flex:1;display:flex;flex-direction:column;gap:12px}
+.sq{flex:1;display:flex;flex-direction:column;gap:12px}.sq>:first-child{margin-top:auto}.sq>:last-child{margin-bottom:auto}.sq{padding-bottom:4vh}
 .qt{font-weight:900;font-size:18px;color:var(--mut)}
 .tag{align-self:flex-start;background:var(--pink);color:#fff;border-radius:99px;padding:2px 12px;font-weight:900;font-size:14px}
 .word{font:900 clamp(36px,10vw,52px)/1.1 Nunito,sans-serif;margin:0;word-break:break-word}
@@ -374,6 +375,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 .pop{animation:pp .28s}
 @keyframes pp{from{transform:scale(.7);opacity:0}}
 .sync{font-size:12px;color:#fff;opacity:.9;text-align:center;margin-top:10px}
+@media(min-width:900px){.wrap{max-width:920px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.shop{grid-template-columns:repeat(4,minmax(0,1fr))}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas .agrp{grid-column:1/-1}.nav div{max-width:560px}.ovw{max-width:720px}}
 @media(max-width:420px){.word{font-size:36px}.opt{font-size:16px;min-height:64px}.stats b{font-size:19px}.mode{min-height:120px}}
 @media(prefers-reduced-motion:reduce){#sea,.wv,.foam,.foam2,.boat,.sway,.cloud,.bird,.bf1,.bf2,.bf3,.wing,.tw,.ff,.blink,.talk .cp,.drop,.bob,.wiggle,.leafb,.shake,.pop{animation:none!important}.wk{transition:none}.fci,#sh,.prog i{transition:none}.leafb{display:none}}
 </style>
@@ -985,7 +987,7 @@ function lexList(){const L=S.lex;if(!L)return[];const cs=new Set(S.custom.map(c=
 function hiWord(sent,e){const forms=[e.w].concat(Object.values(e.x||{})).filter(Boolean).sort((a,b)=>b.length-a.length).map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));let h=esc(sent);if(!forms.length)return h;try{h=h.replace(new RegExp('\\b('+forms.join('|')+')\\b','gi'),'<b class="hl">$1</b>')}catch(err){}return h}
 function usageHTML(e){let h='';
  if(e.ex&&e.ex.length)h+=`<div class="usg"><b class="usgT">例句</b>${e.ex.map(([en,zh])=>`<div class="exr"><button class="spk sm" data-say="${esc(en)}" aria-label="念例句">${spkI}</button><div><div class="en exen">${hiWord(en,e)}</div><div class="exzh">${esc(zh)}</div></div></div>`).join('')}</div>`;
- if(e.col&&e.col.length)h+=`<div class="usg"><b class="usgT">常見搭配</b><div class="chips">${e.col.map(c=>`<button class="chip en" data-dq="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+ if(e.col&&e.col.length)h+=`<div class="usg"><b class="usgT">常見搭配</b><div class="chips">${e.col.map(c=>`<button class="cchip en" data-dq="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
  if(e.ph2&&e.ph2.length)h+=`<div class="usg"><b class="usgT">相關片語</b>${e.ph2.map(([p,z])=>`<button class="phr" data-dw="${esc(p)}"><b class="en">${esc(p)}</b><span>${esc(z)}</span></button>`).join('')}</div>`;
  return h}
 function bindUsage(root){root.querySelectorAll('[data-dw]').forEach(b=>{if(!b.onclick)b.onclick=()=>dictSheet(b.dataset.dw)});root.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>dictSheet(b.dataset.dq.split(' ')[0]))}
@@ -1295,7 +1297,6 @@ function addSheet(){
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 function settingsSheet(){
  openSheet(`<h3>設定</h3><label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
- <p class="mut" style="font-size:12px;margin:0">字典資料：ECDICT（MIT 授權）・例句：Tatoeba.org（CC-BY 2.0 FR）・繁體轉換：OpenCC</p>
  ${a2hsCan()?'<div class="fld"><span>手機桌面</span><div class="tg"><button id="sA2">把 Vocaland 加到主畫面</button></div></div>':''}
  <div class="fld"><span>我的程度${S.level?`：約 ${S.level.v.toLocaleString()} 字（${S.level.cf}）`:''}</span><div class="tg"><button id="sLv">${S.level?'重新測驗':'做程度測驗'}</button></div></div>
  <div class="fld"><span>題目難度</span><div class="tg" id="sAd">${[['auto','自動調整'],['easy','簡單'],['normal','標準'],['hard','挑戰']].map(([k,n])=>`<button data-ad="${k}" aria-pressed="${(S.adapt||'auto')===k}">${n}</button>`).join('')}</div></div>
@@ -1306,7 +1307,7 @@ function settingsSheet(){
  <div class="fld"><span>音效</span><div class="tg"><button data-mu="0" aria-pressed="${!S.mute}">開</button><button data-mu="1" aria-pressed="${S.mute}">關</button></div></div>
  <div class="fld"><span>進度備份</span><div class="tg"><button id="sBk">備份與還原</button><button id="sTour">再看一次新手教學</button></div></div>
  <div class="fld"><span>重新開始（會清掉所有進度）</span><div class="tg"><button id="sReset">重置小島</button></div></div>
- <div class="mut">${DB?'進度會自動同步到雲端。':'進度存在這台裝置的瀏覽器裡。'}</div><div class="center" style="margin-top:12px"><button class="btn s" id="sOk">好了</button></div>`);
+ <div class="mut">${DB?'進度會自動同步到雲端。':'進度存在這台裝置的瀏覽器裡。'}</div><p class="mut" style="font-size:12px;margin:8px 0 0">字典資料：ECDICT（MIT 授權）・例句：Tatoeba.org（CC-BY 2.0 FR）・繁體轉換：OpenCC</p><div class="center" style="margin-top:12px"><button class="btn s" id="sOk">好了</button></div>`);
  const sh=$('sh');sh.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();settingsSheet()});
  sh.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>{S.auto=b.dataset.au==='1';save();settingsSheet()});
  sh.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{S.motion=b.dataset.mo==='1';save();renderView();settingsSheet()});
@@ -1328,7 +1329,7 @@ function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned(
 
 /* ================= learning session ================= */
 let SS=null;
-function qTypes(w,b){const t=[];const c=clozeOf(w);if(b<=1)t.push('mc','mc');if(b<=2)t.push('rmc');if(canSpeak())t.push('listen');if(c&&b>=2)t.push('cloze');if(b>=3)t.push('type','rmc');if(b>=4&&c)t.push('type');const m=diffMode();if(m==='easy'){const u=t.filter(x=>x!=='type');t=u.length?u.concat('mc'):['mc','rmc']}if(m==='hard'){if(b>=1)t.push('type');if(c)t.push('cloze')}return t}
+function qTypes(w,b){let t=[];const c=clozeOf(w);if(b<=1)t.push('mc','mc');if(b<=2)t.push('rmc');if(canSpeak())t.push('listen');if(c&&b>=2)t.push('cloze');if(b>=3)t.push('type','rmc');if(b>=4&&c)t.push('type');const m=diffMode();if(m==='easy'){const u=t.filter(x=>x!=='type');t=u.length?u.concat('mc'):['mc','rmc']}if(m==='hard'){if(b>=1)t.push('type');if(c)t.push('cloze')}return t}
 function startSession(kind,ids){
  if(placing)endPlace();
  let due=kind==='more'||kind==='ids'?[]:dueList().slice(0,40);let early=new Set();
@@ -1368,7 +1369,7 @@ function renderQ(){
   fb.innerHTML=`<button class="btn w" id="hb">提示一個字母</button><button class="btn" id="chk">檢查</button>`;
   $('hb').onclick=()=>{if(SS.hint<w.w.length-1){SS.hint++;showHint()}};
   $('chk').onclick=()=>{const v=$('typ').value.trim();if(!v)return;judge(v.toLowerCase()===w.w.toLowerCase(),null,$('typ'))};
-  $('typ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('chk').click()}});popEl(sq);setTimeout(()=>$('typ').focus(),60)}}
+  $('typ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('chk').click()}});popEl(sq);setTimeout(()=>{const t=$('typ');if(t)t.focus()},60)}}
 function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 function pick(b){const it=SS.q[SS.i];if(SS.lock)return;const ok=b.dataset.o===it.w.id;$('opts').querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===it.w.id)x.classList.add('ok')});if(!ok)b.classList.add('no');judge(ok,b)}
 function judge(ok,btn,inp){const it=SS.q[SS.i],w=it.w;SS.lock=true;SS.ans++;S.recent=(S.recent||[]).concat(ok?1:0).slice(-30);S.days[today()]=(S.days[today()]||0)+1;const fb=$('sfb');
@@ -1410,7 +1411,7 @@ function finish(){
  ${lms.length?`<div class="tip"><svg><use href="#s-star"/></svg><div>島上蓋好了新地標：${lms.join('、')}！</div></div>`:''}
  <div class="mut">明天會有 ${tmr} 個字等你澆水，明天見！</div>
  ${SS.wrong.size?`<div class="mut">這次答錯過的字：${[...SS.wrong].map(id=>esc(byId(id)?.w||'')).join('、')}</div>`:''}</div>`;
- $('sfb').innerHTML=`<button class="btn big" id="toIsl">去島上看看</button>${E3.ok?'<button class="btn big y" id="toSea">去海邊坐一下，放鬆一下</button>':''}`;
+ $('sfb').innerHTML=`<button class="btn big" id="toIsl">去島上看看</button>${E3.ok?'<button class="btn big y" id="toSea">去海邊放鬆</button>':''}`;
  if($('toSea'))$('toSea').onclick=()=>{closeOv();openRelax()};
  leaves();sfx('plant');
  $('toIsl').onclick=()=>{const pl=SS.planted;closeOv();show('home');gainFr(3);setTimeout(()=>{if(E3.ok&&!$('i3').hidden){camTo('shore');capyDo('happy',1.4);capyBubble('你好棒！島又變熱鬧了～');setTimeout(()=>emote('hearts'),400)}},700);pl.forEach(k=>dropSet.add(k));renderIsland();$('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}}
@@ -1680,7 +1681,7 @@ function free(m){if(!m)return;for(const [b] of m.b)E3.gl.deleteBuffer(b);if(m.ib
 function drawMesh(m,M){const gl=E3.gl;m.b.forEach(([b,sz],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sz,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(E3.pm.u.uM,false,M);if(m.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,m.it,0)}else gl.drawArrays(gl.TRIANGLES,0,m.n)}
 const TOD={day:{top:'#5bb8f5',hor:'#d4f1f9',sun:[1,.96,.88],L:[.45,.8,.35],as:[.58,.64,.74],ag:[.38,.35,.3],deep:'#2a86c9',shal:'#5fe3dd',sunP:[.55,.85],sunC:[1,.95,.75],night:0},
  dusk:{top:'#5866c4',hor:'#ffb27a',sun:[1,.72,.48],L:[-.15,.32,.94],as:[.55,.48,.62],ag:[.32,.24,.22],deep:'#3a5fa8',shal:'#e8a98f',sunP:[-.05,.12],sunC:[1,.62,.35],night:0},
- night:{top:'#081236',hor:'#2a4374',sun:[.45,.52,.78],L:[-.07,.3,.95],as:[.3,.35,.55],ag:[.12,.12,.2],deep:'#0f2a52',shal:'#2b6d84',sunP:[.6,.8],sunC:[.75,.8,.95],night:1}};
+ night:{top:'#0a1640',hor:'#2f4b80',sun:[.55,.6,.85],L:[-.07,.3,.95],as:[.38,.42,.62],ag:[.22,.19,.26],deep:'#0f2a52',shal:'#2b6d84',sunP:[.6,.8],sunC:[.75,.8,.95],night:1}};
 function curTod(){if(E3.tod)return E3.tod;const h=new Date().getHours();return h>=19||h<6?'night':h>=17?'dusk':'day'}
 function presets(){calcR();const hw=COLS/2,hh=curR/2,b=E3.bench||{x:-hw+2.3,z:hh+.62},dc=Math.floor(COLS/2)-1,dx=dc+1-hw,lh=Object.entries(S.tiles).find(([k,v])=>v.k==='lighthouse');
  const P={all:{tx:0,ty:0,tz:.6,yaw:.62,pitch:.92,dist:Math.max(hw,hh)*2.15+5},shore:{tx:b.x+.6,ty:.55,tz:b.z,yaw:.35,pitch:.22,dist:6.2},beach:{tx:b.x+.45,ty:.2,tz:b.z+2.6,yaw:-2.95,pitch:.4,dist:5.6},dock:{tx:dx,ty:.4,tz:hh+6,yaw:Math.PI-.06,pitch:.15,dist:5.8},
