@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="單字小島：每背 30 個英文單字，小島就會擴張一次。間隔重複複習、每日新字、看海放鬆。">
 <meta name="theme-color" content="#5cc6f5">
 <link rel="manifest" href="manifest.webmanifest">
@@ -33,7 +33,7 @@
 --okbg:light-dark(#dff5d8,#2f4a32);--nobg:light-dark(#ffe3dc,#4d3030);--cliff:light-dark(#79b855,#3d6432);--tuft:light-dark(#7cc254,#4a7a3b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:70px}
+html,body{touch-action:manipulation}html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}button,a,[role=button],.btn,.opt,.chip,label{touch-action:manipulation}
 body{margin:0;background:var(--water);color:var(--ink);font:17px/1.6 "Chiron GoRound TC","Nunito","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;
  }
 #sea{position:fixed;inset:-60px;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 2px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 13px;animation:sea 14s ease-in-out infinite alternate}
@@ -197,6 +197,9 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 #pb .edi{width:68px;height:68px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 70%,light-dark(#eaf7dc,#3a4a36) 0,light-dark(#d9efc7,#2f3d2c) 70%)}#pb .edi img,#pb .edi svg{width:64px;height:64px;object-fit:contain}
 #pb .edc b{font-size:12px;line-height:1.25;text-align:center;font-weight:800}#pb .edc em{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;font-weight:800;background:#ff8a65;color:#fff;border-radius:999px;padding:1px 6px}
 #pb .edempty{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut)}
+#sh .rbub{margin-top:12px;background:var(--panel2);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.5;position:relative}#sh .rbub:before{content:'';position:absolute;left:30px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--panel2)}#sh .rbub.pop{animation:rbpop .3s}@keyframes rbpop{0%{transform:scale(.96)}60%{transform:scale(1.02)}}
+#sh .rtask{margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}#sh .rtask .pbar{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden}#sh .rtask .pbar i{display:block;height:100%;background:var(--green);border-radius:6px}
+#sh .ropts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #isl.placing .it{touch-action:none;cursor:grab}#isl .it.lift{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3))}#isl .free.hov circle{fill-opacity:.8;stroke:#ffd54f}
 #i3 .editbar{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px;z-index:3}#i3 .editbar .btn{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 #roomCv{flex:1;min-height:0;position:relative}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}#roomCv .rf{touch-action:none;-webkit-user-select:none;user-select:none}#roomCv .rf.lift use{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));opacity:.9}#roomCv .rt.rhov{fill:#c8f0c0}
@@ -573,7 +576,7 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
   <div class="pn card" style="margin-top:14px"><h3>新單字從哪一區種起？</h3><div class="mut">完成一區，那一區的植物就會種滿小島。</div><div class="areas" id="areas"></div></div>
   <div class="pn card" style="margin-top:14px">
    <h3>小島怎麼跟著你長大？</h3>
-   <div class="mut" style="line-height:1.7">每背 <b>30 個單字</b>，小島就會擴張一次，土地變大；主島到第 5 級還能搭船去<b>外島</b>。<br>島上要放什麼由你決定：在主頁按「編輯小島」，把背包裡的裝飾擺上去。<br>用「間隔重複」複習：答對的字隔越久才會再出現，到了該複習的時間會提醒你。</div>
+   <div class="mut" style="line-height:1.7">每背 <b>30 個單字</b>，小島就會擴張一次，土地變大；主島到第 5 級還能搭船去<b>外島</b>。<br>島上要放什麼由你決定：在主頁按「裝飾小島」，把背包裡的裝飾擺上去。<br>用「間隔重複」複習：答對的字隔越久才會再出現，到了該複習的時間會提醒你。</div>
   </div>
  </section>
 
@@ -646,7 +649,7 @@ const RAW=[
 ['credible','adj.','可信的','Use credible sources in your report.','報告裡要使用可信的資料來源。','cred(相信)：credit、incredible'],
 ['cultivate','v.','培養、種植','Reading every day cultivates good habits.','每天閱讀能培養好習慣。','cult(耕種)：culture、agriculture'],
 ['curtail','v.','縮減、削減','The city curtailed bus service at night.','市政府縮減了夜間公車班次。','cur+tail(尾巴)：把尾巴剪短'],
-['deficient','adj.','不足的、缺乏的','His diet is deficient in vitamin D.','他的飲食缺乏維生素 D。','de(往下)+fic(做)：做得不夠，跟 deficit 同源'],
+['deficient','adj.','不足的、缺乏的','His diet is deficient in vitamin D.','他的飲食缺乏維他命 D。','de(往下)+fic(做)：做得不夠，跟 deficit 同源'],
 ['deliberate','adj.','故意的、深思熟慮的','It was a deliberate choice, not an accident.','那是刻意的選擇，不是意外。','librate＝秤重：放上天平仔細秤過'],
 ['depict','v.','描繪、描述','The painting depicts a busy market.','這幅畫描繪了熱鬧的市場。','pict(畫)：picture'],
 ['deter','v.','阻止、嚇阻','Bright lights deter thieves.','明亮的燈光能嚇阻小偷。','de(離開)+ter(嚇)：跟 terror 同源'],
@@ -712,7 +715,7 @@ const RAW=[
 ['viable','adj.','可行的','Solar power is a viable option.','太陽能是可行的選擇。','vi(生命)：能活下去'],
 ['vigilant','adj.','警覺的','Stay vigilant when crossing the street.','過馬路時要保持警覺。','vigil＝守夜'],
 ['volatile','adj.','不穩定的、易變的','The weather in the mountains is volatile.','山上的天氣變化無常。','vol(飛)：一下就飛走、一下就變'],
-['warrant','v.','使有正當理由、值得','The issue warrants further study.','這個問題值得進一步研究。','名詞是「搜索令」；動詞是「證明…是應該的」'],
+['warrant','v.','使有正當理由、值得','The issue warrants further study.','這個問題值得進一步研究。','名詞是「搜索票」；動詞是「證明…是應該的」'],
 ['zealous','adj.','熱心的、狂熱的','Zealous fans waited all night.','狂熱的粉絲等了一整晚。','zeal＝熱忱'],
 ['adhere','v.','遵守、黏著','Please adhere to the safety rules.','請遵守安全規定。','ad+here(黏)：黏著不放'],
 ['allocate','v.','分配','We allocated two hours to homework.','我們分配了兩小時寫功課。','al+loc(地方)：放到各自的位置'],
@@ -808,7 +811,7 @@ const RAW=[
 ['extrapolate','v.','推斷','We can extrapolate from these data.','我們可以從這些數據推斷。',''],
 ['fallacy','n.','謬誤','That argument is a common fallacy.','那個論點是常見的謬誤。','跟 false 同源'],
 ['fervent','adj.','熱烈的','He is a fervent supporter of the team.','他是這支球隊的狂熱支持者。','ferv(沸騰)'],
-['fortify','v.','強化','Vitamin D is used to fortify milk.','牛奶裡會添加維生素 D 來強化營養。','fort(強)：fortress 堡壘'],
+['fortify','v.','強化','Vitamin D is used to fortify milk.','牛奶裡會添加維他命 D 來強化營養。','fort(強)：fortress 堡壘'],
 ['foster','v.','培養、促進','Teachers foster curiosity.','老師培養學生的好奇心。','foster family＝寄養家庭'],
 ['fragile','adj.','易碎的、脆弱的','Handle the glass carefully; it is fragile.','小心拿玻璃，它很易碎。','frag(碎)：fragment 碎片'],
 ['fundamental','adj.','基本的、根本的','Trust is fundamental to friendship.','信任是友誼的根本。','fund(底部)'],
@@ -1103,9 +1106,10 @@ const FLOORP=[['#d7a86e','#c99556','木地板'],['#e6d3b3','#d8c19b','淺色木�
 function roomOf(){S.room=S.room||{items:[],inv:{},wp:0,fl:0};return S.room}
 let RM={edit:false,pick:null};
 function fsym(k){return `#f-${k}`}
-function openRoom(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';drawRoom();sfx('pop')}
-function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false}
-function drawRoom(){const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
+function openRoom(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';if(room3()){const box=$('roomCv');box.innerHTML='';box.appendChild(E3.cv);E3.where='room';E3.roomDirty=true;RD.capy=null;const N=roomN();const bx=$('roomCv'),asp=(bx.clientWidth||390)/Math.max(1,bx.clientHeight||600);Object.assign(E3.tgt,{tx:-.1,ty:.5,tz:-.1,yaw:.78,pitch:.62,dist:(N*1.25+2.4)*(asp<.8?1.3:asp<1.1?1.1:1)});Object.assign(E3.cam,E3.tgt);E3.auto=false;e3kick()}drawRoom();sfx('pop')}
+function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false;RD.drag=null;if(E3.where==='room'){E3.where='home';applyIsl();camTo('all',true)}}
+function drawRoom(){if(E3.where==='room'){const h=homeOf(),R=roomOf(),N=roomN();E3.roomDirty=true;e3kick();$('roomTitle').textContent=`${S.name?S.name+'的':'我的'}${HOME_LV[h.lv][0]}`;$('roomSub').textContent=`房間 ${N}×${N}・家具 ${R.items.length} 件`;$('rEdit').textContent=RM.edit?'完成擺放':'擺家具';renderRoomBar();return}
+ const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
  const tw=Math.min(240,(W-24)/N,(Hh-60)/(1.6+N/2)),th=tw/2,WH=tw*1.55,P=(r,c)=>[(c-r)*tw/2,(c+r)*th/2],ox=W/2,oy=Math.max(WH+30,(Hh-(N*th)-WH)/2+WH);
  RM.geo={tw,th,ox,oy,N};const pt=(r,c)=>{const p=P(r,c);return `${(p[0]+ox).toFixed(1)},${(p[1]+oy).toFixed(1)}`};
  const wp=WALLP[R.wp]||WALLP[0],fl=FLOORP[R.fl]||FLOORP[0],night=(new Date().getHours()>=18||new Date().getHours()<6);
@@ -1138,7 +1142,7 @@ function drawRoom(){const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv')
  $('rEdit').textContent=RM.edit?'完成擺放':'擺家具';renderRoomBar()}
 function capyInner(){const m=(capy('happy')||'').match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m?m[1]:''}
 function renderRoomBar(){const R=roomOf(),bar=$('roomBar');if(!RM.edit){bar.innerHTML='';bar.hidden=true;return}bar.hidden=false;const inv=Object.entries(R.inv).filter(([k,v])=>v>0);
- bar.innerHTML=`<div class="mut">點下面的家具，再點地板上的虛線圓圈擺上去。擺好的家具：點一下轉 90 度，長按可以拖動，拖到地板外就收回。</div><div class="rinv">${inv.map(([k,v])=>`<button data-rk="${k}" aria-pressed="${RM.pick===k}"><svg viewBox="0 0 60 60" width="40" height="40"><use href="${fsym(k)}"/></svg><span>${FURN.find(f=>f[0]===k)[1]}×${v}</span></button>`).join('')||'<span class="mut">家具背包是空的，先去「家具型錄」買幾件吧！</span>'}</div>`;
+ bar.innerHTML=`<div class="mut">點下面的家具，再點地板上的虛線圓圈擺上去。擺好的家具：點一下轉 90 度，長按可以拖動，拖到地板外就收回。</div><div class="rinv">${inv.map(([k,v])=>`<button data-rk="${k}" aria-pressed="${RM.pick===k}">${room3()&&thumb('f:'+k)?`<img src="${thumb('f:'+k)}" width="52" height="52" alt="">`:`<svg viewBox="0 0 60 60" width="40" height="40"><use href="${fsym(k)}"/></svg>`}<span>${FURN.find(f=>f[0]===k)[1]}×${v}</span></button>`).join('')||'<span class="mut">家具背包是空的，先去「家具型錄」買幾件吧！</span>'}</div>`;
  bar.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{RM.pick=b.dataset.rk;renderRoomBar()})}
 function roomTap(e){const R=roomOf();const f=e.target.closest('[data-ri]'),fr=e.target.closest('.rfree'),t=e.target.closest('[data-rc]');
  if(f)return;
@@ -1162,7 +1166,7 @@ function roomPointer(){const cv=$('roomCv');let D=null;
   else if(!R.items.some(o=>o!==it&&o.r===t.r&&o.c===t.c)){it.r=t.r;it.c=t.c;sfx('plant')}else toast('那裡已經有家具了');save();drawRoom()};
  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',e=>{if(D){clearTimeout(D.t);D=null;drawRoom()}})}
 function furnSheet(){const R=roomOf();
- openSheet(`<h3>家具型錄</h3><div class="mut">買的家具會先放進家具背包，再到房間裡擺。</div><div class="shop" style="margin-top:10px">${FURN.map(([k,n,p])=>{const own=R.items.filter(i=>i.k===k).length+(R.inv[k]||0);return `<div class="pn item"><svg viewBox="0 0 60 60" width="70" height="70"><use href="${fsym(k)}"/></svg><b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">已有 ${own}</span><button class="btn s ${S.coins>=p?'':'w'}" data-fb="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('')}</div>
+ openSheet(`<h3>家具型錄</h3><div class="mut">買的家具會先放進家具背包，再到房間裡擺。</div><div class="shop" style="margin-top:10px">${FURN.map(([k,n,p])=>{const own=R.items.filter(i=>i.k===k).length+(R.inv[k]||0);const th=room3()?thumb('f:'+k):null;return `<div class="pn item">${th?`<img src="${th}" width="84" height="84" alt="" style="margin:-4px auto">`:`<svg viewBox="0 0 60 60" width="70" height="70"><use href="${fsym(k)}"/></svg>`}<b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">已有 ${own}</span><button class="btn s ${S.coins>=p?'':'w'}" data-fb="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('')}</div>
  <div class="fld" style="margin-top:12px"><span>壁紙</span><div class="tg">${WALLP.map((w,i)=>`<button data-wp="${i}" aria-pressed="${R.wp===i}"><i class="swatch" style="background:linear-gradient(90deg,${w[0]} 50%,${w[1]} 50%)"></i>${w[2]}</button>`).join('')}</div></div>
  <div class="fld"><span>地板</span><div class="tg">${FLOORP.map((w,i)=>`<button data-fp="${i}" aria-pressed="${R.fl===i}"><i class="swatch" style="background:linear-gradient(90deg,${w[0]} 50%,${w[1]} 50%)"></i>${w[2]}</button>`).join('')}</div></div>
  <div class="center" style="margin-top:12px"><button class="btn s" id="fbDone">好了</button></div>`);
@@ -1222,7 +1226,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-1549';
+const APP_VER='2026.12.03-1806';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1263,7 +1267,7 @@ const DICT=(()=>{const bases=['./dict/','https://archie-66.github.io/vocab-islan
  const ent=r=>({w:r[0],ph:r[1],pos:r[2],zh:r[3],s:r[4]||[],x:r[5]||{},d:r[6]||[],t:r[7]||[],c:r[8]||0,r:r[9]||0,ex:r[10]||[],col:r[11]||[],ph2:r[12]||[]});
  async function find(w){const rows=await get('w_'+key(w)+'.json');const lw=w.toLowerCase(),r=rows.find(x=>x[0]===w)||rows.find(x=>x[0].toLowerCase()===lw);return r?ent(r):null}
  return{get,key,ent,find}})();
-const BOOKS=[['zk','國中基礎','#81c784',1545],['gk','高中必備','#4fc3f7',2064],['cet4','大學四級','#ffb74d',3119],['cet6','大學六級','#ff8a65',3265],['toefl','托福 TOEFL','#9575cd',5509],['ielts','雅思 IELTS','#f06292',3280],['gre','GRE 進階','#5c6bc0',6921],['ky','研究所','#26a69a',2521]];
+const BOOKS=[['zk','國中基礎','#81c784',1545],['gk','高中必備','#4fc3f7',2040],['cet4','大學四級','#ffb74d',3087],['cet6','大學六級','#ff8a65',3236],['toefl','托福 TOEFL','#9575cd',5365],['ielts','雅思 IELTS','#f06292',2973],['gre','GRE 進階','#5c6bc0',6537],['ky','研究所','#26a69a',2515]];
 const TAGN={zk:'國中',gk:'高中',cet4:'四級',cet6:'六級',toefl:'托福',ielts:'雅思',gre:'GRE',ky:'研究所'};
 const XN={p:'過去式',d:'過去分詞',i:'現在分詞','3':'第三人稱單數',r:'比較級',t:'最高級',s:'複數'};
 const BK={},BKIDX={};let bkLoading={};
@@ -1460,7 +1464,7 @@ function renderIsland(){
    if(night&&kd==='house')glow+=`<circle cx="${cx}" cy="${by-12*sc}" r="${22*sc}" fill="url(#glow)" opacity=".6"/>`;
    if(isDue(w.id))inner=`<g style="filter:saturate(.45)">${inner}</g><use href="#s-drop" x="${cx-6}" y="${by-ht-16}" width="12" height="14"/>`;
    sway=mo&&(kd==='tree'||kd==='flower')&&h%3===0;
-  }else{const wd=v.t==='r'?38:v.t==='h'?54:42,ht=v.t==='r'?45:v.t==='h'?62:50;inner=`<use href="#s-${v.k}" x="${cx-wd/2}" y="${by-ht}" width="${wd}" height="${ht}" ${v.t==='h'?`style="color:${ROOFS[homeOf().roof]||ROOFS[0]}"`:''}/>`;sway=mo&&v.k==='palm';if(v.k==='lamp')glow+=`<circle cx="${cx}" cy="${by-ht+12}" r="${night?34:18}" fill="url(#glow)" opacity="${night?1:.5}"/>`;if(v.t==='d'&&(v.rot===1||v.rot===2))inner=`<g transform="matrix(-1,0,0,1,${2*cx},0)">${inner}</g>`}
+  }else{const wd=v.t==='r'?38:v.t==='h'?54:42,ht=v.t==='r'?45:v.t==='h'?62:50;inner=`<use href="#s-${symOf(v.k)}" x="${cx-wd/2}" y="${by-ht}" width="${wd}" height="${ht}" ${v.t==='h'?`style="color:${ROOFS[homeOf().roof]||ROOFS[0]}"`:''}/>`;sway=mo&&v.k==='palm';if(v.k==='lamp')glow+=`<circle cx="${cx}" cy="${by-ht+12}" r="${night?34:18}" fill="url(#glow)" opacity="${night?1:.5}"/>`;if(v.t==='d'&&(v.rot===1||v.rot===2))inner=`<g transform="matrix(-1,0,0,1,${2*cx},0)">${inner}</g>`}
   if(hiCell===k)inner=`<circle cx="${cx}" cy="${by-12}" r="${T*.62}" fill="none" stroke="#ffd54f" stroke-width="4"/>`+inner;
   const cls=['in'];if(dropSet.has(k))cls.push('drop');else if(v.t==='r')cls.push('bob');else if(sway)cls.push('sway');
   const st2=dropSet.has(k)?`animation-delay:${(di++)*.12}s`:sway?`animation-delay:-${hash(k)%40/10}s`:'';
@@ -1513,7 +1517,7 @@ function ensureQuests(){const t=today();if(S.quests&&S.quests.d===t)return;const
  const goal={fish:3,new:Math.min(5,S.goal),ok:[15,20,25][h%3],water:[5,8][h%2],match:1,flash:10,combo:[6,8][h%2],chat:1,quick:1};
  S.quests={d:t,chest:false,list:['new'].concat(pick).map(k=>({k,g:goal[k],p:0,done:false}))};
  if(!newPool().length)S.quests.list[0]={k:'ok',g:goal.ok+5,p:0,done:false}}
-function track(k,n=1){ensureQuests();S.tot=S.tot||{};
+function track(k,n=1){ensureQuests();try{resTrack(k,n)}catch(e){}S.tot=S.tot||{};
  if(k==='combo')S.tot.combo=Math.max(S.tot.combo||0,n);else S.tot[k]=(S.tot[k]||0)+n;
  for(const q of S.quests.list){if(q.k!==k||q.done)continue;q.p=k==='combo'?Math.max(q.p,n):Math.min(q.g,q.p+n);if(q.p>=q.g){q.p=q.g;q.done=true;S.coins+=15;setTimeout(()=>{toast(`任務完成：${QDEF[q.k][0](q.g)}　+15 ${leafI}`);sfx('coin')},300)}}
  checkBadges();save()}
@@ -1527,7 +1531,7 @@ function renderQuests(){ensureQuests();const Q=S.quests,all=Q.list.every(q=>q.do
  `<div class="chest ${all&&!Q.chest?'on':''}"><svg><use href="#s-chest"/></svg><div style="flex:1">${Q.chest?'今天的寶箱打開過了，明天還有新任務！':all?'<b>三個任務都完成了！</b>':'完成三個任務就能打開寶箱'}</div>${all&&!Q.chest?'<button class="btn s y" id="openChest">打開寶箱</button>':''}</div>`;
  if($('openChest'))$('openChest').onclick=openChest}
 function openChest(){const Q=S.quests;if(Q.chest)return;Q.chest=true;S.tot=S.tot||{};S.tot.chest=(S.tot.chest||0)+1;let h;
- if(Math.random()<.4){const pool=SHOP.filter(x=>x[0]!=='charm'&&x[0]!=='rod'&&x[2]<=120),it=pool[rnd(pool.length)];S.inv[it[0]]=(S.inv[it[0]]||0)+1;h=`<svg class="big-ic" viewBox="0 0 40 48"><use href="#s-${it[0]}"/></svg><h3>寶箱裡是「${it[1]}」！</h3><div class="mut">已經放進背包，到商店的背包就能擺到島上。</div>`}
+ if(Math.random()<.4){const pool=SHOP.filter(x=>x[0]!=='charm'&&x[0]!=='rod'&&x[2]<=120),it=pool[rnd(pool.length)];S.inv[it[0]]=(S.inv[it[0]]||0)+1;h=`<svg class="big-ic" viewBox="0 0 40 48"><use href="#s-${symOf(it[0])}"/></svg><h3>寶箱裡是「${it[1]}」！</h3><div class="mut">已經放進背包，到商店的背包就能擺到島上。</div>`}
  else{const c=30+rnd(31);S.coins+=c;h=`<svg class="big-ic" viewBox="0 0 24 24"><use href="#s-leaf"/></svg><h3>寶箱裡有 ${c} 葉子幣！</h3>`}
  checkBadges();save();sfx('plant');leaves(26);renderView();openSheet(`<div class="res" style="padding-top:4px">${h}<button class="btn" id="chOk">太好了</button></div>`);$('chOk').onclick=closeSheet}
 function mailSheet(){const t=today();if(!S.mail||S.mail.d!==t)S.mail={d:t,open:false};const res=RES.filter(r=>Object.values(S.tiles).some(v=>v.t==='r'&&v.k===r[1]));const from=res.length?res[hash(t)%res.length]:null;const R0=ROOTS[hash(t+'r')%ROOTS.length];
@@ -1541,7 +1545,7 @@ function mailSheet(){const t=today();if(!S.mail||S.mail.d!==t)S.mail={d:t,open:f
 $('bMail').onclick=()=>{sfx('tap');mailSheet()};
 function handbookSheet(){const L=learned().length,st5=stars(),sc=L+mastered().length,next=[15,40,80,140].find(x=>x>sc);S.badges=S.badges||{};
  openSheet(`<h3>島主手冊</h3><div class="pn card" style="box-shadow:none;background:var(--panel2)"><b>小島評價 ${'★'.repeat(st5)}${'☆'.repeat(5-st5)}</b><div class="mut">評價看「學會的字＋精熟的字」：現在 ${sc} 分${next?`，到 ${next} 分會再多一顆星`:'，已經滿分了！'}</div></div>
- <h3 style="margin-top:14px">地標</h3><div class="badges">${LM.map(([n,k,nm])=>`<div class="bdg ${L>=n?'':'lock'}"><svg viewBox="0 0 40 48"><use href="#s-${k}"/></svg><b>${nm}</b><small>${L>=n?'已經蓋在島上':`學會 ${n} 個字解鎖`}</small></div>`).join('')}<div class="bdg ${L>=200?'':'lock'}"><svg viewBox="0 0 40 48"><circle cx="20" cy="16" r="13" fill="#ff8a80" stroke="#c75b3c" stroke-width="2"/><path d="M12 26l5 12h6l5-12" fill="none" stroke="#8d6040" stroke-width="1.5"/><rect x="15" y="37" width="10" height="8" rx="2" fill="#c49a6c"/></svg><b>熱氣球</b><small>${L>=200?'在島的上空飛':'學會 200 個字解鎖'}</small></div></div>
+ <h3 style="margin-top:14px">地標</h3><div class="badges">${LM.map(([n,k,nm])=>`<div class="bdg ${L>=n?'':'lock'}"><svg viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg><b>${nm}</b><small>${L>=n?'已經蓋在島上':`學會 ${n} 個字解鎖`}</small></div>`).join('')}<div class="bdg ${L>=200?'':'lock'}"><svg viewBox="0 0 40 48"><circle cx="20" cy="16" r="13" fill="#ff8a80" stroke="#c75b3c" stroke-width="2"/><path d="M12 26l5 12h6l5-12" fill="none" stroke="#8d6040" stroke-width="1.5"/><rect x="15" y="37" width="10" height="8" rx="2" fill="#c49a6c"/></svg><b>熱氣球</b><small>${L>=200?'在島的上空飛':'學會 200 個字解鎖'}</small></div></div>
  <h3 style="margin-top:14px">徽章 <span class="mut">${BADGES.filter(b=>S.badges[b[0]]).length}/${BADGES.length}</span></h3><div class="badges">${BADGES.map(([id,n,d,ck,rw])=>`<div class="bdg ${S.badges[id]?'':'lock'}"><svg viewBox="0 0 24 24"><use href="#s-star"/></svg><b>${n}</b><small>${d}<br>獎勵 ${rw} 葉子幣</small></div>`).join('')}</div>
  <div class="center" style="margin-top:14px"><button class="btn s" id="hbOk">關閉</button></div>`);$('hbOk').onclick=closeSheet}
 $('cStar').onclick=()=>{sfx('tap');handbookSheet()};
@@ -1651,15 +1655,15 @@ $('bAdd').onclick=()=>addSheet();
 function renderShop(){$('shopCapy').innerHTML=capy('happy');const hm=homeOf();
  $('shopExp').innerHTML=expHTML();bindExp();$('shopHome').innerHTML=`<div class="hcard"><div>${homeSVG(hm.lv?hm:Object.assign({},hm,{lv:1}))}</div><div style="flex:1"><b>${hm.lv?`我的小屋・${HOME_LV[hm.lv][0]}`:'蓋一間自己的小屋'}</b><div class="mut">${hm.lv<5?`下一級：${HOME_LV[hm.lv+1][0]}（學會 ${HOME_LV[hm.lv+1][2]} 字＋${HOME_LV[hm.lv+1][1]} 葉子幣）`:'已經是最高級了！可以換屋頂和牆壁顏色'}</div></div><button class="btn s" id="goHome">${hm.lv?'看看小屋':'開始蓋'}</button></div>`;$('goHome').onclick=homeSheet;
  const cat=S.scat||'all';$('shopTabs').innerHTML=SCAT.map(([k,n])=>`<button data-sc="${k}" aria-pressed="${cat===k}">${n}</button>`).join('');
- $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=k==='rod'?(S.rod==='gold'?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);return `<div class="pn item" data-it="${k}">${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}${THUMB[k]&&ct!=='tool'?`<img class="ith" src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${k}"/></svg>`}<b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${k==='rod'?(own?'已經在用了':'稀有魚更常上鉤'):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
- {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${x[0]}"/></svg>${x[1]}</span>`).join('')}</div>`}
+ $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=k==='rod'?(S.rod==='gold'?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);const isleK=(SHOP.find(x=>x[0]===k)||[])[5];return `<div class="pn item" data-it="${k}">${isleK?`<span class="ltd" style="background:${SEAP[isleK].css[3]}">${isleOf(isleK)[1]}特產</span>`:''}${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}${THUMB[k]&&ct!=='tool'?`<img class="ith" src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg>`}<b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${k==='rod'?(own?'已經在用了':'稀有魚更常上鉤'):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
+ {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${symOf(x[0])}"/></svg>${x[1]}</span>`).join('')}</div>`}
  if(E3.ok){const todo=SHOP.filter(it=>it[3]!=='tool'&&(cat==='all'||it[3]===cat)&&inSeason(it)&&!THUMB[it[0]]).map(it=>it[0]);if(todo.length)setTimeout(()=>{let n=0;for(const k of todo){if(view!=='shop'||n++>40)break;if(thumb(k)){const el=document.querySelector(`#shop [data-it="${k}"]>svg`);if(el){const im=document.createElement('img');im.className='ith';im.src=THUMB[k];im.alt='';el.replaceWith(im)}}}},80)}
  const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
  $('inv').innerHTML=inv.length?inv.map(([k,v])=>`${itemName(k)} ×${v}`).join('、')+`<div style="margin-top:10px"><button class="btn s y" id="goPlace">去裝飾小島</button></div>`:'背包是空的。買了裝飾之後，可以到島上擺放；在擺放模式點已經放好的裝飾，可以把它收回背包。';
  const gp=$('goPlace');if(gp)gp.onclick=()=>startPlace();
- const L=learned().length;$('resInfo').innerHTML=RES.map(([n,k,nm])=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><svg width="34" height="40" viewBox="0 0 40 48" style="${L>=n?'':'filter:grayscale(1);opacity:.45'}"><use href="#s-${k}"/></svg><span>${L>=n?`<b>${nm}</b> 已經搬來島上了`:`學會 ${n} 個字後，<b>${nm}</b> 會搬來`}</span></div>`).join('')}
+ const L=learned().length;$('resInfo').innerHTML=RES.map(([n,k,nm])=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><svg width="34" height="40" viewBox="0 0 40 48" style="${L>=n?'':'filter:grayscale(1);opacity:.45'}"><use href="#s-${symOf(k)}"/></svg><span>${L>=n?`<b>${nm}</b> 已經搬來島上了`:`學會 ${n} 個字後，<b>${nm}</b> 會搬來`}</span></div>`).join('')}
 $('shopTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.scat=b.dataset.sc;saveLocal();sfx('tap');renderShop()});
-$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const it=SHOP.find(s=>s[0]===b.dataset.buy);if(S.coins<it[2])return;
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const it=SHOP.find(s=>s[0]===b.dataset.buy);if(it[5]&&isl().at!==it[5]){sfx('no');return toast(`這是${isleOf(it[5])[1]}的特產，要坐船到${isleOf(it[5])[1]}才買得到`)}if(S.coins<it[2])return;
  if(it[0]==='rod'){if(S.rod==='gold')return toast('你已經有金釣竿了');S.coins-=it[2];S.rod='gold';save();sfx('coin');toast('換上金釣竿了！稀有的魚會更常上鉤');renderView();return}
  if(it[0]==='charm'){if((S.freeze||0)>=2)return toast('護身符最多只能帶 2 個');S.coins-=it[2];S.freeze=(S.freeze||0)+1;save();sfx('coin');toast('帶上連續護身符了！哪天忘了學，它會幫你保住紀錄');renderView();return}S.coins-=it[2];S.inv[it[0]]=(S.inv[it[0]]||0)+1;save();sfx('coin');toast(`買到了${it[1]}！放進背包了`);renderView()});
 function expHTML(){const m=lvMain(),L=learned().length,nxt=30-L%30,P=k=>SEAP[k].css;
@@ -1681,6 +1685,7 @@ islPointer();
 /* ================= 3D 裝飾模式 ================= */
 const ED={drag:null,lp:0,hl:null};
 for(const ev of ['selectstart','contextmenu'])document.addEventListener(ev,e=>{if(placing||e.target.closest&&e.target.closest('#i3,#isl,#roomCv,#room'))e.preventDefault()});
+{for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest('canvas'))e.preventDefault()},{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
 function edActive(){return !!placing&&E3.ok&&!S.flat}
 function rayAt(cx,cy){const r=E3.cv.getBoundingClientRect(),x=(cx-r.left)/r.width*2-1,y=1-(cy-r.top)/r.height*2,I=M4.inv(E3.VP);if(!I)return null;const a=M4.xf(I,[x,y,-1,1]),b=M4.xf(I,[x,y,1,1]),o=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],f=[b[0]/b[3],b[1]/b[3],b[2]/b[3]];let d=[f[0]-o[0],f[1]-o[1],f[2]-o[2]];const l=Math.hypot(...d);return{o,d:d.map(v=>v/l)}}
 function groundAt(cx,cy){const R=rayAt(cx,cy);if(!R||Math.abs(R.d[1])<1e-5)return null;const t=(.6-R.o[1])/R.d[1];return t>0?[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t]:null}
@@ -1706,12 +1711,12 @@ function thumb(k,NN,yaw){if(THUMB[k]&&!NN)return THUMB[k];if(!E3.ok||!E3.gl)retu
  if(E3.tN!==N&&E3.tfb){gl.deleteFramebuffer(E3.tfb);gl.deleteTexture(E3.ttx);gl.deleteRenderbuffer(E3.trb);E3.tfb=null}E3.tN=N;
  if(!E3.tfb){E3.tfb=gl.createFramebuffer();E3.ttx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,E3.ttx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   E3.trb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,E3.trb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,N,N);gl.bindFramebuffer(gl.FRAMEBUFFER,E3.tfb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,E3.ttx,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,E3.trb)}
- let g=Geo();if(k==='homeicon')buildHome(g,0,0,0,Object.assign({},homeOf(),{lv:Math.max(1,homeOf().lv)}));else if(RES.some(r=>r[1]===k))g=buildCritter(k);else buildItem(g,k,0,0,0,1,null,0);
+ let g=Geo();if(k.startsWith('f:'))FURN3[k.slice(2)](g,tfOf(0,0,0,0,1));else if(k==='homeicon')buildHome(g,0,0,0,Object.assign({},homeOf(),{lv:Math.max(1,homeOf().lv)}));else if(RES.some(r=>r[1]===k))g=buildCritter(k);else buildItem(g,k,0,0,0,1,null,0);
  const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<g.p.length;i+=3)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],g.p[i+a]);mx[a]=Math.max(mx[a],g.p[i+a])}
  const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2+.6,(mn[2]+mx[2])/2],rad=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])*.5+.02,dd=rad/Math.sin(.3)*1.02,dir=nrm(yaw!=null?[Math.sin(yaw),.5,Math.cos(yaw)]:[.55,.5,1]),eye=[c[0]+dir[0]*dd,c[1]+dir[1]*dd,c[2]+dir[2]*dd];
  const VP=M4.mul(M4.per(.6,1,.05,80),M4.look(eye,c,[0,1,0])),T=TOD.day,Ln=Math.hypot(...T.L),u=E3.pm.u,m=upload(g);
- gl.bindFramebuffer(gl.FRAMEBUFFER,E3.tfb);gl.viewport(0,0,N,N);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
- gl.useProgram(E3.pm.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,0);gl.uniform3fv(u.uL,T.L.map(v=>v/Ln));gl.uniform3fv(u.uSun,T.sun);gl.uniform3fv(u.uAS,T.as);gl.uniform3fv(u.uAG,T.ag);gl.uniform3fv(u.uFog,[1,1,1]);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,0);gl.uniform1f(u.uNight,0);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,[1,1,1]);gl.uniform1f(u.uA,1);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,E3.tfb);gl.viewport(0,0,N,N);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
+ gl.useProgram(E3.pm.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,0);gl.uniform3fv(u.uL,T.L.map(v=>v/Ln));gl.uniform3fv(u.uSun,T.sun);gl.uniform3fv(u.uAS,T.as);gl.uniform3fv(u.uAG,T.ag);gl.uniform3fv(u.uFog,[1,1,1]);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,0);gl.uniform1f(u.uNight,0);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,[1,1,1]);gl.uniform1f(u.uA,1);useShadow(u,null);
  for(let i=4;i<8;i++)gl.disableVertexAttribArray(i);drawMesh(m,M4.model(0,.6,0,0,1));const px=new Uint8Array(N*N*4);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,px);free(m);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),im=x.createImageData(N,N);for(let y=0;y<N;y++)im.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);
  for(let i=0;i<im.data.length;i+=4){const a=im.data[i+3];if(a>0&&a<255){const f=255/a;im.data[i]=Math.min(255,im.data[i]*f);im.data[i+1]=Math.min(255,im.data[i+1]*f);im.data[i+2]=Math.min(255,im.data[i+2]*f)}}
@@ -1722,12 +1727,108 @@ const EDI={tap:'<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" 
  rot:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 3v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  hold:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5v14M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3M12 5l-3 3M12 5l3 3M12 19l-3-3M12 19l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  bag:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 9h14l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
+/* ================= 3D 室內 ================= */
+const FW={l:[.886,.678,.451],m:[.753,.522,.318],d:[.557,.361,.208],dk:[.369,.231,.133]};
+const FURN3={
+ bedI(g,tf){const F=FW.m;rb(g,tf,0,.16,0,.9,.18,1.0,F,0,.3);for(const [x,z] of [[-.4,-.44],[.4,-.44],[-.4,.44],[.4,.44]])rb(g,tf,x,.05,z,.08,.1,.08,FW.d,0,.4,4,8);
+  rb(g,tf,0,.5,-.48,.94,.74,.08,F,0,.25);ell(g,tf,0,.86,-.48,.47,.08,.045,F,0,8,16);rb(g,tf,0,.46,-.44,.78,.5,.02,FW.l,0,.3);rb(g,tf,0,.3,.49,.94,.36,.07,F,0,.25);
+  rb(g,tf,0,.32,-.02,.84,.14,.9,WHT,0,.35);rb(g,tf,0,.38,.12,.88,.12,.64,HX('#7fb8ef'),0,.4);rb(g,tf,0,.445,-.18,.88,.04,.14,WHT,0,.4);for(let i=0;i<4;i++)rb(g,tf,-.3+i*.2,.445,.12,.03,.004,.6,HX('#a9d0f5'),0,.3,4,8);
+  for(const x of [-.2,.2])rb(g,tf,x,.45,-.33,.32,.1,.18,HX('#fffaf0'),0,.7,6,10)},
+ sofa(g,tf){const C=HX('#ff9a8a'),C2=HX('#f28474');rb(g,tf,0,.17,.02,1.0,.2,.72,C2,0,.3);for(const x of [-.23,.23])rb(g,tf,x,.31,.08,.45,.14,.56,C,0,.45);for(const x of [-.23,.23])rb(g,tf,x,.55,-.24,.45,.42,.18,C,0,.45);
+  for(const s of [-1,1])rb(g,tf,s*.47,.36,.02,.13,.36,.72,C2,0,.5);for(const [x,z] of [[-.42,-.3],[.42,-.3],[-.42,.32],[.42,.32]])lathe(g,tf,x,0,z,[[.035,0],[.025,.08],[0,.08]],FW.d,0,8);
+  rb(g,tf,.3,.47,-.06,.2,.2,.08,HX('#ffe08a'),0,.6,6,10);rb(g,tf,-.32,.45,-.08,.18,.18,.07,HX('#9fdcf7'),0,.6,6,10)},
+ rtable(g,tf){lathe(g,tf,0,0,0,[[.22,0],[.2,.03],[.05,.06],[.045,.48],[.07,.5],[0,.5]],FW.d,0,16);lathe(g,tf,0,.5,0,[[.4,0],[.42,.02],[.42,.05],[.39,.06],[0,.06]],FW.l,0,24);
+  lathe(g,tf,-.12,.56,.05,[[.07,0],[.08,.01],[0,.01]],WHT,0,12);lathe(g,tf,-.12,.57,.05,[[.035,0],[.045,.06],[.04,.065],[0,.06]],WHT,0,12);tube(g,tf,arcPts(5,t=>[-.075+Math.sin(t*Math.PI)*.025,.585+t*.035,.05]),.005,WHT,0,4);
+  lathe(g,tf,.12,.56,-.05,[[.05,0],[.06,.06],[.035,.13],[.03,.16],[0,.16]],HX('#9fdcf7'),0,12);for(const a of [0,2,4]){tube(g,tf,[[.12,.7,-.05],[.12+Math.cos(a)*.04,.8,-.05+Math.sin(a)*.04]],.004,LF.d,0,4);petalFlower(g,tf,.12+Math.cos(a)*.04,.81,-.05+Math.sin(a)*.04,.035,[PNK,YEL,WHT][a/2])}},
+ chairI(g,tf){for(const [x,z] of [[-.17,-.15],[.17,-.15],[-.17,.17],[.17,.17]])tube(g,tf,[[x,0,z],[x,.4,z]],.022,FW.m,0,6);rb(g,tf,0,.42,.01,.44,.05,.42,FW.l,0,.3);
+  for(const x of [-.17,.17])tube(g,tf,[[x,.42,-.18],[x,.92,-.2]],.024,FW.m,0,6);for(const y of [.62,.74,.86])rb(g,tf,0,y,-.195,.38,.07,.03,FW.l,0,.4,4,8);rb(g,tf,0,.46,.01,.36,.04,.34,HX('#ffb3c7'),0,.6,6,10)},
+ lampI(g,tf){lathe(g,tf,0,0,0,[[.16,0],[.15,.03],[.05,.05],[0,.05]],IRON,0,16);lathe(g,tf,0,.05,0,[[.018,0],[.018,1.0],[0,1.0]],HX('#c9a26a'),0,8);lathe(g,tf,0,.9,0,[[.22,0],[.2,.02],[.13,.28],[.12,.3],[0,.3]],HX('#fff1d6'),0,18);
+  ell(g,tf,0,.96,0,.06,.06,.06,GLASS,-1,8,10);lathe(g,tf,0,.9,0,[[.221,0],[.221,.025],[0,.025]],HX('#e8b46a'),0,18)},
+ shelf(g,tf){const F=FW.m;for(const sd of [-1,1])rb(g,tf,sd*.38,.6,-.04,.06,1.22,.36,F,0,.3);rb(g,tf,0,.6,-.2,.74,1.18,.03,HX('#6e4529'),0,.2);rb(g,tf,0,1.2,-.04,.82,.05,.38,F,0,.3);for(const y of [.05,.42,.8,1.17])rb(g,tf,0,y,.0,.72,.04,.32,FW.l,0,.3);
+  const BC=[RED,BLU,YEL,HX('#7fd36b'),PNK,HX('#b39ae0'),HX('#ffa94d'),WHT];for(const [y0,k] of [[.07,0],[.44,1],[.82,2]]){let x=-.32;let i=0;while(x<.3){const w=.045+((i+k)%3)*.012,h=.24+((i*7+k)%5)*.025;if(!(k===1&&i===4))rb(g,tf,x+w/2,y0+h/2,.02,w,h,.22,BC[(i+k*3)%8],0,.4,4,8);else rb(g,sub(tf,x+.06,y0+.1,.02,0,0,-.5),0,0,0,w,h,.22,BC[(i+k*3)%8],0,.4,4,8);x+=w+.008;i++}}
+  lathe(g,tf,.2,1.19,.02,[[.06,0],[.075,.1],[.08,.11],[0,.11]],HX('#e28a58'),0,12);for(let i=0;i<5;i++)dia(g,tf,[.2+Math.cos(i*1.3)*.06,1.36,.02+Math.sin(i*1.3)*.06],i*1.3,.4,.14,.06,LF.m,0);ell(g,tf,-.18,1.25,.03,.06,.06,.06,HX('#ffd04d'))},
+ plantI(g,tf){lathe(g,tf,0,0,0,[[.13,0],[.16,.26],[.18,.28],[.18,.32],[.15,.32],[0,.28]],HX('#f3efe6'),0,18);lathe(g,tf,0,.08,0,[[.142,0],[.15,.06],[0,.06]],HX('#7fb8ef'),0,18);ell(g,tf,0,.3,0,.15,.02,.15,SOIL,0,6,12);
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,h=.5+(i%3)*.12;tube(g,tf,[[0,.3,0],[Math.cos(a)*.08,h*.7,Math.sin(a)*.08],[Math.cos(a)*.18,h,Math.sin(a)*.18]],.008,LF.d,.4,4);const f=sub(tf,Math.cos(a)*.22,h+.02,Math.sin(a)*.22,-a,0,0);ell(g,f,0,0,0,.13,.015,.1,i%2?LF.m:LF.d,.6,8,12,0,-.35);for(const sd of [-1,1])ell(g,f,.02,.004,sd*.07,.05,.012,.012,LF.l,.6,4,6)}},
+ rug(g,tf){const C=[HX('#ffb3a6'),HX('#fff1d6'),HX('#ffd08a'),HX('#9fdcf7')];for(let i=0;i<4;i++)lathe(g,tf,0,.004+i*.003,0,[[.62-i*.15,0],[.62-i*.15,.006],[0,.006]],C[i],0,28,1,.85);for(let i=0;i<20;i++){const a=i/20*Math.PI*2;tube(g,tf,[[Math.cos(a)*.62,.006,Math.sin(a)*.527],[Math.cos(a)*.68,.004,Math.sin(a)*.58]],.006,HX('#fff1d6'),0,3)}},
+ tv(g,tf){rb(g,tf,0,.17,0,.96,.34,.42,FW.l,0,.25);for(const x of [-.24,.24]){rb(g,tf,x,.17,.212,.44,.28,.01,FW.m,0,.3);ell(g,tf,x+(x<0?.17:-.17),.17,.22,.015,.03,.01,HX('#e8b46a'))}
+  rb(g,tf,0,.37,-.05,.18,.04,.14,IRON,0,.4);rb(g,tf,0,.45,-.05,.05,.12,.04,IRON,0,.4);rb(g,tf,0,.74,-.06,.9,.54,.06,HX('#2c3038'),0,.2);rb(g,tf,0,.74,-.026,.82,.46,.01,HX('#5ec2e8'),-1,.2);
+  rb(g,tf,0,.62,-.02,.82,.2,.004,HX('#7fd36b'),-1,.3,4,8);ell(g,tf,.25,.88,-.02,.06,.06,.004,YEL,-1);ell(g,tf,-.15,.82,-.019,.1,.04,.004,WHT,-1);ell(g,tf,-.05,.84,-.019,.07,.035,.004,WHT,-1)},
+ desk(g,tf){rb(g,tf,0,.58,0,1.0,.05,.52,FW.l,0,.3);rb(g,tf,.32,.3,0,.32,.54,.48,FW.m,0,.25);for(const y of [.18,.42])rb(g,tf,.32,y,.245,.26,.2,.01,FW.l,0,.3),ell(g,tf,.32,y,.255,.03,.012,.01,HX('#e8b46a'));
+  for(const [x,z] of [[-.45,-.22],[-.45,.22]])tube(g,tf,[[x,0,z],[x,.56,z]],.025,FW.m,0,6);rb(g,sub(tf,-.12,.62,.02,.2,-.15),0,0,0,.36,.02,.25,HX('#cfd6dc'),0,.3);rb(g,sub(tf,-.12,.74,-.1,.2,-1.2),0,0,0,.36,.02,.24,HX('#cfd6dc'),0,.3);rb(g,sub(tf,-.12,.74,-.088,.2,-1.2),0,0,0,.32,.005,.2,HX('#9fdcf7'),-1,.3);
+  for(let i=0;i<3;i++)rb(g,tf,.33,.62+i*.04,-.1,.26,.035,.18,[RED,BLU,YEL][i],0,.4,4,8);lathe(g,tf,.38,.6,.12,[[.06,0],[.05,.02],[.01,.03],[0,.03]],IRON2,0,10);tube(g,tf,[[.38,.62,.12],[.36,.86,.08],[.26,.9,.1]],.01,IRON2,0,6);lathe(g,tf,.24,.84,.1,[[0,0],[.07,.0],[.05,.08],[0,.08]],HX('#ffd04d'),0,12);ell(g,tf,.24,.84,.1,.03,.02,.03,GLASS,-1)},
+ piano(g,tf){const PB=HX('#3b2a24'),PB2=HX('#4d382f');rb(g,tf,0,.55,-.12,1.0,1.0,.4,PB,0,.2);rb(g,tf,0,.96,-.1,1.04,.06,.44,PB2,0,.3);rb(g,tf,0,.5,.12,1.0,.08,.22,PB2,0,.3);rb(g,tf,0,.555,.13,.92,.02,.16,WHT,0,.3,4,8);
+  for(let i=0;i<14;i++){if([2,6,9,13].includes(i))continue;rb(g,tf,-.42+i*.065,.575,.09,.03,.02,.09,HX('#1d1d22'),0,.4,4,6)}for(const x of [-.44,.44])rb(g,tf,x,.26,.16,.06,.52,.06,PB,0,.35);
+  rb(g,sub(tf,0,.78,.06,0,-.25),0,0,0,.36,.22,.01,WHT,0,.3);for(const y of [.72,.76,.8,.84])rb(g,sub(tf,0,y,.068,0,-.25),0,0,0,.3,.004,.003,HX('#556'),0,.3,2,4);
+  rb(g,tf,0,.26,.5,.6,.06,.26,PB2,0,.35);for(const [x,z] of [[-.25,.4],[.25,.4],[-.25,.6],[.25,.6]])tube(g,tf,[[x,0,z],[x,.24,z]],.02,PB,0,6);rb(g,tf,0,.3,.5,.56,.04,.22,HX('#c0392b'),0,.5,4,8);lathe(g,tf,.32,.99,-.1,[[.05,0],[.055,.12],[0,.12]],HX('#fff1d6'),0,10);ell(g,tf,.32,1.13,-.1,.04,.04,.04,HX('#ff9eb8'))},
+ wardrobe(g,tf){const C=HX('#f1e3c8'),C2=HX('#e0cfae');rb(g,tf,0,.8,-.06,.9,1.5,.5,C,0,.15);rb(g,tf,0,1.58,-.05,.98,.08,.56,C2,0,.3);rb(g,tf,0,.04,-.06,.9,.08,.46,FW.m,0,.3);
+  for(const s of [-1,1]){rb(g,tf,s*.22,.84,.195,.42,1.3,.02,C2,0,.25);rb(g,tf,s*.22,.84,.207,.34,1.18,.004,C,0,.25);lathe(g,sub(tf,s*.04,.86,.21,0,Math.PI/2),0,0,0,[[.018,0],[.02,.03],[0,.04]],HX('#e8b46a'),0,8)}
+  rb(g,tf,0,1.66,-.06,.3,.1,.2,HX('#9fdcf7'),0,.6,6,10);rb(g,tf,.25,1.68,-.06,.2,.14,.2,HX('#ffb3c7'),0,.6,6,10)},
+ fireplace(g,tf){const BR=HX('#c9785a'),BR2=HX('#b56a4f'),ST2=HX('#e8e0d4');rb(g,tf,0,.5,-.2,1.0,1.0,.4,BR,0,.15);for(let r=0;r<8;r++)for(let i=0;i<5;i++){const x=-.42+i*.21+(r%2)*.1;if(Math.abs(x)<.28&&r<4)continue;if(Math.abs(x)>.48)continue;rb(g,tf,x,.07+r*.12,.006,.18,.09,.02,(r+i)%3?BR:BR2,0,.4,4,8)}
+  rb(g,tf,0,.25,-.05,.56,.5,.2,HX('#2a2220'),0,.3);rb(g,tf,0,.66,.02,1.12,.08,.3,ST2,0,.3);rb(g,tf,0,.03,.08,1.1,.06,.3,ST2,0,.3);rb(g,tf,0,1.4,-.25,.7,.8,.3,BR,0,.15);
+  for(const [x,c] of [[-.08,'#ff6a2c'],[.08,'#ff7a2c'],[0,'#ffc93a']])lathe(g,tf,x,.1,.0,[[0,0],[.06,.04],[.07,.1],[.05,.18],[.02,.24],[0,.27]],HX(c),-1,10);for(const s of [-1,1])tube(g,sub(tf,0,.08,0,s*.4),[[-.15,0,0],[.15,0,0]],.035,FW.d,0,8);
+  for(const [x,c] of [[-.32,HX('#ffd04d')],[.0,PNK],[.3,BLU]])rb(g,tf,x,.76,.05,.1,.12,.06,c,0,.4);ell(g,tf,-.18,.74,.05,.05,.05,.05,HX('#9be37a'))},
+ aquarium(g,tf){rb(g,tf,0,.25,-.05,.9,.5,.46,FW.m,0,.25);for(const x of [-.22,.22])rb(g,tf,x,.25,.185,.4,.4,.01,FW.l,0,.3);rb(g,tf,0,.8,-.05,.88,.58,.42,HX('#8fd8f5'),0,.12);rb(g,tf,0,1.1,-.05,.92,.04,.46,IRON,0,.3);rb(g,tf,0,.52,-.05,.92,.04,.46,IRON,0,.3);
+  for(const [x,z] of [[-.44,.16],[.44,.16],[-.44,-.26],[.44,-.26]])rb(g,tf,x,.8,z,.03,.6,.03,IRON,0,.4,4,8);rb(g,tf,0,.58,.0,.82,.06,.34,HX('#f3dfae'),0,.5,4,10);
+  for(let i=0;i<5;i++){const x=-.3+i*.15;tube(g,tf,arcPts(5,t=>[x+Math.sin(t*3+i)*.03,.6+t*(.25+(i%2)*.12),.0-.1*(i%2)]),.014,i%2?LF.m:LF.d,.6,5)}
+  const fc=[HX('#ff8a3d'),HX('#ffd04d'),HX('#5ec2e8'),PNK];for(let i=0;i<4;i++){const x=-.25+i*.17,y=.72+(i%2)*.16;ell(g,tf,x,y,.17,.06,.035,.015,fc[i],0,6,8);flatTri(g,tf([x-.05,y,.17]),tf([x-.1,y+.03,.17]),tf([x-.1,y-.03,.17]),fc[i],0,tf([x,y,0]));ell(g,tf,x+.035,y+.008,.18,.008,.008,.004,COL.black)}
+  for(let i=0;i<5;i++)ell(g,tf,.3,.7+i*.07,.172,.012,.012,.006,WHT,0,4,6)},
+ radio(g,tf){rb(g,tf,0,.22,0,.5,.44,.4,FW.l,0,.25);for(const [x,z] of [[-.2,-.15],[.2,-.15],[-.2,.15],[.2,.15]])tube(g,tf,[[x,0,z],[x,.02,z]],.02,FW.d,0,4);rb(g,tf,0,.56,0,.4,.24,.2,HX('#e36f5c'),0,.4);rb(g,tf,0,.69,0,.34,.02,.16,HX('#c95a49'),0,.4);
+  lathe(g,sub(tf,-.08,.56,.1,0,Math.PI/2),0,0,0,[[.075,0],[.075,.01],[0,.012]],HX('#f6e7c7'),0,16);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(Math.hypot(i-2,j-2)<2.3)ell(g,tf,-.08+(i-2)*.025,.56+(j-2)*.025,.112,.006,.006,.004,HX('#7a5232'),0,4,6);
+  ell(g,tf,.1,.6,.105,.03,.03,.012,HX('#f6e7c7'));ell(g,tf,.1,.52,.105,.022,.022,.012,HX('#f6e7c7'));rb(g,tf,.1,.565,.106,.08,.012,.004,HX('#ffd04d'),-1,.3,2,4);tube(g,tf,[[.15,.7,-.05],[.28,1.0,-.1]],.006,IRON2,0,4);ell(g,tf,.28,1.0,-.1,.015,.015,.015,IRON2)},
+ kitchen(g,tf){const C=HX('#fffaf0'),C2=HX('#9fdcf7');rb(g,tf,0,.4,-.05,1.0,.8,.5,C2,0,.15);rb(g,tf,0,.82,-.04,1.04,.06,.54,HX('#f3efe6'),0,.25);for(const x of [-.25,.25]){rb(g,tf,x,.38,.205,.46,.62,.01,HX('#b8e6fb'),0,.25);rb(g,tf,x+(x<0?.17:-.17),.5,.215,.015,.14,.012,IRON2,0,.4,4,6)}
+  lathe(g,tf,-.22,.82,-.03,[[.16,.0],[.16,.01],[.13,.0],[.13,-.08],[0,-.08]],HX('#cfd6dc'),0,16,1,.75);tube(g,tf,[[-.22,.85,-.22],[-.22,1.02,-.22],[-.22,1.05,-.12],[-.22,.98,-.08]],.015,HX('#cfd6dc'),0,6);
+  for(const [x,z] of [[.18,-.1],[.36,-.1],[.18,.08],[.36,.08]])lathe(g,tf,x,.85,z,[[.06,0],[.06,.01],[0,.01]],HX('#2c3038'),0,12);lathe(g,tf,.18,.86,-.1,[[.1,0],[.1,.12],[.11,.13],[0,.13]],RED,0,14);for(const s of [-1,1])ell(g,tf,.18+s*.115,.96,-.1,.03,.012,.015,RED);
+  lathe(g,tf,.36,.86,.08,[[.07,0],[.08,.04],[0,.04]],IRON2,0,12);tube(g,tf,[[.43,.89,.08],[.6,.9,.08]],.012,FW.d,0,4);rb(g,sub(tf,-.02,.88,.12,.3),0,0,0,.18,.02,.12,FW.l,0,.4);ell(g,tf,-.04,.91,.12,.025,.02,.025,HX('#ff8a3d'));for(let i=0;i<3;i++)ell(g,tf,.02+i*.03,.9,.12,.015,.008,.015,HX('#9be37a'))}
+};
+const RD={drag:null,lp:0,hl:null,capy:null};
+function roomN(){return RSIZE[homeOf().lv]||3}
+function room3(){return E3.ok&&!S.flat&&!E3.lost}
+function buildRoomGeo(){const g=Geo(),R=roomOf(),N=roomN(),H2=N/2,wp=WALLP[R.wp]||WALLP[0],fl=FLOORP[R.fl]||FLOORP[0],WH=2.2,c1=hex3(fl[0]),c2=hex3(fl[1]),w1=hex3(wp[0]),w2=hex3(wp[1]),hm=homeOf();
+ rb(g,ID,0,-.1,0,N+.32,.2,N+.32,hex3('#a67650'),0,.15,4,8);
+ if(R.fl<=1){const pw=.25,rows=Math.round(N/pw);for(let i=0;i<rows;i++){const z=-H2+pw*(i+.5),off=(i*.37)%1.1;let x=-H2-off;while(x<H2){const x0=Math.max(-H2,x),x1=Math.min(H2,x+1.1);if(x1-x0>.05){const h=hash('p'+i+'_'+Math.round(x*10)),c=(h%3===0?c2:h%3===1?c1:c1.map(v=>v*.95));rb(g,ID,(x0+x1)/2,.0,z,x1-x0-.015,.04,pw-.015,c,0,.25,4,8)}x+=1.1}}}
+ else if(R.fl===3){rb(g,ID,0,0,0,N,.05,N,c1,0,.08,4,8);for(let i=0;i<N*2;i++)for(let j=0;j<N*2;j++)if((i+j)%3===0)ell(g,ID,-H2+.25+i*.5,.026,-H2+.25+j*.5,.06,.004,.06,c2,0,4,8)}
+ else{const ts=.5,M=Math.round(N/ts);for(let i=0;i<M;i++)for(let j=0;j<M;j++)rb(g,ID,-H2+ts*(i+.5),0,-H2+ts*(j+.5),ts-.025,.04,ts-.025,R.fl===2?((i+j)%2?c1:c2):((i+j)%2?c1:c2),0,.2,4,8)}
+ rb(g,ID,0,WH/2-.05,-H2-.09,N+.34,WH+.1,.16,w1,0,.06,6,10);rb(g,ID,-H2-.09,WH/2-.05,0,.16,WH+.1,N+.34,w1.map(v=>v*.96),0,.06,6,10);
+ for(let i=1;i<N*2;i++){rb(g,ID,-H2+i*.5,WH/2,-H2,.07,WH-.1,.01,w2,0,.3,4,6);rb(g,ID,-H2,WH/2,-H2+i*.5,.01,WH-.1,.07,w2,0,.3,4,6)}
+ rb(g,ID,0,.07,-H2+.01,N,.14,.04,FW.m,0,.3,4,8);rb(g,ID,-H2+.01,.07,0,.04,.14,N,FW.m,0,.3,4,8);rb(g,ID,0,WH+.03,-H2-.09,N+.4,.08,.22,HX('#f6e7c7'),0,.3,4,8);rb(g,ID,-H2-.09,WH+.03,0,.22,.08,N+.4,HX('#f6e7c7'),0,.3,4,8);
+ {const wx=N>3?.4:0,ww=Math.min(1.4,N*.32),wy=1.25,wh=.9,night=curTod()==='night',sky=hex3(night?'#2a3d6e':'#bfe9ff');rb(g,ID,wx,wy,-H2+.01,ww+.14,wh+.14,.06,WHT,0,.3);rb(g,ID,wx,wy,-H2+.04,ww,wh,.01,sky,night?-1:0,.2);
+  rb(g,ID,wx,wy,-H2+.05,.04,wh,.02,WHT,0,.3,4,6);rb(g,ID,wx,wy,-H2+.05,ww,.04,.02,WHT,0,.3,4,6);rb(g,ID,wx,wy-wh/2-.08,-H2+.08,ww+.3,.05,.14,WHT,0,.3);
+  if(!night){ell(g,ID,wx-ww*.25,wy+.2,-H2+.045,.09,.09,.004,hex3('#fff59d'));ell(g,ID,wx+ww*.2,wy+.05,-H2+.045,.16,.05,.004,WHT);ell(g,ID,wx+ww*.28,wy+.08,-H2+.045,.08,.06,.004,WHT)}else{ell(g,ID,wx+ww*.25,wy+.2,-H2+.045,.07,.07,.004,hex3('#fff8d0'),-1);for(let i=0;i<5;i++)ell(g,ID,wx-ww*.35+i*ww*.15,wy-.1+(i%2)*.25,-H2+.045,.012,.012,.003,[1,1,1],-1,4,6)}
+  for(const s of [-1,1]){for(let k=0;k<4;k++)ell(g,ID,wx+s*(ww/2+.14-k*.05),wy-.05,-H2+.12,.06,wh*.62,.05,hex3(k%2?'#ffb3c7':'#ffc6d4'),0,8,10);rb(g,ID,wx,wy+wh/2+.12,-H2+.1,ww+.6,.03,.03,FW.d,0,.4,4,6)}}
+ {const dz=Math.min(H2-.6,N*.18),dc=hex3(DOORS[hm.door]||DOORS[0]);rb(g,ID,-H2+.03,.75,dz,.06,1.5,.8,WHT,0,.25);rb(g,ID,-H2+.05,.72,dz,.04,1.42,.68,dc,0,.25);for(const y of [.4,1.05])rb(g,ID,-H2+.075,y,dz,.01,.45,.5,dc.map(v=>v*.9),0,.3,4,8);ell(g,ID,-H2+.09,.72,dz+.24,.03,.03,.03,hex3('#ffd54f'));rb(g,ID,-H2+.3,.01,dz,.5,.02,.6,hex3('#8fcf86'),0,.3)}
+ {const pz=-H2+Math.max(.8,N*.62);if(pz<H2-.5){rb(g,ID,-H2+.03,1.35,pz,.04,.5,.62,FW.d,0,.3);rb(g,ID,-H2+.05,1.35,pz,.02,.42,.54,hex3('#bfe9ff'),0,.3);ell(g,ID,-H2+.06,1.27,pz,.005,.12,.27,hex3('#8fcf86'),0,6,10);ell(g,ID,-H2+.065,1.45,pz+.1,.005,.06,.06,hex3('#ffd04d'))}}
+ {const cx=-H2+Math.min(N-.6,N*.78);rb(g,ID,cx,1.8,-H2+.03,.34,.34,.04,FW.d,0,.6,6,10);lathe(g,sub(ID,cx,1.8,-H2+.05,0,Math.PI/2),0,0,0,[[.14,0],[.14,.01],[0,.012]],WHT,0,18);rb(g,sub(ID,cx,1.8,-H2+.068,0,0,.6),0,.04,0,.012,.09,.004,IRON,0,.3,2,4);rb(g,sub(ID,cx,1.8,-H2+.068,0,0,-1.2),0,.05,0,.012,.11,.004,IRON,0,.3,2,4)}
+ const items=R.items.filter(it=>it.r<N&&it.c<N);for(const it of items){if(RD.drag&&RD.drag.it===it)continue;const x=it.c+.5-H2,z=it.r+.5-H2,f=FURN3[it.k];if(!f)continue;if(it.k!=='rug')disc(g,x,.026,z,.42,.38,c1.map(v=>v*.8),18);f(g,tfOf(x,.024,z,(it.rot||0)*Math.PI/2,1))}
+ if(RM.edit){const occ=new Set(items.map(it=>it.r+'_'+it.c));for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!occ.has(r+'_'+c)){const x=c+.5-H2,z=r+.5-H2;tube(g,ID,arcPts(20,t=>[x+Math.cos(t*Math.PI*2)*.3,.035,z+Math.sin(t*Math.PI*2)*.3]),.014,[1,1,1],0,4)}}
+ return g}
+function roomFrame(gl,W,H,VP,eye,t,dt,mo){if(E3.roomDirty||!E3.roomM){free(E3.roomM);E3.roomM=upload(buildRoomGeo());E3.roomDirty=false}
+ const T=TOD[curTod()],nt=T.night,bg=nt>.5?hex3('#2b2f45'):hex3('#f6e7cf'),L=nrm([.55,1,.75]),u=E3.pm.u,N=roomN(),H2=N/2;const SHD=shadowPass([0,.6,0],N/2+1.6,L,t,()=>{drawMesh(E3.roomM,M4.model(0,0,0,0,1));if(RD.capy)drawMesh(E3.dyn.capy,M4.model(RD.capy.x,.03,RD.capy.z,RD.capy.ry,.85))});
+ gl.viewport(0,0,W,H);gl.clearColor(bg[0],bg[1],bg[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);for(let i=4;i<8;i++)gl.disableVertexAttribArray(i);
+ gl.useProgram(E3.pm.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,mo?t:0);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uSun,nt>.5?[.55,.5,.5]:[1,.96,.9]);gl.uniform3fv(u.uAS,nt>.5?[.36,.36,.48]:[.62,.6,.58]);gl.uniform3fv(u.uAG,nt>.5?[.3,.26,.24]:[.5,.45,.4]);gl.uniform3fv(u.uFog,bg);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,0);gl.uniform1f(u.uNight,nt);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,[1,.95,.88]);gl.uniform1f(u.uA,1);useShadow(u,SHD);
+ drawMesh(E3.roomM,M4.model(0,0,0,0,1));
+ if(!RD.capy){RD.capy={x:Math.min(H2-.5,.5),z:Math.min(H2-.5,.5),tx:.5,tz:.5,ry:0,next:0}}const c=RD.capy;if(mo&&t>c.next&&!RM.edit){c.next=t+4+Math.random()*5;const fr=roomFree();if(fr.length&&Math.random()<.6){const k=fr[rnd(fr.length)],[r,cc]=k.split('_').map(Number);c.tx=cc+.5-H2;c.tz=r+.5-H2}}
+ {const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz);let hop=0;if(d>.02){const s=Math.min(d,dt*.6);c.x+=dx/d*s;c.z+=dz/d*s;c.ry=Math.atan2(dx,dz);hop=Math.abs(Math.sin(t*9))*.05}drawMesh(E3.dyn.capy,M4.model(c.x,.03+hop,c.z,c.ry,.85))}
+ if(RM.edit){if(!E3.dyn.hlOk){const mk=cc=>{const g=Geo();rb(g,ID,0,0,0,.92,.03,.92,cc,0,.3,6,14);return upload(g)};E3.dyn.hlOk=mk(hex3('#7dea7a'));E3.dyn.hlNo=mk(hex3('#ff7a7a'))}
+  if(RD.hl){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(u.uA,.7);drawMesh(RD.hl.ok?E3.dyn.hlOk:E3.dyn.hlNo,M4.model(RD.hl.x,.045,RD.hl.z,0,1));gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(u.uA,1)}
+  if(RD.drag&&RD.drag.p&&RD.mesh){const k=Math.min(1,(performance.now()-RD.drag.t0)/180);drawMesh(RD.mesh,Mx(RD.drag.p[0],.02+.2*k+Math.sin(t*6)*.025,RD.drag.p[1],(RD.drag.it.rot||0)*Math.PI/2,Math.sin(t*4)*.04,0,1,1,1))}}}
+function roomFree(){const R=roomOf(),N=roomN(),occ=new Set(R.items.map(it=>it.r+'_'+it.c)),o=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!occ.has(r+'_'+c))o.push(r+'_'+c);return o}
+function roomFloorAt(cx,cy){const R=rayAt(cx,cy);if(!R||Math.abs(R.d[1])<1e-5)return null;const t=(.03-R.o[1])/R.d[1];return t>0?[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t]:null}
+function roomTileOf(p){const N=roomN(),c=Math.floor(p[0]+N/2),r=Math.floor(p[1]+N/2);return{r,c,inside:r>=0&&c>=0&&r<N&&c<N}}
+function roomPick(cx,cy){const R=rayAt(cx,cy),Rm=roomOf(),N=roomN();if(!R)return null;const {o,d}=R;let best=null,bt=1e9;for(const it of Rm.items){if(it.r>=N||it.c>=N)continue;const x=it.c+.5-N/2,z=it.r+.5-N/2,y=it.k==='rug'?.05:.45,rad=it.k==='rug'?.5:.5;const ox=o[0]-x,oy=o[1]-y,oz=o[2]-z,b=ox*d[0]+oy*d[1]+oz*d[2],c=ox*ox+oy*oy+oz*oz-rad*rad,h=b*b-c;if(h<0)continue;const tt=-b-Math.sqrt(h);if(tt>0&&tt<bt-(it.k==='rug'?0:.3)){bt=tt;best=it}}return best}
+function roomStart(it,cx,cy){vib(25);sfx('pop');const g=Geo();FURN3[it.k](g,tfOf(0,.024,0,0,1));free(RD.mesh);RD.mesh=upload(g);RD.drag={it,p:roomFloorAt(cx,cy),t0:performance.now()};E3.roomDirty=true;roomMove(cx,cy)}
+function roomMove(cx,cy){if(!RD.drag)return;const p=roomFloorAt(cx,cy);if(p)RD.drag.p=p;const t=p?roomTileOf(p):null,N=roomN(),Rm=roomOf();RD.hl=t&&t.inside?{x:t.c+.5-N/2,z:t.r+.5-N/2,ok:!Rm.items.some(o=>o!==RD.drag.it&&o.r===t.r&&o.c===t.c)}:null}
+function roomDrop(cx,cy){const d=RD.drag;RD.drag=null;RD.hl=null;free(RD.mesh);RD.mesh=null;E3.roomDirty=true;if(!d)return;const Rm=roomOf(),it=d.it,p=roomFloorAt(cx,cy)||d.p,t=p?roomTileOf(p):null;
+ if(!t||!t.inside){Rm.items.splice(Rm.items.indexOf(it),1);Rm.inv[it.k]=(Rm.inv[it.k]||0)+1;sfx('pop');toast(`${FURN.find(f=>f[0]===it.k)[1]}收回家具背包了`)}else if(Rm.items.some(o=>o!==it&&o.r===t.r&&o.c===t.c))toast('那裡已經有家具了');else{it.r=t.r;it.c=t.c;sfx('plant')}save();drawRoom()}
+function roomTap3(cx,cy){const Rm=roomOf(),it=roomPick(cx,cy);if(RM.edit){if(it){furnTapped(Rm.items.indexOf(it));return}const p=roomFloorAt(cx,cy);if(!p)return;const t=roomTileOf(p);if(!t.inside)return;if(Rm.items.some(o=>o.r===t.r&&o.c===t.c))return;if(!RM.pick||!(Rm.inv[RM.pick]>0))return toast('先在下面選一件家具');Rm.items.push({k:RM.pick,r:t.r,c:t.c});Rm.inv[RM.pick]--;if(!Rm.inv[RM.pick]){delete Rm.inv[RM.pick];RM.pick=Object.keys(Rm.inv)[0]||null}sfx('plant');save();drawRoom();return}
+ if(it){const n=FURN.find(f=>f[0]===it.k)[1];if(it.k==='aquarium')toast(`魚缸裡養著你釣到的魚：圖鑑 ${Object.keys(S.dex||{}).length}/${FISH.length} 種`);else if(it.k==='piano'){toast('叮咚～柚柚也想學鋼琴');sfx('win')}else if(it.k==='radio'){const w=S.dp&&S.dp.ids[0]?byId(S.dp.ids[0]):null;if(w){toast(`收音機播放今日單字：${w.w}・${w.zh}`);say(w.w)}else toast('收音機正在播輕音樂')}else if(it.k==='bedI')toast('柚柚：好想睡午覺……');else if(it.k==='tv')toast('電視正在播單字卡通');else if(it.k==='fireplace')toast('壁爐暖呼呼的');else toast(n);return}
+ const p=roomFloorAt(cx,cy);if(!p)return;const t=roomTileOf(p);if(!t.inside)return;const N=roomN();RD.capy.tx=t.c+.5-N/2;RD.capy.tz=t.r+.5-N/2;RD.capy.next=E3.time+8;sfx('tap')}
+
 function startPlace(){placing={k:Object.keys(S.inv).find(k=>S.inv[k]>0)||null,cat:'all'};show('home');renderPlace();renderIsland();
  if(edActive()){const P=presets().all;Object.assign(E3.tgt,P,{pitch:1.0,dist:P.dist*.9});E3.auto=false;scrollTo(0,0);e3kick()}else $('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderPlace(){const pb=$('pb'),i3=$('i3'),three=edActive();i3.classList.toggle('editing',!!placing&&three);document.body.classList.toggle('editing',!!placing&&three);
  if(!placing){pb.hidden=true;pb.classList.remove('ed');return}pb.hidden=false;pb.classList.add('ed');
  const inv=Object.entries(S.inv).filter(([k,v])=>v>0),cat=placing.cat||'all',cats=EDCAT.filter(([c])=>c==='all'||inv.some(([k])=>catOf(k)===c)),list=inv.filter(([k])=>cat==='all'||catOf(k)===cat);
- const card=([k,v])=>`<button class="edc" data-pk="${k}" aria-pressed="${placing.k===k}"><span class="edi">${THUMB[k]?`<img src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${k}"/></svg>`}</span><b>${itemName(k)}</b>${v>1?`<em>×${v}</em>`:''}</button>`;
+ const card=([k,v])=>`<button class="edc" data-pk="${k}" aria-pressed="${placing.k===k}"><span class="edi">${THUMB[k]?`<img src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg>`}</span><b>${itemName(k)}</b>${v>1?`<em>×${v}</em>`:''}</button>`;
  pb.innerHTML=`<div class="edh"><div><b>裝飾小島</b> <span class="mut">${isleOf(isl().at)[1]}・Lv${curLv()}</span></div><button class="btn s" id="pDone">完成</button></div>
  <div class="edtips">${(three?[['tap','點空格放下'],['rot','點裝飾轉向'],['hold','長按拖動'],['bag','拖出島外收回']]:[['tap','點虛線圈放下'],['rot','點裝飾轉向'],['hold','長按拖動'],['bag','拖出島外收回']]).map(([i,t])=>`<span>${EDI[i]}${t}</span>`).join('')}</div>
  ${inv.length?`${cats.length>2?`<div class="edcats">${cats.map(([c,n])=>`<button data-ec="${c}" aria-pressed="${cat===c}">${n}</button>`).join('')}</div>`:''}<div class="edtray">${list.map(card).join('')||'<span class="mut">這一類沒有東西</span>'}</div>`
@@ -1799,8 +1900,8 @@ function settingsSheet(){
 $('bSet').onclick=()=>{settingsSheet();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true);if($('sUpd'))$('sUpd').onclick=()=>checkUpdate(true);if($('sLv'))$('sLv').onclick=()=>{closeSheet();placeTest()};if($('sAd'))$('sAd').onclick=e=>{const b=e.target.closest('[data-ad]');if(!b)return;S.adapt=b.dataset.ad;save();$('sAd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.ad==='auto'?'會依照你的答對率自動調整題型':'題目難度已調整')};if($('sSk'))$('sSk').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skipRank=+b.dataset.sk;if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();$('sSk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 
 /* residents */
-function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned();const t=today(),cnt=S.rq[t]||0;
- openSheet(`<div style="display:flex;gap:12px;align-items:center"><svg width="70" height="84" viewBox="0 0 40 48"><use href="#s-${k}"/></svg><div><b>${r[2]}</b><p style="margin:4px 0 0">${RLINES[rnd(RLINES.length)]}</p></div></div>
+function resTalkOld(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned();const t=today(),cnt=S.rq[t]||0;
+ openSheet(`<div style="display:flex;gap:12px;align-items:center"><svg width="70" height="84" viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg><div><b>${r[2]}</b><p style="margin:4px 0 0">${RLINES[rnd(RLINES.length)]}</p></div></div>
  ${L.length>=4?`<div class="center" style="margin-top:12px"><button class="btn" id="rq"><span>考我一題${cnt<5?`（答對 +5 ${leafI}）`:''}</span></button></div>`:'<p class="mut">多學幾個字，我就可以考你了！</p>'}<div id="rqa" style="margin-top:12px"></div>`);
  if($('rq'))$('rq').onclick=()=>{const w=L[rnd(L.length)],opts=shuf([w].concat(distract(w,'zh')));$('rq').parentElement.hidden=true;
   $('rqa').innerHTML=`<div class="qt">「<span class="en">${esc(w.w)}</span>」是什麼意思？</div><div class="opts" style="margin-top:8px">${opts.map(o=>`<button class="opt" data-o="${esc(o.id)}">${esc(o.zh)}</button>`).join('')}</div><p id="rqr" style="font-weight:900"></p>`;
@@ -1883,8 +1984,8 @@ function finish(){
  const tmr=ALL().filter(w=>{const o=st(w.id);return o.b>0&&o.due<=t+DAY}).length;
  SS.planted=planted;const acc=SS.ans?Math.round(SS.ok/SS.ans*100):100;
  $('sfb').className='sfb';$('sp').style.width='100%';
- $('sq').innerHTML=`<div class="res"><div class="cp">${capy(acc>=80?'happy':'talk')}</div><h1>${SS.fresh.length?'種好了！':SS.kind==='spell'?'拼字練習完成！':SS.kind==='quick'?'快速複習完成！':SS.kind==='hard'?'錯題特訓完成！':'澆水完成！'}</h1>
- <div class="mut">${SS.fresh.length?`${SS.fresh.length} 個新單字種到島上了`:''}${SS.fresh.length&&SS.rev.length?'，':''}${SS.rev.length?(SS.early.size?`複習了 ${SS.rev.length} 個字`:`幫 ${SS.rev.length} 個植物澆了水`):''}</div>
+ $('sq').innerHTML=`<div class="res"><div class="cp">${capy(acc>=80?'happy':'talk')}</div><h1>${SS.fresh.length?'學好了！':SS.kind==='spell'?'拼字練習完成！':SS.kind==='quick'?'快速複習完成！':SS.kind==='hard'?'錯題特訓完成！':'複習完成！'}</h1>
+ <div class="mut">${SS.fresh.length?`學會 ${SS.fresh.length} 個新單字`:''}${SS.fresh.length&&SS.rev.length?'，':''}${SS.rev.length?`複習了 ${SS.rev.length} 個字`:''}</div>
  <div class="rk"><div><b>${acc}%</b><span>正確率</span></div><div><b>+${coins}</b><span>葉子幣${goalHit?'（含目標獎勵 20）':''}</span></div><div><b>${SS.maxC}</b><span>最多連對</span></div><div><b>${S.streak}</b><span>連續天數</span></div></div>
  ${grown.length?`<div class="tip"><svg><use href="#s-spark"/></svg><div>${grown.length} 個字變成「精熟」，植物長大了！</div></div>`:''}
  ${msr?`<div class="tip"><svg><use href="#s-sun"/></svg><div><b>連續 ${msr.ms} 天！</b>好習慣養成中，柚柚送你 ${msr.c} 葉子幣。</div></div>`:''}
@@ -2298,6 +2399,7 @@ function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6
  ring(g,inn,edge,TOP,TOP-.12,grass,cliffT,p=>[p[2]*.25,1,p[3]*.25],p=>[p[2],.7,p[3]]);
  ring(g,edge,foot,TOP-.12,.14,cliffT,cliffB,p=>[p[2],.35,p[3]],p=>[p[2],-.1,p[3]]);
  for(const [y,c] of [[.42,cliff]]){/* mid band tint */}
+ if(SEA!=='main'){const ring2=rr(hw,hh,RAD,.55),n=ring2.length,K={sum:['palm','palm','rock'],aut:['maple','kaki','maple','rock'],win:['pine','pine','rock','pine']}[SEA];let j=0;for(let i=0;i<n;i+=Math.max(1,Math.floor(n/14))){const p=ring2[i];if(p[1]>0&&Math.abs(p[0])<2.2)continue;const h=hash(SEA+'sc'+i);if(h%3===0)continue;const k=K[j++%K.length];buildItem(g,k,p[0],.12,p[1],k==='rock'?.55:.75+(h%5)*.05,null,(h%628)/100);if(SEA==='win')ell(g,id,p[0],.13,p[1],.35,.04,.3,hex3('#f4f9fc'),0,6,12)}}
  ring(g,foot,beach,.13,.1,sand,sand,()=>[0,1,0],()=>[0,1,0]);ring(g,beach,under,.1,-.55,sand,sandW,()=>[0,1,0],p=>[p[2]*.2,1,p[3]*.2]);
  const R2=RAD-.2,xAt=z=>{const az=Math.abs(z),hh2=hh-.2,hw2=hw-.2;if(az<=hh2-R2)return hw2;const d=az-(hh2-R2);return d>=R2?0:hw2-R2+Math.sqrt(R2*R2-d*d)};
  for(let r=0;r<curR;r+=2){const z0=Math.max(-hh+.2,r-hh),z1=Math.min(hh-.2,r-hh+1),x=Math.min(xAt(z0+.02),xAt(z1-.02))-.03;if(x<=.1||z1<=z0)continue;const a=vtx(g,[-x,TOP+.004,z0],[0,1,0],grass2,0),b=vtx(g,[x,TOP+.004,z0],[0,1,0],grass2,0),c=vtx(g,[x,TOP+.004,z1],[0,1,0],grass2,0),d=vtx(g,[-x,TOP+.004,z1],[0,1,0],grass2,0);g.i.push(a,b,c,a,c,d)}
@@ -2310,7 +2412,7 @@ function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6
  {const n=SEA==='win'?90:SEA==='aut'?45:SEA==='main'?22:0,cs=SEA==='win'?[[1,1,1]]:SEA==='aut'?[[.93,.36,.2],[.95,.55,.22],[.96,.72,.25],[.8,.3,.18]]:[[1,.75,.82],[1,.86,.9]];for(let i=0;i<n;i++){const c=cs[i%cs.length];SP.push((hash('sx'+i)%((COLS+6)*10))/10-hw-3,4+(hash('sy'+i)%10)/10,(hash('sz'+i)%((curR+6)*10))/10-hh-3,c[0],c[1],c[2],SEA==='win'?.13+(i%3)*.03:.17,5+((i*.6180339)%1)*.98)}}
  for(let r=0;r<curR;r++)for(let c=0;c<COLS;c++){const k=r+'_'+c;if(!land(r,c)||S.tiles[k])continue;const h=hash('t'+k),x=c+.5-hw+(h%9-4)/20,z=r+.5-hh+(h%7-3)/20;
   if(SEA==='win'){if(h%5===0)ell(g,id,x,TOP+.03,z,.16,.06,.12,COL.white,0,6,10);else if(h%11===3)ell(g,id,x,TOP+.02,z,.09,.03,.07,hex3('#dfeaf2'),0,5,8)}else if(SEA==='aut'&&h%3===1){const lc=hex3(['#e8553a','#f08a3c','#f2b33d','#c9452e'][h%4]);for(let i=0;i<2;i++)ell(g,id,x+(i?.1:-.05),TOP+.012,z+(i?.06:0),.07,.012,.04,lc,0,5,8,h%6+i)}else if(h%4===0)for(let i=0;i<3;i++)ell(g,id,x+(i-1)*.07,TOP+.05,z+(i%2)*.04,.035,.09+i%2*.03,.035,hex3(PL.tu),.6,6,8);else if(SEA!=='aut'&&h%9===1){ell(g,id,x,TOP+.04,z,.06,.035,.06,COL.white);ell(g,id,x,TOP+.065,z,.025,.015,.025,COL.yel)}else if(SEA!=='aut'&&h%13===2)ell(g,id,x,TOP+.04,z,.06,.035,.06,SEA==='sum'?hex3('#ff7f50'):COL.pink)}
- E3.res=[];const items=Object.entries(S.tiles);
+ E3.resOld=E3.res;E3.res=[];const items=Object.entries(S.tiles);
  for(const [k,v] of items){if(ED.drag&&ED.drag.k===k&&v.t!=='r')continue;const [r,c]=k.split('_').map(Number),x=c+.5-hw,z=r+.5-hh,h=hash(k),ry=(h%628)/100;if(E3.where==='relax'&&v.t!=='r'&&z>hh-2.6&&Math.abs(x-bench.x)<2)continue;
   if(v.t==='w'){const w=byId(v.id);if(!w)continue;const o=st(w.id),b=Math.max(1,o.b||1),sc=[.6,.62,.74,.86,1,1.08,1.16][b],kd=kindOf(w),hh2=hash(w.id);
    const col=hex3(kd==='flower'?['#ff9ab5','#ffbd5c','#c3a8e8','#ff7f73','#fbe57a','#8fd3ec'][hh2%6]:kd==='house'?['#ff8577','#6cc4f7','#a6d66f','#ffbe5c','#c3a8e8'][hh2%5]:['#ff8577','#ffbe5c','#c3a8e8'][hh2%3]);
@@ -2320,21 +2422,32 @@ function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6
    E3.pick.push({x,y:TOP+.45*sc,z,r:.5*sc,id:w.id})}
   else if(v.t==='d'){disc(g,x,TOP+.006,z,.42,.38,grass.map(v=>v*.74),20);if(v.k==='lamp'){SP.push(x,TOP+1.0,z,1,.9,.55,1.6,3.3);SP.push(x,TOP+1.0,z,1,.95,.7,.7,0)}if(v.k==='lighthouse')SP.push(x,TOP+1.57,z,1,.92,.6,2.6,3.2);buildItem(g,v.k,x,TOP,z,1,null,(v.rot||0)*Math.PI/2+(v.k==='bench'||v.k==='house'||v.rot!=null?0:ry*.2));E3.pick.push({x,y:TOP+.5,z,r:.5,deco:v.k,k})}
   else if(v.t==='h'){const hm=homeOf();if(!hm.lv)continue;disc(g,x,TOP+.006,z,.62,.55,hex3(PL.d));buildHome(g,x,z,TOP,hm);if(hm.lv>=3)SP.push(x,TOP+.5,z+.45,1,.85,.5,1.4,3.4);E3.pick.push({x,y:TOP+.5,z,r:.75,home:1,k})}
-  else if(v.t==='r'){E3.res.push({k:v.k,key:k,hx:x,hz:z,x,z,tx:x,tz:z,ry:0,next:0})}}
+  else if(v.t==='r'){const old=(E3.resOld||[]).find(o=>o.key===k);E3.res.push(old&&!ED.drag?Object.assign(old,{hx:x,hz:z}):{k:v.k,key:k,hx:x,hz:z,x,z,tx:x,tz:z,ry:0,next:0})}}
+ {const fc=freeCells();E3.amb=(AMB[SEA]||[]).map(([k,w,zh],i)=>{const c=fc.length?fc[hash(SEA+i)%fc.length]:'0_0',[r,cc]=c.split('_').map(Number),x=cc+.5-hw,z=r+.5-hh;return{k,w,zh,hx:x,hz:z,x,z,tx:x,tz:z,ry:0,next:0}})}
  E3.edGeo=null;if(placing){const pc=grass.map(v=>v+(1-v)*.38);for(const fk of freeCells()){const [r,c]=fk.split('_').map(Number),x=c+.5-hw,z=r+.5-hh;rb(g,ID,x,TOP+.004,z,.8,.01,.8,pc,0,.3,6,12);tube(g,ID,arcPts(20,t=>[x+Math.cos(t*Math.PI*2)*.28,TOP+.012,z+Math.sin(t*Math.PI*2)*.28]),.012,[1,1,1],0,4)}}
  return g}
 /* shaders */
-const VS=`attribute vec3 aP,aN,aC;attribute float aW;uniform mat4 uVP,uM;uniform float uT;varying vec3 vN,vC,vWP;varying float vE;
-void main(){vec4 wp=uM*vec4(aP,1.);float s=max(aW,0.);wp.x+=sin(uT*1.6+wp.z*1.3+wp.x)*.03*s;wp.z+=cos(uT*1.2+wp.x*1.1)*.022*s;vN=mat3(uM)*aN;vC=aC;vWP=wp.xyz;vE=aW<0.?1.:0.;gl_Position=uVP*wp;}`;
+const VS=`attribute vec3 aP,aN,aC;attribute float aW;uniform mat4 uVP,uM,uLVP;uniform float uT;varying vec3 vN,vC,vWP;varying float vE;varying vec4 vLP;
+void main(){vec4 wp=uM*vec4(aP,1.);float s=max(aW,0.);wp.x+=sin(uT*1.6+wp.z*1.3+wp.x)*.03*s;wp.z+=cos(uT*1.2+wp.x*1.1)*.022*s;vN=mat3(uM)*aN;vC=aC;vWP=wp.xyz;vE=aW<0.?1.:0.;vLP=uLVP*wp;gl_Position=uVP*wp;}`;
+const DVS=`attribute vec3 aP,aN,aC;attribute float aW;uniform mat4 uLVP,uM;uniform float uT;varying float vD;
+void main(){vec4 wp=uM*vec4(aP,1.);float s=max(aW,0.);wp.x+=sin(uT*1.6+wp.z*1.3+wp.x)*.03*s;wp.z+=cos(uT*1.2+wp.x*1.1)*.022*s;vec4 p=uLVP*wp;vD=p.z/p.w*.5+.5;gl_Position=p;}`;
+const DFS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying float vD;void main(){vec4 e=fract(vec4(1.,255.,65025.,16581375.)*vD);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}`;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uL,uSun,uAS,uAG,uFog,uCam,uRim;uniform float uFD,uNight,uEm,uA;varying vec3 vN,vC,vWP;varying float vE;
-void main(){vec3 n=normalize(vN);float nd=dot(n,uL);float d=smoothstep(-.25,.75,nd);vec3 amb=mix(uAG,uAS,n.y*.5+.5);vec3 V=normalize(uCam-vWP);float rim=pow(1.-clamp(abs(dot(n,V)),0.,1.),3.);
+uniform vec3 uL,uSun,uAS,uAG,uFog,uCam,uRim;uniform float uFD,uNight,uEm,uA,uShOn,uShT;uniform sampler2D uSh;varying vec3 vN,vC,vWP;varying float vE;varying vec4 vLP;
+float upk(vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}
+float shd(float nd){if(uShOn<.5)return 1.;vec3 p=vLP.xyz/vLP.w*.5+.5;if(p.x<.0||p.x>1.||p.y<.0||p.y>1.||p.z>1.)return 1.;float b=.0012+.004*(1.-clamp(nd,0.,1.));float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){s+=p.z-b>upk(texture2D(uSh,p.xy+vec2(float(i),float(j))*uShT))?0.:1.;}return s/9.;}
+void main(){vec3 n=normalize(vN);float nd=dot(n,uL);float d=smoothstep(-.25,.75,nd);float shv=mix(1.,shd(nd),uShOn*(.9-uNight*.55));d*=shv;vec3 amb=mix(uAG,uAS,n.y*.5+.5);vec3 V=normalize(uCam-vWP);float rim=pow(1.-clamp(abs(dot(n,V)),0.,1.),3.);
 float ao=vWP.y>.58?mix(1.,mix(.7,1.,smoothstep(0.,.34,vWP.y-.6)),1.-n.y*n.y):1.;vec3 H=normalize(uL+V);float sp=pow(max(dot(n,H),0.),26.)*.2*(1.-step(.96,n.y))*(1.-uNight*.8);
-vec3 c=vC*(amb*1.08+uSun*d*.82)*ao+uRim*rim*.25+uSun*sp;c=mix(c,vC*1.25+vec3(.25,.2,.05),max(vE*uNight,uEm));
+vec3 c=vC*(amb*(1.08-(1.-shv)*.18)+uSun*d*.82)*ao+uRim*rim*.25+uSun*sp*shv;c=mix(c,vC*1.25+vec3(.25,.2,.05),max(vE*uNight,uEm));
 float f=1.-exp(-pow(length(vWP-uCam)*uFD,2.));gl_FragColor=vec4(mix(c,uFog,f),uA);}`;
 const WVS=`attribute vec2 aXZ;uniform mat4 uVP;uniform float uT;uniform vec2 uB;uniform float uR;varying vec3 vWP;varying float vSd;varying vec3 vN;
 float sd(vec2 p){vec2 q=abs(p)-uB+uR;return length(max(q,0.))+min(max(q.x,q.y),0.)-uR;}
@@ -2385,11 +2498,12 @@ if(o.a<.004&&o.r+o.g+o.b<.004)discard;gl_FragColor=o;}`;
 function e3init(){if(E3.inited)return E3.ok;E3.inited=true;const cv=document.createElement('canvas');cv.id='gl';E3.cv=cv;let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})}catch(e){}if(!gl)return false;E3.gl=gl;E3.u32=!!gl.getExtension('OES_element_index_uint');
  const mk=(vs,fs,attrs)=>{const p=gl.createProgram();for(const [t,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)}attrs.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
   const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm)}return{p,u}};
- try{E3.pm=mk(VS,FS,['aP','aN','aC','aW']);E3.pw=mk(WVS,WFS,['aXZ']);E3.ps=mk(SVS,SFS,['aQ']);E3.pp=mk(PVS,PFS,['aP','aC','aK'])}catch(e){console.warn(e);return false}
+ try{E3.pm=mk(VS,FS,['aP','aN','aC','aW']);try{E3.pd=mk(DVS,DFS,['aP','aN','aC','aW'])}catch(e){E3.pd=null}E3.pw=mk(WVS,WFS,['aXZ']);E3.ps=mk(SVS,SFS,['aQ']);E3.pp=mk(PVS,PFS,['aP','aC','aK'])}catch(e){console.warn(e);return false}
  const N=110,L=90,w=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x0=-L+i/N*2*L,x1=-L+(i+1)/N*2*L,z0=-L+j/N*2*L,z1=-L+(j+1)/N*2*L;w.push(x0,z0,x1,z0,x1,z1,x0,z0,x1,z1,x0,z1)}
  E3.wb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.wb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(w),gl.STATIC_DRAW);E3.wn=w.length/2;
  E3.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
- E3.dyn={capy:upload(buildCritter('capy')),boat:upload(buildBoat()),cloud:upload(buildCloud()),ff:upload(buildDot(hex3('#fff59d')))};for(const k of['cat','frog','bear','duck'])E3.dyn[k]=upload(buildCritter(k));
+ E3.dyn={capy:upload(buildCritter('capy')),boat:upload(buildBoat()),cloud:upload(buildCloud()),ff:upload(buildDot(hex3('#fff59d')))};for(const k of['crab','penguin','squirrel','rabbit'])E3.dyn[k]=upload(buildAmbient(k));{const g=Geo();tube(g,ID,[[.1,.3,.06],[.16,.62,.3],[.2,.86,.6]],[.014,.011,.008],WD.m,0,6);tube(g,ID,[[.2,.86,.6],[.21,.2,1.0],[.22,-.32,1.15]],.003,[.95,.95,.92],0,3);ell(g,ID,.22,-.3,1.15,.03,.035,.03,hex3('#ff5a4a'));ell(g,ID,.22,-.27,1.15,.03,.012,.03,[1,1,1]);E3.dyn.rrod=upload(g)}
+ for(const k of['cat','frog','bear','duck'])E3.dyn[k]=upload(buildCritter(k));
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();E3.lost=true});cv.addEventListener('webglcontextrestored',()=>{E3.inited=false;E3.lost=false});
  controls(cv);initFishMeshes();E3.ok=true;return true}
 function upload(g){const gl=E3.gl,m={b:[]};let P=g.p,N=g.n,C=g.c,W=g.w,I=g.i;const nv=P.length/3;
@@ -2397,7 +2511,7 @@ function upload(g){const gl=E3.gl,m={b:[]};let P=g.p,N=g.n,C=g.c,W=g.w,I=g.i;con
  for(const [arr,sz] of [[P,3],[N,3],[C,3],[W,1]]){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);m.b.push([b,sz])}
  if(I.length){m.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);const big=nv>=65536;gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);m.it=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;m.n=I.length}else m.n=P.length/3;return m}
 function free(m){if(!m)return;for(const [b] of m.b)E3.gl.deleteBuffer(b);if(m.ib)E3.gl.deleteBuffer(m.ib)}
-function drawMesh(m,M){const gl=E3.gl;m.b.forEach(([b,sz],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sz,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(E3.pm.u.uM,false,M);if(m.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,m.it,0)}else gl.drawArrays(gl.TRIANGLES,0,m.n)}
+function drawMesh(m,M){if(!m)return;const gl=E3.gl;m.b.forEach(([b,sz],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,sz,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv((E3.cu||E3.pm.u).uM,false,M);if(m.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,m.it,0)}else gl.drawArrays(gl.TRIANGLES,0,m.n)}
 const TOD={day:{top:'#5bb8f5',hor:'#d4f1f9',sun:[1,.96,.88],L:[.45,.8,.35],as:[.58,.64,.74],ag:[.38,.35,.3],deep:'#2a86c9',shal:'#5fe3dd',sunP:[.55,.85],sunC:[1,.95,.75],night:0},
  dusk:{top:'#5866c4',hor:'#ffb27a',sun:[1,.72,.48],L:[-.15,.32,.94],as:[.55,.48,.62],ag:[.32,.24,.22],deep:'#3a5fa8',shal:'#e8a98f',sunP:[-.05,.12],sunC:[1,.62,.35],night:0},
  night:{top:'#0a1640',hor:'#2f4b80',sun:[.55,.6,.85],L:[-.07,.3,.95],as:[.38,.42,.62],ag:[.22,.19,.26],deep:'#0f2a52',shal:'#2b6d84',sunP:[.6,.8],sunC:[.75,.8,.95],night:1}};
@@ -2410,27 +2524,36 @@ function presets(){calcR();const hw=COLS/2,hh=curR/2,b=E3.bench||{x:-hw+2.3,z:hh
 function camTo(name,instant){const P=presets()[name]||presets().all;E3.preset=name;E3.auto=name==='orbit';if(name==='orbit')Object.assign(E3.tgt,presets().all);else Object.assign(E3.tgt,P);if(instant)Object.assign(E3.cam,E3.tgt);
  document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cam===name))}
 function controls(cv){const pts=new Map();let st0=null,pinch0=0,moved=0;
- cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){st0={x:e.clientX,y:e.clientY,t:performance.now()};moved=0;if(edActive()&&E3.where==='home'){const k=pickKey(e.clientX,e.clientY);clearTimeout(ED.lp);if(k)ED.lp=setTimeout(()=>{if(moved<10&&pts.size===1)edStart(k,e.clientX,e.clientY)},380)}}else{clearTimeout(ED.lp)}if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}E3.auto=false;E3.touched=performance.now()});
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){st0={x:e.clientX,y:e.clientY,t:performance.now()};moved=0;if(edActive()&&E3.where==='home'){const k=pickKey(e.clientX,e.clientY);clearTimeout(ED.lp);if(k)ED.lp=setTimeout(()=>{if(moved<10&&pts.size===1)edStart(k,e.clientX,e.clientY)},380)}if(E3.where==='room'&&RM.edit){const it=roomPick(e.clientX,e.clientY);clearTimeout(ED.lp);if(it)ED.lp=setTimeout(()=>{if(moved<10&&pts.size===1)roomStart(it,e.clientX,e.clientY)},380)}}else{clearTimeout(ED.lp)}if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}E3.auto=false;E3.touched=performance.now()});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
-  if(ED.drag){edMove(e.clientX,e.clientY);return}if(moved>10)clearTimeout(ED.lp);
+  if(ED.drag){edMove(e.clientX,e.clientY);return}if(RD.drag){roomMove(e.clientX,e.clientY);return}if(moved>10)clearTimeout(ED.lp);
   if(pts.size===1){E3.tgt.yaw-=dx*.007;E3.tgt.pitch=Math.max(.03,Math.min(1.45,E3.tgt.pitch+dy*.005))}else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0){E3.tgt.dist=Math.max(2.2,Math.min(60,E3.tgt.dist*pinch0/d))}pinch0=d}E3.touched=performance.now()});
- const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);pinch0=0;clearTimeout(ED.lp);if(ED.drag){edDrop(e.clientX,e.clientY);if(!pts.size)st0=null;return}if(st0&&pts.size===0&&moved<8&&performance.now()-st0.t<400){if(edActive()&&E3.where==='home')edTap(e.clientX,e.clientY);else pickAt(e.clientX,e.clientY)}if(!pts.size)st0=null};
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);pinch0=0;clearTimeout(ED.lp);if(ED.drag){edDrop(e.clientX,e.clientY);if(!pts.size)st0=null;return}if(RD.drag){roomDrop(e.clientX,e.clientY);if(!pts.size)st0=null;return}if(st0&&pts.size===0&&moved<8&&performance.now()-st0.t<400){if(E3.where==='room')roomTap3(e.clientX,e.clientY);else if(edActive()&&E3.where==='home')edTap(e.clientX,e.clientY);else pickAt(e.clientX,e.clientY)}if(!pts.size)st0=null};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();E3.tgt.dist=Math.max(2.2,Math.min(60,E3.tgt.dist*(1+e.deltaY*.0012)))},{passive:false})}
 function eyeOf(c){return[c.tx+c.dist*Math.cos(c.pitch)*Math.sin(c.yaw),c.ty+c.dist*Math.sin(c.pitch),c.tz+c.dist*Math.cos(c.pitch)*Math.cos(c.yaw)]}
 function pickAt(cx,cy){if(!E3.VP)return;if(E3.where==='fish'){fishTap(cx,cy);return}const r=E3.cv.getBoundingClientRect(),x=(cx-r.left)/r.width*2-1,y=1-(cy-r.top)/r.height*2,I=M4.inv(E3.VP);if(!I)return;
  const a=M4.xf(I,[x,y,-1,1]),b=M4.xf(I,[x,y,1,1]),o=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],f=[b[0]/b[3],b[1]/b[3],b[2]/b[3]];let d=[f[0]-o[0],f[1]-o[1],f[2]-o[2]];const l=Math.hypot(...d);d=d.map(v=>v/l);
  let best=null,bt=1e9;const test=(s,payload)=>{const ox=o[0]-s.x,oy=o[1]-s.y,oz=o[2]-s.z,bq=ox*d[0]+oy*d[1]+oz*d[2],c=ox*ox+oy*oy+oz*oz-s.r*s.r,h=bq*bq-c;if(h<0)return;const t=-bq-Math.sqrt(h);if(t>0&&t<bt){bt=t;best=payload}};
- for(const s of E3.pick)test(s,s);for(const r of E3.res)test({x:r.x,y:.95,z:r.z,r:.45},{res:r.k});if(E3.capyPos)test({x:E3.capyPos[0],y:E3.capyPos[1]+.5,z:E3.capyPos[2],r:.5},{capy:1});
- if(!best)return;sfx('tap');if(best.id){if(E3.where==='relax'){const w=byId(best.id);if(w){rxSay(`<b class="en">${esc(w.w)}</b>　${esc(w.zh)}`);say(w.w)}}else wordSheet(best.id)}else if(best.res){if(E3.where!=='relax')resTalk(best.res)}else if(best.capy)capyTap();else if(best.home&&E3.where!=='relax')openRoom()}
-function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;const vis=E3.where==='relax'?!$('rx').hidden:E3.where==='fish'?!$('fx').hidden:(view==='home'&&!S.flat&&!document.hidden&&$('ov').hidden);if(!vis)return;
+ for(const s of E3.pick)test(s,s);for(const r of E3.res)test({x:r.x,y:.95,z:r.z,r:.45},{res:r.k});if(E3.capyPos)test({x:E3.capyPos[0],y:E3.capyPos[1]+.5,z:E3.capyPos[2],r:.5},{capy:1});if(E3.where==='home'){const dc=Math.floor(COLS/2)-1;test({x:dc+1-COLS/2+1.35,y:.25,z:curR/2+2.1,r:.75},{boat:1});for(const a of E3.amb||[])test({x:a.x,y:.75,z:a.z,r:.3},{amb:a})}
+ if(!best)return;sfx('tap');if(best.id){if(E3.where==='relax'){const w=byId(best.id);if(w){rxSay(`<b class="en">${esc(w.w)}</b>　${esc(w.zh)}`);say(w.w)}}else wordSheet(best.id)}else if(best.res){if(E3.where!=='relax')resTalk(best.res)}else if(best.capy)capyTap();else if(best.boat){if(E3.where!=='relax')seaMap()}else if(best.amb){const a=best.amb;say(a.w);toast(`${a.w}・${a.zh}`);a.jump=E3.time}else if(best.home&&E3.where!=='relax')openRoom()}
+function ortho(l,r,b,t,n,f){return new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1])}
+function shadowPass(center,rad,L,t,drawFn){const gl=E3.gl;if(!E3.pd||E3.noSh)return null;const N=1536;try{if(!E3.sfb){E3.stx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,E3.stx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  const rbf=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rbf);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,N,N);E3.sfb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,E3.sfb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,E3.stx,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rbf);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){E3.noSh=true;gl.bindFramebuffer(gl.FRAMEBUFFER,null);return null}}
+ const eye=[center[0]+L[0]*rad*2,center[1]+L[1]*rad*2,center[2]+L[2]*rad*2],V=M4.look(eye,center,Math.abs(L[1])>.97?[0,0,1]:[0,1,0]),LVP=M4.mul(ortho(-rad,rad,-rad,rad,.1,rad*4.5),V);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,E3.sfb);gl.viewport(0,0,N,N);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
+ gl.useProgram(E3.pd.p);E3.cu=E3.pd.u;gl.uniformMatrix4fv(E3.pd.u.uLVP,false,LVP);gl.uniform1f(E3.pd.u.uT,S.motion!==false?t:0);for(let i=4;i<8;i++)gl.disableVertexAttribArray(i);drawFn();E3.cu=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{LVP,N}}catch(e){console.warn(e);E3.noSh=true;E3.cu=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);return null}}
+function useShadow(u,sh){const gl=E3.gl;if(sh){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,E3.stx);gl.uniform1i(u.uSh,0);gl.uniformMatrix4fv(u.uLVP,false,sh.LVP);gl.uniform1f(u.uShT,1/sh.N);gl.uniform1f(u.uShOn,1)}else{gl.uniform1f(u.uShOn,0);gl.uniformMatrix4fv(u.uLVP,false,M4.model(0,0,0,0,1))}}
+function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;const vis=E3.where==='room'?!$('room').hidden:E3.where==='relax'?!$('rx').hidden:E3.where==='fish'?!$('fx').hidden:(view==='home'&&!S.flat&&!document.hidden&&$('ov').hidden);if(!vis)return;
  const gl=E3.gl,cv=E3.cv,dpr=Math.min(E3.dprCap||2,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);if(!W||!H){E3.raf=requestAnimationFrame(e3frame);return}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
- const t=now/1000,dt=Math.min(.1,E3.lastT?t-E3.lastT:.016);E3.lastT=t;E3.fa=(E3.fa||.016)*.96+dt*.04;if(E3.fa>.045&&(E3.dprCap||2)>1&&t-(E3.adj||0)>4){E3.dprCap=Math.max(1,(E3.dprCap||2)-.5);E3.adj=t}const mo=S.motion!==false;
- if(E3.dirty){free(E3.stat);E3.stat=upload(buildIslandGeo());E3.dirty=false;free(E3.edM);E3.edM=E3.edGeo?upload(E3.edGeo):null;if(!E3.sb)E3.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E3.spr),gl.STATIC_DRAW);E3.sn=E3.spr.length/8}
+ const t=now/1000,dt=Math.min(.1,E3.lastT?t-E3.lastT:.016);E3.lastT=t;E3.fa=(E3.fa||.016)*.96+dt*.04;if(E3.fa>.045&&(E3.dprCap||2)>1&&t-(E3.adj||0)>4){E3.dprCap=Math.max(1,(E3.dprCap||2)-.5);E3.adj=t}else if(E3.fa>.06&&(E3.dprCap||2)<=1&&t-(E3.adj||0)>4&&!E3.noSh&&!E3.shForce){E3.noSh=true;E3.adj=t}const mo=S.motion!==false;
+ if(E3.dirty&&E3.where!=='room'){free(E3.stat);E3.stat=upload(buildIslandGeo());E3.dirty=false;free(E3.edM);E3.edM=E3.edGeo?upload(E3.edGeo):null;if(!E3.sb)E3.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E3.spr),gl.STATIC_DRAW);E3.sn=E3.spr.length/8}
  if(E3.auto&&mo)E3.tgt.yaw+=dt*.12;if(E3.where==='relax'&&mo&&!E3.auto&&performance.now()-(E3.touched||0)>6000)E3.tgt.yaw+=Math.sin(t*.07)*dt*.02;
  const c=E3.cam,g=E3.tgt,k=1-Math.exp(-dt*3.2);let dy=g.yaw-c.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.yaw+=dy*k;for(const p of['pitch','dist','tx','ty','tz'])c[p]+=(g[p]-c[p])*k;
- const eye=eyeOf(c);if(E3.shk>.002){const a=E3.shk;eye[0]+=(Math.random()-.5)*a;eye[1]+=(Math.random()-.5)*a;eye[2]+=(Math.random()-.5)*a;E3.shk*=Math.exp(-dt*8)}const P=M4.per(.95,W/H,.1,260),V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),VP=M4.mul(P,V);E3.VP=VP;
+ const eye=eyeOf(c);if(E3.shk>.002){const a=E3.shk;eye[0]+=(Math.random()-.5)*a;eye[1]+=(Math.random()-.5)*a;eye[2]+=(Math.random()-.5)*a;E3.shk*=Math.exp(-dt*8)}const P=M4.per(.95,W/H,.1,260),V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),VP=M4.mul(P,V);E3.VP=VP;E3.time=t;
+ if(E3.where==='room'){g.yaw=Math.max(.15,Math.min(1.42,g.yaw));g.pitch=Math.max(.3,Math.min(1.1,g.pitch));g.dist=Math.max(2.5,Math.min(roomN()*2+4,g.dist));roomFrame(gl,W,H,VP,eye,t,dt,mo);E3.raf=requestAnimationFrame(e3frame);return}
  const T=TOD[curTod()],fog=hex3(T.hor),Ln=Math.hypot(...T.L),L=T.L.map(v=>v/Ln),fd=E3.where==='relax'?.011:.016;
+ calcR();const shR=Math.max(COLS,curR)/2+2.6,SHD=shadowPass([0,.6,.5],shR,L,t,()=>{drawMesh(E3.stat,M4.model(0,0,0,0,1));for(const r of E3.res||[])drawMesh(E3.dyn[r.k],M4.model(r.x,r.z>curR/2-.1?.28:.6,r.z,r.ry,1));for(const a of E3.amb||[])drawMesh(E3.dyn[a.k],M4.model(a.x,.6,a.z,a.ry,1))});
  gl.viewport(0,0,W,H);gl.clearColor(fog[0],fog[1],fog[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  /* sky */
  const hz=M4.xf(VP,[eye[0]+Math.sin(c.yaw)*-200,0,eye[2]+Math.cos(c.yaw)*-200,1]);let hzy=hz[3]>0?hz[1]/hz[3]:-1;hzy=Math.max(-1.5,Math.min(1.2,hzy));
@@ -2439,11 +2562,16 @@ function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;const vis=E3.where==='r
  for(let i=1;i<4;i++)gl.disableVertexAttribArray(i);gl.bindBuffer(gl.ARRAY_BUFFER,E3.qb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);
  /* meshes */
- gl.useProgram(E3.pm.p);const u=E3.pm.u;gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,mo?t:0);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uSun,T.sun);gl.uniform3fv(u.uAS,T.as);gl.uniform3fv(u.uAG,T.ag);gl.uniform3fv(u.uFog,fog);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,fd);gl.uniform1f(u.uNight,T.night);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,fog);gl.uniform1f(u.uA,1);
+ gl.useProgram(E3.pm.p);const u=E3.pm.u;gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,mo?t:0);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uSun,T.sun);gl.uniform3fv(u.uAS,T.as);gl.uniform3fv(u.uAG,T.ag);gl.uniform3fv(u.uFog,fog);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,fd);gl.uniform1f(u.uNight,T.night);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,fog);gl.uniform1f(u.uA,1);useShadow(u,SHD);
  drawMesh(E3.stat,M4.model(0,0,0,0,1));
  if(placing&&E3.where==='home')edDraw(t,u);
  calcR();const hw=COLS/2,hh=curR/2,b=E3.bench;
- for(const r of E3.res){if(ED.drag&&ED.drag.k===r.key&&ED.drag.p){r.x=r.tx=ED.drag.p[0];r.z=r.tz=ED.drag.p[1];r.next=t+3}else if(mo&&t>r.next){r.next=t+2+Math.random()*4;r.tx=r.hx+(Math.random()-.5)*1.4;r.tz=r.hz+(Math.random()-.5)*1.4}const ddx=r.tx-r.x,ddz=r.tz-r.z,dd=Math.hypot(ddx,ddz);let hop=0;if(dd>.02){const s=Math.min(dd,dt*.55);r.x+=ddx/dd*s;r.z+=ddz/dd*s;r.ry=Math.atan2(ddx,ddz);hop=Math.abs(Math.sin(t*9))*.06}drawMesh(E3.dyn[r.k],M4.model(r.x,.6+hop,r.z,r.ry,1))}
+ const hhR=curR/2;for(const r of E3.res){if(ED.drag&&ED.drag.k===r.key&&ED.drag.p){r.x=r.tx=ED.drag.p[0];r.z=r.tz=ED.drag.p[1];r.next=t+3;r.mode=null}
+ else if(r.mode){if(r.mode==='go'&&Math.hypot(r.tx-r.x,r.tz-r.z)<.04){r.mode='fishing';r.fishT=t}if(r.mode==='fishing'){r.ry=0;if(!r.got&&t-r.fishT>14&&Math.random()<.004)r.got=pickSpecies();if(t>r.until||placing){r.mode='back';r.tx=r.hx;r.tz=r.hz}}if(r.mode==='back'&&Math.hypot(r.tx-r.x,r.tz-r.z)<.04){r.mode=null;r.next=t+4}}
+ else if(mo&&t>r.next){r.next=t+2+Math.random()*4;if(!placing&&!E3.res.some(o=>o.mode)&&Math.random()<.18){const sp=fishSpot();r.mode='go';r.tx=sp.x+(r.k.length%2?-.3:.3);r.tz=hhR+2.05;r.until=t+28+Math.random()*25}else{r.tx=r.hx+(Math.random()-.5)*1.4;r.tz=r.hz+(Math.random()-.5)*1.4}}
+ const ddx=r.tx-r.x,ddz=r.tz-r.z,dd=Math.hypot(ddx,ddz);let hop=0;if(dd>.02){const s=Math.min(dd,dt*(r.mode?.8:.55));r.x+=ddx/dd*s;r.z+=ddz/dd*s;r.ry=Math.atan2(ddx,ddz);hop=Math.abs(Math.sin(t*9))*.06}
+ const yb=r.z>hhR-.1?.28:.6;drawMesh(E3.dyn[r.k],M4.model(r.x,yb+hop,r.z,r.ry,1));if(r.mode==='fishing'){const bob=Math.sin(t*2.2)*.02;drawMesh(E3.dyn.rrod,M4.model(r.x,yb+bob*.3,r.z,0,1))}}
+ for(const a of E3.amb||[]){if(mo&&t>a.next){a.next=t+1.5+Math.random()*3.5;a.tx=a.hx+(Math.random()-.5)*1.6;a.tz=a.hz+(Math.random()-.5)*1.6;if(!land(Math.floor(a.tz+hhR),Math.floor(a.tx+COLS/2))){a.tx=a.hx;a.tz=a.hz}}const ddx=a.tx-a.x,ddz=a.tz-a.z,dd=Math.hypot(ddx,ddz);let hop=0;if(dd>.02){const sp=a.k==='crab'?.35:a.k==='penguin'?.3:.6,s2=Math.min(dd,dt*sp);a.x+=ddx/dd*s2;a.z+=ddz/dd*s2;a.ry=a.k==='crab'?Math.atan2(ddx,ddz)+Math.PI/2:Math.atan2(ddx,ddz);hop=a.k==='squirrel'||a.k==='rabbit'?Math.abs(Math.sin(t*11))*.08:a.k==='penguin'?Math.abs(Math.sin(t*8))*.02:0}const jp=a.jump&&t-a.jump<.6?Math.sin((t-a.jump)/.6*Math.PI)*.25:0;drawMesh(E3.dyn[a.k],M4.model(a.x,.6+hop+jp,a.z,a.ry+(a.k==='penguin'&&dd>.02?Math.sin(t*8)*.15:0),1))}
  E3.time=t;if(b)capyFrame(t,dt,b,eye,mo);
  const dc=Math.floor(COLS/2)-1,dx=dc+1-hw;drawMesh(E3.dyn.boat,M4.model(dx+1.35,mo?Math.sin(t*1.3)*.06-.02:0,hh+2.1,.15+(mo?Math.sin(t*.9)*.06:0),1));
  for(let i=0;i<5;i++){const span=120,x=((i*37+(mo?t*(.35+i*.06):0))%span)-span/2,z=-hh-6+i*7;drawMesh(E3.dyn.cloud,M4.model(x,6.5+i%3*1.2,z,i,1.3+i%2*.5))}
@@ -2604,16 +2732,16 @@ function capyMenuSheet(){openSheet(`<div style="display:flex;gap:10px;align-item
 /* ================= 釣魚：邊釣魚邊背單字 ================= */
 const FISH=[['sardine','沙丁魚',1,'S','any','#9fb7c9',10],['clown','小丑魚',1,'S','day','#ff8a3d',15],['mackerel','鯖魚',1,'M','any','#6f9fbf',15],['horse','竹筴魚',1,'M','any','#a8c0cc',18],['goby','蝦虎魚',1,'S','any','#c9b48a',12],
  ['bream','嘉鱲（鯛魚）',2,'M','day','#ff7f7f',40],['flounder','比目魚',2,'M','any','#b59a7a',45],['puffer','河豚',2,'S','any','#e8d27a',50],['squid','烏賊',2,'M','night','#f2c9bd',45],['octopus','章魚',2,'M','any','#d9746b',55],
- ['seahorse','海馬',3,'S','day','#ffb347',120],['dorado','鬼頭刀',3,'L','day','#7fcf6a',140],['tuna','鮪魚',3,'XL','any','#4a6fa5',180],['sunfish','翻車魚',3,'XL','day','#a9b6c2',200],['lantern','燈籠魚',3,'S','night','#6fb0ff',150],['shark','小鯊魚',3,'L','any','#8a9aa8',200],['turtle','海龜',3,'L','day','#7fae6b',160],
- ['oarfish','皇帶魚',4,'XL','night','#e0e6ff',400],['whaleshark','鯨鯊',4,'XL','day','#5d7fa6',500],['yuzufish','柚子魚',4,'M','any','#ffc93a',600],
+ ['seahorse','海馬',3,'S','day','#ffb347',55],['dorado','鬼頭刀',3,'L','day','#7fcf6a',65],['tuna','鮪魚',3,'XL','any','#4a6fa5',80],['sunfish','翻車魚',3,'XL','day','#a9b6c2',90],['lantern','燈籠魚',3,'S','night','#6fb0ff',70],['shark','小鯊魚',3,'L','any','#8a9aa8',90],['turtle','海龜',3,'L','day','#7fae6b',70],
+ ['oarfish','皇帶魚',4,'XL','night','#e0e6ff',180],['whaleshark','鯨鯊',4,'XL','day','#5d7fa6',220],['yuzufish','柚子魚',4,'M','any','#ffc93a',270],
  ['anchovy','鯷魚',1,'S','any','#b8c9d6',8],['herring','鯡魚',1,'S','any','#9fb3c8',12],['damsel','雀鯛',1,'S','day','#5aa9ff',14],['cardinal','天竺鯛',1,'S','night','#ff9e8a',14],['mullet','烏魚',1,'M','any','#8d9aa6',20],['pomfret','鯧魚',1,'M','any','#c8d0d8',25],['crab','螃蟹',1,'S','any','#e5673f',20],
  ['rabbitfish','臭肚魚',2,'M','day','#c2b280',35],['grouper','石斑魚',2,'M','any','#a0785a',50],['snapper','紅笛鯛',2,'M','day','#ff6f61',45],['parrot','鸚哥魚',2,'M','day','#4dd0c8',55],['butterfly','蝴蝶魚',2,'S','day','#ffd84d',50],['angel','神仙魚',2,'S','day','#7ec8ff',55],['tang','藍倒吊',2,'S','day','#3d7dff',60],['eel','鰻魚',2,'M','night','#6b7a5a',60],['ray','魟魚',2,'M','any','#8fa3b0',65],['flying','飛魚',2,'M','day','#6aa8e0',50],['barracuda','梭魚',2,'L','any','#9aa8b0',70],['cuttle','花枝',2,'M','any','#c9a27e',45],['salmon','鮭魚',2,'L','any','#ff8f6b',70],['bonito','鰹魚',2,'M','any','#5e7fa8',45],['boxfish','箱魨',2,'S','day','#ffd23f',55],
- ['lion','獅子魚',3,'M','night','#e86a4a',130],['moray','裸胸鯙',3,'L','night','#b5a642',140],['swordfish','劍旗魚',3,'XL','day','#4f6f9a',250],['hammer','雙髻鯊',3,'XL','any','#8899a6',260],['nautilus','鸚鵡螺',3,'S','night','#f0d9b5',150],
- ['manta','鬼蝠魟',4,'XL','night','#3e4a63',450],['coelacanth','腔棘魚',4,'L','night','#4a5f7a',500],['moonfish','月光魚',4,'M','night','#cfe3ff',520],
+ ['lion','獅子魚',3,'M','night','#e86a4a',60],['moray','裸胸鯙',3,'L','night','#b5a642',65],['swordfish','劍旗魚',3,'XL','day','#4f6f9a',110],['hammer','雙髻鯊',3,'XL','any','#8899a6',115],['nautilus','鸚鵡螺',3,'S','night','#f0d9b5',70],
+ ['manta','鬼蝠魟',4,'XL','night','#3e4a63',200],['coelacanth','腔棘魚',4,'L','night','#4a5f7a',220],['moonfish','月光魚',4,'M','night','#cfe3ff',230],
  ['tilapia','吳郭魚',1,'M','any','#8fa38a',15],['milkfish','虱目魚',1,'M','day','#c0ccd6',18],['silverside','銀漢魚',1,'S','any','#d0dde6',10],['blenny','鳚魚',1,'S','day','#b9a37a',12],['scad','藍圓鰺',1,'M','any','#7f9fb8',16],
  ['trigger','炮彈魚',2,'M','day','#6c7bd1',55],['wrasse','隆頭魚',2,'M','day','#5fd08f',50],['amberjack','紅甘',2,'L','any','#d0a85a',65],['hairtail','白帶魚',2,'L','night','#e8eef4',60],['sole','鰨魚',2,'M','any','#a68b6a',45],['needle','水針魚',2,'M','day','#7fd0c0',45],
- ['napoleon','龍王鯛',3,'XL','day','#3fa7a0',260],['frogfish','躄魚',3,'S','any','#ff9f5a',140],['blueshark','大青鯊',3,'XL','any','#4a7fc0',240],['mandarin','花斑連鰭鰤',3,'S','night','#3fb0d0',150],['sailfish','雨傘旗魚',3,'XL','day','#3c6fb0',250],
- ['aurora','極光魚',4,'M','night','#9fffe0',540],['goldkoi','黃金錦鯉',4,'L','day','#ffcc33',560],['dragonfish','龍魚',4,'L','night','#d04a5a',580],['starfish','星空魟',4,'XL','night','#2c3a6e',600]];
+ ['napoleon','龍王鯛',3,'XL','day','#3fa7a0',115],['frogfish','躄魚',3,'S','any','#ff9f5a',65],['blueshark','大青鯊',3,'XL','any','#4a7fc0',110],['mandarin','花斑連鰭鰤',3,'S','night','#3fb0d0',70],['sailfish','雨傘旗魚',3,'XL','day','#3c6fb0',110],
+ ['aurora','極光魚',4,'M','night','#9fffe0',240],['goldkoi','黃金錦鯉',4,'L','day','#ffcc33',250],['dragonfish','龍魚',4,'L','night','#d04a5a',260],['starfish','星空魟',4,'XL','night','#2c3a6e',270]];
 const FSZ={S:[.32,8,25],M:[.5,25,60],L:[.72,60,150],XL:[1,150,400]},RARN=['','常見','少見','稀有','傳說'];
 const FI={phase:'off',bob:null,fishes:[],target:null,t0:0,nib:0,nextNib:0,biteEnd:0,q:null,catchAnim:null,splashes:[],foams:[],drops:[],rodB:0,rodV:0,bs:0,bv:0,hook:null};
 /* ================= 釣魚 v2：畫風、動畫、手感 ================= */
@@ -2750,12 +2878,13 @@ function fishTug(){const f=FI.target;if(!f||!FI.hook)return;const p=fishSpot();c
 function reelIn(){const f=FI.target;if(!f){caught();return}const p=fishSpot();FI.phase='reel';fishUI();fxTense(1);
  FI.catchAnim={t0:E3.time,x0:FI.hook.x,z0:FI.hook.z,x1:p.x+.15,z1:p.z+1.25,f:f.f,leap:null,held:null};sfx('reel');vib([20,30,20,30,20,30,20]);
  const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.target=null}
+function fishPay(f){const n=S.fday&&S.fday.d===today()?S.fday.n:0;return Math.max(1,Math.round(f[6]*(n<10?1:n<25?.5:.25)))}
 function caught(){fxTense(0);const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
- S.coins+=f[6];S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
+ S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};const pay=fishPay(f),cut=pay<f[6];S.coins+=pay;S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
  if(f[2]>=3)leaves(22);
  $('fxQ').hidden=false;$('fxQ').classList.add('catch');$('fxQ').innerHTML=`<div class="fq-c"><div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="color:var(--ink);text-shadow:none;margin:2px 0">釣到了${f[1]}！</h2>
  <div class="mut">${RARN[f[2]]}・${len} 公分${isNewDex?'・<b style="color:var(--orange)">圖鑑新增！</b>':rec?'・<b style="color:var(--orange)">最大紀錄！</b>':''}</div>
- <div class="rk" style="margin-top:10px"><div><b>+${f[6]}</b><span>葉子幣</span></div><div><b>${FI.q?FI.q.words.length:1}</b><span>複習了幾個字</span></div></div>
+ <div class="rk" style="margin-top:10px"><div><b>+${pay}</b><span>${cut?"今天釣很多了，魚價打折":"葉子幣"}</span></div><div><b>${FI.q?FI.q.words.length:1}</b><span>複習了幾個字</span></div></div>
  <div class="fq-w">${(FI.q?FI.q.words:[]).map(x=>`<span><b class="en">${esc(x.w.w)}</b> ${esc(x.w.zh)}${x.isNew?' <em>新單字</em>':''}</span>`).join('')}</div>
  <div class="center"><button class="btn" id="fqAgain">繼續釣</button><button class="btn w" id="fqDex">看圖鑑</button></div></div>`;
  $('fqAgain').onclick=()=>{$('fxQ').hidden=true;$('fxQ').classList.remove('catch');FI.catchAnim=null;FI.phase='ready';fishCam();fishUI()};$('fqDex').onclick=dexSheet;FI.phase='caught';fishUI();checkBadges()}
@@ -2835,7 +2964,114 @@ function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return
 function waterY(x,z,t){calcR();const hw=COLS/2+1.05,hh=curR/2+1.05,r=RAD+1.05;const qx=Math.abs(x)-hw+r,qz=Math.abs(z)-hh+r;const sd=Math.hypot(Math.max(qx,0),Math.max(qz,0))+Math.min(Math.max(qx,qz),0)-r;
  const k=Math.max(0,Math.min(1,(sd+.3)/2.8)),kk=k*k*(3-2*k);return(.07*Math.sin(x*.7+t*1.1)+.05*Math.sin(z*.9-t*1.4)+.035*Math.sin((x+z)*1.6+t*2.1)+.02*Math.sin((x-z)*2.7-t*2.6))*kk}
 function fishSpot(){calcR();const hw=COLS/2,hh=curR/2,dc=Math.floor(COLS/2)-1;return{x:dc+1-hw,z:hh+2.35,hh}}
-function pickSpecies(){const night=curTod()==='night';const boost=S.rod==='gold'?1.6:1;const w={1:55,2:28,3:13*boost,4:4*boost};const pool=FISH.filter(f=>f[4]==='any'||(f[4]==='night')===night);let tot=pool.reduce((a,f)=>a+w[f[2]],0),r=Math.random()*tot;for(const f of pool){r-=w[f[2]];if(r<=0)return f}return pool[0]}
+/* ================= 外島特產模型 ================= */
+Object.assign(DECO,{
+ pine(g,tf){cyl(g,tf,0,0,0,.07,.06,.22,WD.d,0,10);const G=HX('#3f7f62'),G2=HX('#356f55'),W=HX('#f4f9fc');for(const [y,r,h] of [[.18,.42,.4],[.42,.33,.36],[.64,.24,.32],[.84,.15,.26]]){lathe(g,tf,0,y,0,[[r,0],[r*.9,.04],[r*.45,h*.55],[0,h]],G,.3,16);lathe(g,tf,0,y+h*.42,0,[[r*.55,0],[r*.5,.03],[r*.2,h*.36],[0,h*.58]],W,.3,16);for(let i=0;i<8;i++){const a=i/8*Math.PI*2+y;ell(g,tf,Math.cos(a)*r*.88,y+.03,Math.sin(a)*r*.88,.05,.025,.04,W,.3,5,8)}}ell(g,tf,0,1.12,0,.05,.05,.05,W)},
+ surfboard(g,tf){ell(g,tf,0,0,0,.4,.07,.34,HX('#f3dfae'),0,6,14);const B=[[HX('#5ec2e8'),HX('#ffffff'),HX('#ff8a65')],[HX('#ffd04d'),HX('#ff6f91'),HX('#ffffff')]];
+  [[-.12,.08,-.25,B[0]],[.16,-.05,.22,B[1]]].forEach(([x,z,tilt,c])=>{const f=sub(tf,x,.45,z,tilt*2,0,tilt);rb(g,f,0,0,0,.2,.9,.045,c[0],0,.5,8,16);rb(g,f,0,0,.024,.04,.86,.004,c[1],0,.5,4,8);rb(g,f,0,.2,.024,.2,.03,.004,c[2],0,.5,4,8);ell(g,f,0,-.3,-.04,.012,.06,.04,c[1],0,6,8)});
+  for(const [x,z,c] of [[.28,-.18,HX('#ffb3c7')],[-.3,.2,WHT]])ell(g,tf,x,.02,z,.04,.02,.035,c,0,6,8);tuft(g,tf,-.32,-.2)},
+ sandcastle(g,tf){const SA=HX('#f2d89c'),SD=HX('#e3c27e');ell(g,tf,0,0,0,.46,.08,.4,SA,0,8,16);rb(g,tf,0,.14,.0,.5,.2,.34,SA,0,.4);
+  for(const [x,z,h,r] of [[0,-.05,.5,.12],[-.24,.1,.32,.08],[.24,.1,.32,.08]]){lathe(g,tf,x,.04,z,[[r*1.15,0],[r,h*.85],[r*1.12,h*.9],[r*1.12,h],[0,h]],SA,0,14);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;rb(g,tf,x+Math.cos(a)*r*.95,.04+h+.02,z+Math.sin(a)*r*.95,.04,.05,.04,SD,0,.4,4,8)}rb(g,tf,x,.04+h*.5,z+r*1.02,.04,.07,.01,HX('#8a6a42'),0,.4,4,8)}
+  tube(g,tf,[[0,.55,-.05],[0,.78,-.05]],.006,WD.d,0,4);flatTri(g,tf([0,.78,-.05]),tf([0,.7,-.05]),tf([.12,.74,-.05]),HX('#ff6f61'),.6,tf([0,.74,-.2]));
+  rb(g,tf,-.08,.12,.17,.12,.12,.01,HX('#8a6a42'),0,.4,4,8);lathe(g,tf,.33,0,.24,[[.06,0],[.075,.11],[.08,.12],[0,.12]],HX('#5ec2e8'),0,12);tube(g,tf,arcPts(6,t=>[.33+Math.cos(t*Math.PI)*.075,.12+Math.sin(t*Math.PI)*.07,.24]),.005,HX('#ffd04d'),0,4);
+  rb(g,sub(tf,-.34,.03,.26,.6,0,.3),0,0,0,.05,.012,.12,HX('#ff8a65'),0,.4,4,8);for(const [x,z,c] of [[.36,-.2,HX('#ffb3c7')],[-.4,-.12,WHT]])ell(g,tf,x,.02,z,.035,.02,.03,c,0,6,8)},
+ tiki(g,tf){const TH=HX('#d9b46a'),TH2=HX('#c49a4f'),BM=HX('#c9a25e');rb(g,tf,0,.25,.12,.86,.5,.26,WD.m,0,.25);for(let i=0;i<5;i++)tube(g,tf,[[-.36+i*.18,.02,.26],[-.36+i*.18,.48,.26]],.035,BM,0,8);rb(g,tf,0,.52,.12,.94,.05,.32,WD.l,0,.3);
+  for(const [x,z] of [[-.42,-.18],[.42,-.18],[-.42,.28],[.42,.28]]){tube(g,tf,[[x,0,z],[x,1.0,z]],.035,BM,0,8);for(const y of [.3,.6,.85])lathe(g,tf,x,y,z,[[.04,0],[.04,.02],[0,.02]],TH2,0,8)}
+  lathe(g,tf,0,.98,.05,[[.72,0],[.6,.1],[.3,.32],[0,.46]],TH,.2,8,1,.75);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;dia(g,tf,[Math.cos(a)*.68,.95,.05+Math.sin(a)*.5],a,-1.2,.16,.07,i%2?TH:TH2,.4)}
+  for(const [x,c] of [[-.25,HX('#ffcf6b')],[.0,HX('#ff8fab')],[.25,HX('#9be37a')]]){ell(g,tf,x,.6,.12,.06,.065,.06,HX('#8a5a34'),0,8,10);ell(g,tf,x,.66,.12,.045,.01,.045,WHT);tube(g,tf,[[x,.64,.12],[x+.03,.74,.1]],.006,c,0,4);ell(g,tf,x+.05,.66,.12,.025,.025,.006,HX('#ffd04d'))}
+  for(const x of [-.25,.25]){cyl(g,tf,x,0,.52,.02,.02,.3,WD.d,0,6);lathe(g,tf,x,.3,.52,[[.1,0],[.1,.04],[0,.04]],HX('#ff8a65'),0,12)}},
+ kaki(g,tf){tube(g,tf,[[0,0,0],[.03,.3,0],[-.02,.55,.02]],[.08,.065,.05],WD.d,0,10);tube(g,tf,[[0,.42,0],[.25,.62,.05]],.03,WD.d,.2,6);tube(g,tf,[[0,.45,0],[-.24,.65,-.05]],.03,WD.d,.2,6);
+  for(const [x,y,z,r,c] of [[0,.82,0,.32,HX('#d9a23a')],[-.26,.72,.06,.22,HX('#c98a2e')],[.27,.74,-.04,.22,HX('#e3b54a')],[.04,1.02,.04,.22,HX('#cf9a35')],[.0,.74,-.25,.2,HX('#b9822c')]])ell(g,tf,x,y,z,r,r*.82,r,c,.8,9,14);
+  for(let i=0;i<11;i++){const a=i*2.2,r=.28+(i%3)*.04,y=.6+(i%4)*.12;const px=Math.cos(a)*r,pz=Math.sin(a)*r;ell(g,tf,px,y,pz,.055,.048,.055,HX('#ff7a1f'),.8,8,10);ell(g,tf,px,y+.045,pz,.03,.008,.03,HX('#4e8a34'),.8,5,8)}
+  for(let i=0;i<8;i++){const a=i*.8,r=.2+(i%3)*.12;dia(g,tf,[Math.cos(a)*r,.006,Math.sin(a)*r],a,0,.09,.05,[HX('#e8742f'),HX('#d9a23a')][i%2])}ell(g,tf,.32,.04,.2,.05,.042,.05,HX('#ff7a1f'))},
+ cartaut(g,tf){rb(g,tf,0,.32,0,.7,.22,.42,WD.l,0,.3);rb(g,tf,0,.43,0,.74,.04,.46,WD.m,0,.3);for(let i=0;i<3;i++)rb(g,tf,0,.25+i*.07,.215,.7,.015,.008,WD.m,0,.4,4,8);
+  for(const s of [-1,1]){tube(g,tf,arcPts(18,t=>[s*.3,.18+Math.cos(t*Math.PI*2)*.17,.23*s*0+Math.sin(t*Math.PI*2)*.17]).map(p=>[p[0],p[1],p[2]]),.022,WD.d,0,6);for(let k=0;k<4;k++){const a=k/4*Math.PI;tube(g,tf,[[s*.3,.18+Math.cos(a)*.16,Math.sin(a)*.16],[s*.3,.18-Math.cos(a)*.16,-Math.sin(a)*.16]],.01,WD.m,0,4)}ell(g,tf,s*.3,.18,0,.035,.035,.035,IRON)}
+  for(const s of [-1,1])tube(g,tf,[[s*.18,.36,-.2],[s*.2,.42,-.55]],.018,WD.m,0,6);tube(g,tf,[[-.2,.42,-.55],[.2,.42,-.55]],.018,WD.m,0,6);
+  const O=HX('#ff8a2a');for(const [x,z,s] of [[-.17,-.06,1],[.13,.05,.9],[0,.0,.75],[-.05,.12,.6]]){for(let i=0;i<6;i++){const a=i/6*Math.PI*2;ell(g,tf,x+Math.cos(a)*.05*s,.53+.03*s+(s<.8?.1:0),z+Math.sin(a)*.05*s,.075*s,.085*s,.06*s,O,0,8,10,-a)}cyl(g,tf,x,.6+.06*s+(s<.8?.1:0),z,.01,.008,.04,HX('#6b8e3a'),0,6)}
+  for(let i=0;i<3;i++){const f=sub(tf,.22,.52,-.1+i*.08,0,0,.5);ell(g,f,0,0,0,.035,.1,.035,YEL,0,8,10);for(const sd of [-1,1])ell(g,f,sd*.03,-.04,0,.025,.09,.015,HX('#9cc85a'),0,6,8,0,sd*.3)}},
+ maplelamp(g,tf){rb(g,tf,0,.04,0,.24,.08,.24,ST.m,0,.4);lathe(g,tf,0,.08,0,[[.05,0],[.04,.04],[.03,.8],[0,.8]],WD.d,0,10);tube(g,tf,[[0,.82,0],[0,.88,0],[.2,.9,0]],.016,WD.d,0,6);tube(g,tf,[[.2,.9,0],[.2,.82,0]],.004,IRON,0,4);
+  lathe(g,tf,.2,.54,0,[[.0,0],[.09,.03],[.12,.12],[.11,.22],[.06,.27],[0,.28]],HX('#ffb35c'),-1,14);for(const y of [.55,.81])lathe(g,tf,.2,y,0,[[.07,0],[.07,.02],[0,.02]],WD.d,0,10);
+  for(let k=0;k<6;k++){const a=k/6*Math.PI*2;tube(g,tf,arcPts(4,t=>[.2+Math.cos(a)*Math.sin(t*Math.PI)*.122,.555+t*.25,Math.sin(a)*Math.sin(t*Math.PI)*.122]),.003,HX('#c9692a'),0,3)}
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;dia(g,tf,[.2+Math.cos(a)*.05,.69,.12+Math.sin(a)*.02],Math.PI/2,a,.07,.035,HX('#e5472f'),-1)}
+  for(let i=0;i<7;i++){const a=i*.9,r=.12+(i%3)*.08;dia(g,tf,[Math.cos(a)*r,.01,Math.sin(a)*r],a,0,.08,.05,[HX('#e5472f'),HX('#f08a3c'),HX('#ffb64a')][i%3])}},
+ igloo(g,tf){const SN=HX('#f4f9fc'),SN2=HX('#dfeaf2');lathe(g,tf,0,0,0,arcPts(10,t=>[Math.cos(t*Math.PI/2)*.48+.0001,Math.sin(t*Math.PI/2)*.46]),SN,0,24);
+  for(let k=1;k<5;k++){const t=k/5,r=Math.cos(t*Math.PI/2)*.485,y=Math.sin(t*Math.PI/2)*.465;tube(g,tf,arcPts(24,u=>[Math.cos(u*Math.PI*2)*r,y,Math.sin(u*Math.PI*2)*r]),.008,SN2,0,4)}
+  for(let k=0;k<5;k++)for(let i=0;i<(10-k*2);i++){const a=(i+(k%2)*.5)/(10-k*2)*Math.PI*2,t0=k/5,t1=(k+1)/5;tube(g,tf,arcPts(3,u=>{const t=t0+(t1-t0)*u;return[Math.cos(a)*Math.cos(t*Math.PI/2)*.487,Math.sin(t*Math.PI/2)*.467,Math.sin(a)*Math.cos(t*Math.PI/2)*.487]}),.006,SN2,0,3)}
+  rb(g,tf,0,.12,.5,.36,.26,.32,SN,0,.55,8,14);for(const z of [.42,.52,.6])tube(g,tf,arcPts(10,u=>[Math.cos(u*Math.PI)*.18,.12+Math.sin(u*Math.PI)*.13,z]),.006,SN2,0,3);rb(g,tf,0,.1,.665,.2,.18,.01,HX('#3a4d63'),0,.6,6,10);
+  for(const [x,z,r] of [[-.45,.3,.12],[.5,-.2,.1],[.3,.5,.08]])ell(g,tf,x,.02,z,r,r*.5,r,SN,0,6,10);ell(g,tf,-.36,.06,.48,.05,.05,.05,SN);ell(g,tf,-.36,.14,.48,.035,.035,.035,SN)},
+ sled(g,tf){const R2=HX('#e5533f');for(const s of [-1,1])tube(g,tf,[[s*.18,.02,-.38],[s*.18,.0,.25],[s*.18,.05,.38],[s*.18,.17,.4],[s*.18,.2,.32]],.018,IRON2,0,6);
+  for(const s of [-1,1])for(const z of [-.28,.0,.24])tube(g,tf,[[s*.18,.01,z],[s*.18,.16,z]],.012,WD.d,0,4);for(let i=0;i<6;i++)rb(g,tf,0,.17,-.32+i*.12,.46,.025,.1,i%2?WD.l:HX('#d9a26a'),0,.4,4,8);
+  rb(g,tf,0,.2,-.05,.38,.05,.36,R2,0,.5);for(const z of [-.18,.08])rb(g,tf,0,.226,z,.38,.004,.03,WHT,0,.4,4,8);tube(g,tf,arcPts(8,t=>[-.18+t*.36,.2+Math.sin(t*Math.PI)*.05,.42+Math.sin(t*Math.PI)*.12]),.008,HX('#f0e2c4'),.3,4);
+  ell(g,tf,.32,.04,-.25,.1,.05,.08,WHT,0,6,10)},
+ icesculpt(g,tf){const IC=HX('#c9ecff'),IC2=HX('#a8dcf7');rb(g,tf,0,.08,0,.46,.16,.4,IC2,0,.3);rb(g,tf,0,.17,0,.5,.025,.44,WHT,0,.3);
+  ell(g,tf,0,.32,0,.16,.12,.2,IC,0,12,16);tube(g,tf,arcPts(10,t=>[0,.36+Math.sin(t*Math.PI*.95)*.3,.14+Math.sin(t*Math.PI*1.4)*.08-t*.02]),arcPts(10,t=>.045-t*.02).map(p=>p),IC,0,10);ell(g,tf,0,.67,.16,.045,.04,.06,IC,0,8,10);cyl(g,sub(tf,0,.66,.22,0,Math.PI/2),0,0,0,.018,0,.06,HX('#ffd27a'),0,8);
+  for(const s of [-1,1]){const f=sub(tf,s*.13,.42,-.04,0,0,s*1.05);ell(g,f,0,0,0,.035,.1,.19,IC2,0,8,12);for(let k=0;k<3;k++)ell(g,f,0,.05-k*.035,-.14,.025,.035,.06,IC,0,6,8)}
+  ell(g,tf,0,.36,-.2,.06,.08,.05,IC2,0,6,8,0,.6);for(let i=0;i<6;i++){const a=i*1.1;ell(g,tf,Math.cos(a)*.24,.21+(i%3)*.15,Math.sin(a)*.2,.012,.012,.012,WHT,-1,4,6)}}
+});
+SHOP.push(['surfboard','衝浪板',90,'isle',null,'sum'],['sandcastle','大沙堡',130,'isle',null,'sum'],['tiki','椰子吧台',240,'isle',null,'sum'],
+ ['kaki','柿子樹',110,'isle',null,'aut'],['cartaut','豐收推車',170,'isle',null,'aut'],['maplelamp','楓葉燈籠',90,'isle',null,'aut'],
+ ['igloo','雪屋',250,'isle',null,'win'],['sled','雪橇',100,'isle',null,'win'],['icesculpt','冰雕天鵝',180,'isle',null,'win']);
+SCAT.push(['isle','島嶼特產']);
+const SYMALT={surfboard:'chair',sandcastle:'tent',tiki:'stall',kaki:'maple',cartaut:'stall',maplelamp:'lamp',igloo:'snowman',sled:'bench',icesculpt:'statue'};
+function symOf(k){return SYMALT[k]||k}
+
+/* ================= 外島限定魚 ================= */
+const FISLE={};
+for(const [isle,arr] of [['sum',[['tropicana','熱帶神仙魚',1,'S','day','#ffd23f',20],['coralgrouper','東星斑',2,'L','day','#e0453a',60],['bigeye','大眼鯛',2,'M','night','#ff6f5e',55],['sunsetfish','夕陽魚',3,'L','any','#ff9a3c',120],['goldmarlin','黃金旗魚',4,'XL','day','#f2c230',260]]],
+ ['aut',[['saury','秋刀魚',1,'M','any','#9fb4c8',18],['ayu','香魚',2,'M','day','#c8c070',55],['maplefish','楓葉魚',2,'S','any','#e8642f',60],['kakipuffer','柿子河豚',3,'M','any','#f29b38',125],['akoi','紅楓錦鯉',4,'L','any','#d9402f',260]]],
+ ['win',[['icefish','冰魚',1,'S','any','#dfeef7',20],['cod','鱈魚',2,'L','any','#a8a090',55],['char','北極紅點鮭',2,'M','any','#c86a5a',60],['snowfish','雪精靈魚',3,'S','night','#eaf6ff',130],['icewhale','冰晶小白鯨',4,'XL','any','#d7f0ff',270]]]])for(const f of arr){FISH.push(f);FISLE[f[0]]=isle}
+Object.assign(FSHAPE,{tropicana:['fish',{H:22,crest:1,bands:1}],coralgrouper:['fish',{H:18,spots:'d'}],bigeye:['fish',{H:18,eye:8}],sunsetfish:['fish',{H:20,wavy:1,crest:1}],goldmarlin:['fish',{H:14,sword:1,crest:1,wing:1}],
+ saury:['fish',{H:8,x0:6,x1:104,line:1}],ayu:['fish',{H:13,line:1}],maplefish:['fish',{H:20,crest:1,dots:1}],kakipuffer:['puffer'],akoi:['fish',{H:19,dots:1,crest:1}],
+ icefish:['fish',{H:9,x0:8,x1:100,line:1}],cod:['fish',{H:16,spots:'d'}],char:['fish',{H:14,dots:1}],snowfish:['fish',{H:16,lure:1,wavy:1}],icewhale:['shark']});
+for(const [isle,nm] of [['sum','夏日島'],['aut','秋楓島'],['win','冬雪島']])BADGES.push(['fx'+isle,`${nm}釣魚大師`,`釣齊${nm}的 5 種限定魚`,()=>Object.keys(FISLE).filter(k=>FISLE[k]===isle).every(k=>S.dex&&S.dex[k]),200]);
+
+/* ================= 外島的小動物（點牠會教你單字） ================= */
+function buildAmbient(k){const g=Geo(),tf=ID;disc(g,0,.004,0,.16,.14,[.42,.47,.4]);
+ if(k==='crab'){const C=HX('#ef5a45');ell(g,tf,0,.07,0,.12,.06,.09,C,0,10,14);for(const s of [-1,1]){for(let i=0;i<3;i++)tube(g,tf,[[s*.08,.06,-.04+i*.04],[s*.17,.08,-.05+i*.05],[s*.2,0,-.06+i*.06]],.012,C,0,4);tube(g,tf,[[s*.07,.08,.07],[s*.12,.1,.14]],.016,C,0,5);ell(g,tf,s*.13,.11,.17,.04,.035,.035,C);tube(g,tf,[[s*.035,.11,.06],[s*.04,.17,.07]],.008,C,0,4);ell(g,tf,s*.04,.18,.07,.022,.022,.022,WHT);ell(g,tf,s*.04,.185,.085,.011,.011,.011,COL.black)}}
+ if(k==='penguin'){ell(g,tf,0,.2,0,.12,.17,.11,HX('#2f3a4a'),0,10,14);ell(g,tf,0,.19,.05,.085,.14,.07,WHT,0,10,14);ell(g,tf,0,.38,0,.085,.08,.08,HX('#2f3a4a'),0,10,14);for(const s of [-1,1]){ell(g,tf,s*.035,.4,.065,.016,.018,.01,WHT);ell(g,tf,s*.035,.4,.074,.008,.009,.005,COL.black);ell(g,tf,s*.12,.2,0,.025,.09,.05,HX('#2f3a4a'),0,6,8,0,s*.3);ell(g,tf,s*.045,.02,.04,.04,.015,.05,HX('#ffa94d'))}cyl(g,sub(tf,0,.37,.07,0,Math.PI/2),0,0,0,.022,0,.05,HX('#ffa94d'),0,8);ell(g,tf,0,.31,.07,.06,.012,.02,HX('#ffd04d'))}
+ if(k==='squirrel'){const B=HX('#c0773e'),B2=HX('#f0d2a8');ell(g,tf,0,.12,0,.08,.1,.07,B,0,10,12);ell(g,tf,0,.11,.04,.05,.07,.04,B2,0,8,10);ell(g,tf,0,.25,.03,.07,.065,.065,B,0,10,12);for(const s of [-1,1]){ell(g,tf,s*.04,.32,.01,.018,.03,.012,B,0,6,8);ell(g,tf,s*.03,.27,.085,.012,.013,.008,COL.black)}ell(g,tf,0,.24,.09,.025,.02,.02,B2);tube(g,tf,arcPts(10,t=>[0,.06+Math.sin(t*Math.PI*.9)*.32,-.08-Math.sin(t*Math.PI)*.12+t*.04]),arcPts(10,t=>.045+Math.sin(t*Math.PI)*.03),B,.3,8);ell(g,tf,.03,.16,.08,.025,.03,.025,HX('#8a5a34'))}
+ if(k==='rabbit'){ell(g,tf,0,.12,0,.1,.1,.12,WHT,0,10,14);ell(g,tf,0,.24,.07,.075,.07,.07,WHT,0,10,14);for(const s of [-1,1]){ell(g,tf,s*.03,.36,.05,.022,.075,.015,WHT,0,6,8,0,s*.15);ell(g,tf,s*.03,.36,.058,.012,.06,.006,HX('#ffb3c7'),0,6,8,0,s*.15);ell(g,tf,s*.035,.26,.13,.012,.013,.008,COL.black)}ell(g,tf,0,.23,.14,.012,.01,.008,HX('#ff9eb8'));ell(g,tf,0,.12,-.12,.035,.035,.035,WHT)}
+ return g}
+const AMB={main:[['rabbit','rabbit','兔子']],sum:[['crab','crab','螃蟹'],['crab','crab','螃蟹']],aut:[['squirrel','squirrel','松鼠'],['squirrel','squirrel','松鼠']],win:[['penguin','penguin','企鵝'],['penguin','penguin','企鵝']]};
+
+/* ================= 島民：好感度、聊天、委託、釣魚 ================= */
+const RPERS={cat:['喵','麻糬','溫柔又愛撒嬌'],frog:['呱','呱呱','急性子、最愛下雨天'],bear:['嗯～','可可','慢吞吞、很愛吃'],duck:['嘎','嘎嘎','愛漂亮、喜歡唱歌']};
+const RGIFT={cat:[['cherry',3],['statue',5]],frog:[['pond',3],['umbrella',5]],bear:[['campfire',3],['table',5]],duck:[['umbrella',3],['arch',5]]};
+function frOf(k){S.fr=S.fr||{};return S.fr[k]=S.fr[k]||{p:0,d:'',c:0}}
+const hearts=p=>Math.min(5,Math.floor(p/10));
+function chatLine(k){const [sfx2]=RPERS[k],h=new Date().getHours(),m=new Date().getMonth()+1,L=learned(),isle=isl().at,nt=newToday(),st=S.streak||0,w=L.length?L[rnd(L.length)]:null;
+ const P=[];
+ P.push(h<11?'早安！今天也要一起加油':h<17?'午安～下午最容易想睡覺了':h<21?'傍晚的海好漂亮':'這麼晚了還在讀書，好認真');
+ if(nt>=S.goal)P.push(`你今天已經學了 ${nt} 個新字了，好厲害`);else if(nt>0)P.push(`今天學了 ${nt} 個字，再 ${S.goal-nt} 個就達標了`);else P.push('今天還沒學新字喔，我陪你一起');
+ if(st>=3)P.push(`連續 ${st} 天了耶！我都有在數喔`);
+ if(w)P.push(`我最近一直在想「${w.w}」這個字，意思是「${w.zh}」對吧？`),P.push(`考考你：「${w.zh}」的英文是什麼？……答案是 ${w.w}！`);
+ P.push(m>=3&&m<=5?'春天到了，花都開了':m<=8&&m>=6?'好熱喔，好想去夏日島玩水':m>=9&&m<=11?'秋天的風涼涼的，最適合背單字':'冬天好冷，要穿暖一點');
+ if(isle!=='main')P.push(`這裡是${isleOf(isle)[1]}，好新鮮！`);
+ if(S.dex&&Object.keys(S.dex).length)P.push(`你的圖鑑已經有 ${Object.keys(S.dex).length} 種魚了！`);
+ P.push({cat:'我剛剛在長椅上睡了一個好覺',frog:'下雨天最棒了，你不覺得嗎',bear:'肚子有點餓……你有帶蜂蜜嗎',duck:'我新學了一首歌，等一下唱給你聽'}[k]);
+ return P[rnd(P.length)]+' '+sfx2+'～'}
+const RTASK=[['new',[5,8,10],'學會 {n} 個新單字'],['water',[10,15,20],'複習 {n} 個單字'],['fish',[2,3,5],'釣到 {n} 條魚'],['ok',[15,20,30],'答對 {n} 題']];
+function resTask(k){const f=frOf(k);if(!f.t||f.t.d!==today()){const [type,ns,txt]=RTASK[(hash(k+today())%RTASK.length)],n=ns[hash(today()+k)%3];f.t={d:today(),type,n,txt:txt.replace('{n}',n),p:0,done:false}}return f.t}
+function resTrack(type,n){if(!S.fr)return;for(const k in S.fr){const t=S.fr[k].t;if(t&&t.d===today()&&!t.done&&t.type===type)t.p=Math.min(t.n,t.p+n)}}
+function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k),f=frOf(k),t=resTask(k),L=learned(),cnt=S.rq[today()]||0,R0=E3.res&&E3.res.find(x=>x.k===k);
+ const first=f.d!==today();if(first){f.d=today();f.c=0;f.p+=2;save()}
+ const hv=hearts(f.p),img=THUMB[k]||thumb(k);
+ const head=()=>`<div style="display:flex;gap:12px;align-items:center">${img?`<img src="${img}" width="84" height="84" alt="" style="border-radius:20px;background:var(--panel2)">`:`<svg width="70" height="84" viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg>`}<div style="flex:1"><b style="font-size:18px">${r[2]}</b> <span class="mut">${RPERS[k][2]}</span><div style="color:#ff6f91;font-size:16px;letter-spacing:2px">${'♥'.repeat(hv)}<span style="opacity:.25">${'♥'.repeat(5-hv)}</span></div></div></div>`;
+ let line=R0&&R0.mode==='fishing'?(R0.got?`我剛剛釣到一條${R0.got[1]}！${f.fishGift===today()?'今天已經送過你了，下次再分你':'這條送你吧，換成葉子幣給你'}`:'噓……我在釣魚，魚快上鉤了')+' '+RPERS[k][0]+'～':first?chatLine(k):chatLine(k);
+ openSheet(`${head()}<div class="rbub" id="rLine">${esc(line)}</div>
+  <div class="rtask"><b>今天的委託</b><span>${t.txt}</span><div class="pbar"><i style="width:${t.p/t.n*100}%"></i></div><span class="mut">${t.done?'已經完成了，謝謝你！':t.p>=t.n?'完成了！點下面領獎勵':`${t.p}/${t.n}・完成可以拿 30 ${leafI}、好感度 +3`}</span></div>
+  <div class="ropts"><button class="btn s" id="rChat">聊聊天</button>${L.length>=4?`<button class="btn s w" id="rq">考我一題${cnt<5?`（+5）`:''}</button>`:''}${t.p>=t.n&&!t.done?`<button class="btn s y" id="rDone">領委託獎勵</button>`:''}</div><div id="rqa" style="margin-top:12px"></div>`);
+ if(R0&&R0.mode==='fishing'&&R0.got&&f.fishGift!==today()){f.fishGift=today();const v=Math.round(R0.got[6]*.5);S.coins+=v;save();setTimeout(()=>toast(`${r[2]}送你一條${R0.got[1]}，換成 ${v} 葉子幣`),400);R0.got=null}
+ $('rChat').onclick=()=>{sfx('tap');const ff=frOf(k);if(ff.c<3){ff.c++;ff.p++;save()}$('rLine').textContent=chatLine(k);$('rLine').classList.remove('pop');void $('rLine').offsetWidth;$('rLine').classList.add('pop');giftCheck(k)};
+ if($('rDone'))$('rDone').onclick=()=>{t.done=true;S.coins+=30;f.p+=3;save();sfx('coin');toast(`完成${r[2]}的委託！+30 葉子幣`);giftCheck(k);resTalk(k)};
+ if($('rq'))$('rq').onclick=()=>{const w=L[rnd(L.length)],opts=shuf([w].concat(distract(w,'zh')));$('rq').hidden=true;
+  $('rqa').innerHTML=`<div class="qt">「<span class="en">${esc(w.w)}</span>」是什麼意思？</div><div class="opts" style="margin-top:8px">${opts.map(o=>`<button class="opt" data-o="${esc(o.id)}">${esc(o.zh)}</button>`).join('')}</div><p id="rqr" style="font-weight:900"></p>`;
+  $('rqa').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{$('rqa').querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===w.id)x.classList.add('ok')});
+   const ok=b.dataset.o===w.id;if(!ok)b.classList.add('no');if(ok&&(S.rq[today()]||0)<5){S.rq[today()]=(S.rq[today()]||0)+1;S.coins+=5;frOf(k).p+=1}save();sfx(ok?'ok':'no');say(w.w);$('rqr').textContent=ok?`答對了！${RPERS[k][0]}～`:`是「${w.zh}」才對喔`;giftCheck(k)})};
+ giftCheck(k)}
+function giftCheck(k){const f=frOf(k),h=hearts(f.p);f.g=f.g||{};for(const [item,need] of RGIFT[k])if(h>=need&&!f.g[item]){f.g[item]=1;S.inv[item]=(S.inv[item]||0)+1;save();const r=RES.find(x=>x[1]===k);setTimeout(()=>toast(`${r[2]}跟你變成好朋友了，送你一個${itemName(item)}！放進背包了`),600);sfx('win')}}
+
+function pickSpecies(){const night=curTod()==='night';const boost=S.rod==='gold'?1.6:1;const w={1:55,2:28,3:13*boost,4:4*boost};const at=isl().at,pool=FISH.filter(f=>(f[4]==='any'||(f[4]==='night')===night)&&(!FISLE[f[0]]||FISLE[f[0]]===at)),W=f=>w[f[2]]*(FISLE[f[0]]?2.5:1);let tot=pool.reduce((a,f)=>a+W(f),0),r=Math.random()*tot;for(const f of pool){r-=W(f);if(r<=0)return f}return pool[0]}
 function newFish(sp){const p=fishSpot();const f=pickSpecies();return{f,x:p.x+(Math.random()-.5)*5,z:p.z+2.2+Math.random()*4.5,h:Math.random()*6.28,sp:.35+Math.random()*.2,mode:'wander',turnT:0}}
 function fishUI(){const P=FI.phase,b=$('fxBtn');const lbl={ready:'拋竿',cast:'…',wait:'等待中…',bite:'拉！',quiz:'',reel:'',caught:'',miss:'再拋一次'}[P]||'拋竿';b.textContent=lbl;b.disabled=P==='cast'||P==='quiz'||P==='reel'||P==='caught';b.classList.toggle('hot',P==='bite');b.style.visibility=(P==='quiz'||P==='reel'||P==='caught')?'hidden':'';
  $('fxN').textContent=`今天釣到 ${(S.fday&&S.fday.d===today()?S.fday.n:0)} 條`;$('fxCoin').innerHTML=leafI+`<span class="en">${S.coins}</span>`}
@@ -2875,8 +3111,8 @@ function fishAnswer(pick,ok,sec){const w=pick.w,t=now(),o=S.words[w.id]||{};S.da
   $('fqOk').onclick=()=>{$('fxQ').hidden=true;fishFlee();fishUI()}}
  save()}
 function dexSheet(){S.dex=S.dex||{};const got=FISH.filter(f=>S.dex[f[0]]).length;
- openSheet(`<h3>魚類圖鑑 <span class="mut">${got}/${FISH.length}</span></h3><div class="mut">有些魚只在白天或晚上出現。金釣竿可以讓稀有魚更常上鉤。</div>
- <div class="dex">${FISH.map(f=>{const d=S.dex[f[0]];return `<div class="dx ${d?'':'lock'}">${d?fishSvg(f,84):fishSvg(f,84,true)}<b>${d?f[1]:'？？？'}</b><small>${'★'.repeat(f[2])}・${f[4]==='night'?'晚上':f[4]==='day'?'白天':'全天'}</small><small>${d?`最大 ${d.max} 公分・${d.n} 條`:`${f[3]==='XL'?'超大':f[3]==='L'?'大':f[3]==='M'?'中':'小'}型魚影`}</small></div>`}).join('')}</div>
+ openSheet(`<h3>魚類圖鑑 <span class="mut">${got}/${FISH.length}</span></h3><div class="mut">有些魚只在白天或晚上出現，外島還有各自的限定魚。金釣竿可以讓稀有魚更常上鉤。</div>
+ <div class="dex">${FISH.map(f=>{const d=S.dex[f[0]];return `<div class="dx ${d?'':'lock'}">${d?fishSvg(f,84):fishSvg(f,84,true)}<b>${d?f[1]:'？？？'}</b><small>${'★'.repeat(f[2])}・${f[4]==='night'?'晚上':f[4]==='day'?'白天':'全天'}${FISLE[f[0]]?`・<b style="color:var(--orange)">${isleOf(FISLE[f[0]])[1]}限定</b>`:''}</small><small>${d?`最大 ${d.max} 公分・${d.n} 條`:`${f[3]==='XL'?'超大':f[3]==='L'?'大':f[3]==='M'?'中':'小'}型魚影`}</small></div>`}).join('')}</div>
  <div class="center" style="margin-top:12px"><button class="btn s" id="dxOk">關閉</button></div>`);$('dxOk').onclick=closeSheet}
 
 function fishTap(cx,cy){const r=E3.cv.getBoundingClientRect(),x=(cx-r.left)/r.width*2-1,y=1-(cy-r.top)/r.height*2,I=M4.inv(E3.VP);if(!I)return;const a=M4.xf(I,[x,y,-1,1]),b=M4.xf(I,[x,y,1,1]),o=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],f=[b[0]/b[3],b[1]/b[3],b[2]/b[3]],d=[f[0]-o[0],f[1]-o[1],f[2]-o[2]];
@@ -2910,7 +3146,7 @@ function seaMap(){const I=isl(),cur=I.at,cp=MAPPOS[cur];
   <g transform="translate(34 238)"><circle r="17" fill="#fff8e6" stroke="#c9a77a" stroke-width="2"/><path d="M0-14l4 14h-8z" fill="#e8553a"/><path d="M0 14l4-14h-8z" fill="#8aa0ad"/><text y="-19" text-anchor="middle" font-size="9" font-weight="800" fill="#6b4f3a">N</text></g></svg>`);
  $('sh').querySelectorAll('[data-go]').forEach(g=>g.onclick=()=>{const k=g.dataset.go;if(k===cur)return toast('你已經在這座島上了');if(!isleOpen(k)){sfx('no');return toast(`主島到第 ${isleOf(k)[2]} 級才能去${isleOf(k)[1]}`)}sfx('tap');closeSheet();voyage(k)})}
 function crew(){const L=[{nm:'柚柚',a:`<svg x="-21" y="-38" width="42" height="40" viewBox="0 0 120 112">${capyInner()}</svg>`}];S.unl=S.unl||{};
- for(const [,k,nm] of RES)if(S.unl[k]||allTiles().some(v=>v.k===k))L.push({nm,a:`<use href="#s-${k}" x="-17" y="-38" width="34" height="41"/>`});return L}
+ for(const [,k,nm] of RES)if(S.unl[k]||allTiles().some(v=>v.k===k))L.push({nm,a:`<use href="#s-${symOf(k)}" x="-17" y="-38" width="34" height="41"/>`});return L}
 const VOY_SKY={day:{sky:['#79c9ff','#d6f1ff'],sea:['#5cc3e6','#2c86bd'],wv:'#a6e9f7',lt:'#fff6b0',txt:'陽光很好'},dawn:{sky:['#ffb59e','#ffe8bf'],sea:['#77b9d6','#3c7fb0'],wv:'#c8e6f0',lt:'#fff0c2',txt:'清晨的海風涼涼的'},
  dusk:{sky:['#ff8a6a','#ffd38f'],sea:['#5f8fc0','#2f5b92'],wv:'#ffc9a0',lt:'#ffe08a',txt:'夕陽把海染成橘色'},night:{sky:['#16224f','#3b4f8d'],sea:['#24467a','#0f2652'],wv:'#5f86c0',lt:'#fff6d2',txt:'滿天星星陪著你'}};
 function voyage(to){const I=isl(),from=I.at,dst=isleOf(to),C=crew(),who=C[rnd(C.length)],h=new Date().getHours(),pick=a=>a[rnd(a.length)];
