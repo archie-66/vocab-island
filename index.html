@@ -142,6 +142,11 @@ html.night .isname,html.night h2{color:#fff8dc}
 .mode b{font-size:18px}.mode span{font-size:13px;color:var(--mut);line-height:1.45}
 .mode em{font-style:normal;font-weight:900;font-size:13px;color:var(--greenD)}
 .areas{display:grid;gap:8px;margin-top:10px}
+.usg{margin-top:12px;display:flex;flex-direction:column;gap:8px}.usgT{font-size:14px;color:#8a6a3a;letter-spacing:.05em}
+.exr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#fff8ea}.exen{font-size:16px;line-height:1.45}.exzh{color:#7a6a58;font-size:14px;margin-top:2px}.hl{color:#e8743b}
+.spk.sm{width:32px;height:32px;min-width:32px;padding:0}.spk.sm svg{width:16px;height:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid #f0d9b0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:800;color:#6a4a20;cursor:pointer}
+.phr{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:#f6efe2;border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}.phr span{color:#6a5a48;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
 .a2s{margin:6px 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:16px}
 .agrp{font-weight:800;font-size:13px;color:var(--mut,#8a7a68);margin:6px 2px 0}.dot.bk{color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
 .ipa{font-family:'Lucida Sans Unicode','Arial Unicode MS',system-ui,sans-serif;color:#7a6a58;font-size:16px}.lvls{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.lvl{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e6f4ff;color:#2f78b5}.lvl.c{background:#fff3d6;color:#b07a10}
@@ -869,7 +874,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top
 const DICT=(()=>{const bases=['./dict/','https://archie-66.github.io/vocab-island/dict/'];const cache={};
  function get(name){if(!cache[name]){cache[name]=(async()=>{let err;for(const b of bases){try{const r=await fetch(b+name);if(r.ok)return await r.json()}catch(e){err=e}}throw err||new Error('offline')})();cache[name].catch(()=>{delete cache[name]})}return cache[name]}
  const key=k=>(k.toLowerCase()+'_').slice(0,2).replace(/[^a-z]/g,'_');
- const ent=r=>({w:r[0],ph:r[1],pos:r[2],zh:r[3],s:r[4]||[],x:r[5]||{},d:r[6]||[],t:r[7]||[],c:r[8]||0,r:r[9]||0});
+ const ent=r=>({w:r[0],ph:r[1],pos:r[2],zh:r[3],s:r[4]||[],x:r[5]||{},d:r[6]||[],t:r[7]||[],c:r[8]||0,r:r[9]||0,ex:r[10]||[],col:r[11]||[],ph2:r[12]||[]});
  async function find(w){const rows=await get('w_'+key(w)+'.json');const lw=w.toLowerCase(),r=rows.find(x=>x[0]===w)||rows.find(x=>x[0].toLowerCase()===lw);return r?ent(r):null}
  return{get,key,ent,find}})();
 const BOOKS=[['zk','國中基礎','#81c784',1601],['gk','高中必備','#4fc3f7',2122],['cet4','大學四級','#ffb74d',3151],['cet6','大學六級','#ff8a65',3291],['toefl','托福 TOEFL','#9575cd',5529],['ielts','雅思 IELTS','#f06292',3309],['gre','GRE 進階','#5c6bc0',6947],['ky','研究所','#26a69a',2530]];
@@ -880,8 +885,8 @@ const isBook=d=>typeof d==='string'&&d.startsWith('bk_');
 const bookOf=d=>BOOKS.find(b=>'bk_'+b[0]===d);
 const lexW=w=>'x_'+w.toLowerCase().replace(/\s+/g,'_');
 function loadBook(code){if(BK[code])return Promise.resolve(BK[code]);if(bkLoading[code])return bkLoading[code];
- bkLoading[code]=DICT.get('book_'+code+'.json').then(rows=>{const known=new Map(BASE.concat(BANK,S.custom.map(c=>Object.assign({deck:'my'},c))).map(w=>[w.w.toLowerCase(),w]));BK[code]=rows.map(r=>{const kn=known.get(r[0].toLowerCase());if(kn)return kn;const id=lexW(r[0]);const o=BKIDX[id]||{id,w:r[0],ph:r[1],pos:r[2],zh:r[3],ex:'',exZh:'',tip:'',deck:'bk_'+code};BKIDX[id]=o;return o});delete bkLoading[code];return BK[code]}).catch(e=>{delete bkLoading[code];throw e});return bkLoading[code]}
-function lexSweep(){S.lex=S.lex||{};const cust=new Set(S.custom.map(c=>c.id));for(const id in S.words){if(id.startsWith('x_')&&!S.lex[id]&&!cust.has(id)&&BKIDX[id]){const o=BKIDX[id];S.lex[id]={w:o.w,pos:o.pos,zh:o.zh,ph:o.ph,deck:o.deck}}}}
+ bkLoading[code]=DICT.get('book_'+code+'.json').then(rows=>{const known=new Map(BASE.concat(BANK,S.custom.map(c=>Object.assign({deck:'my'},c))).map(w=>[w.w.toLowerCase(),w]));BK[code]=rows.map(r=>{const kn=known.get(r[0].toLowerCase());if(kn)return kn;const id=lexW(r[0]);const o=BKIDX[id]||{id,w:r[0],ph:r[1],pos:r[2],zh:r[3],ex:r[4]||'',exZh:r[5]||'',tip:'',deck:'bk_'+code};BKIDX[id]=o;return o});delete bkLoading[code];return BK[code]}).catch(e=>{delete bkLoading[code];throw e});return bkLoading[code]}
+function lexSweep(){S.lex=S.lex||{};const cust=new Set(S.custom.map(c=>c.id));for(const id in S.words){if(id.startsWith('x_')&&!S.lex[id]&&!cust.has(id)&&BKIDX[id]){const o=BKIDX[id];S.lex[id]={w:o.w,pos:o.pos,zh:o.zh,ph:o.ph,ex:o.ex,exZh:o.exZh,deck:o.deck}}}}
 function bookReady(){const b=bookOf(S.deck);if(!b)return;loadBook(b[0]).then(()=>{if(S.dp&&S.dp.fb&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;if(view==='learn')renderLearn();if(view==='home')renderHome()}).catch(()=>{})}
 
 /* search */
@@ -903,12 +908,12 @@ function entHTML(e,full){const have=ALL().find(w=>w.w.toLowerCase()===e.w.toLowe
  <div class="senses">${e.s.map(([p,z])=>`<div class="sense"><span class="pos">${esc(p||e.pos||'—')}</span><span>${esc(z)}</span></div>`).join('')}</div>
  ${e.d&&e.d.length?`<div class="mut en" style="margin-top:6px">${esc(e.d[0])}</div>`:''}
  ${Object.keys(e.x).length?`<div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div>`:''}
- <div class="tg" style="margin-top:10px">${have?`<button class="btn s" data-open="${esc(have.id)}">打開我的單字卡</button>`:`<button class="btn s" data-add="${esc(e.w)}">加入學習，種到島上</button>`}</div>`}
+ ${usageHTML(e)}<div class="tg" style="margin-top:10px">${have?`<button class="btn s" data-open="${esc(have.id)}">打開我的單字卡</button>`:`<button class="btn s" data-add="${esc(e.w)}">加入學習，種到島上</button>`}</div>`}
 function addFromDict(e,learnNow){const id=lexW(e.w);if(!S.custom.some(c=>c.id===id)&&!ALL().some(w=>w.id===id)){S.custom.push({id,w:e.w,pos:e.pos||(e.s[0]&&e.s[0][0])||'',zh:e.zh,ph:e.ph,ex:'',exZh:'',tip:''});S.ext[id]={senses:e.s.slice(1).map(([p,z])=>({pos:p,zh:z,en:''})),syn:[],ant:[],family:Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>({w:v,pos:XN[k],zh:''}))}}
  save();sfx('plant');track('lookup');if(learnNow){closeSheet();startSession('ids',[id])}else{toast(`<b class="en">${esc(e.w)}</b> 加進「我的單字」了`);if(view==='book')renderBook()}}
 async function dictSheet(w){openSheet(`<div class="mut">查字典中…</div>`);try{const e=await DICT.find(w);if(!e){openSheet('<p>找不到這個字</p>');return}
  openSheet(entHTML(e,true)+`<div class="tg"><button id="dsClose">關閉</button></div>`);$('dsClose').onclick=closeSheet;bindEnt($('sh'),e)}catch(err){openSheet('<p>要連上網路才能查大字典喔</p><div class="tg"><button id="dsClose">關閉</button></div>');$('dsClose').onclick=closeSheet}}
-function bindEnt(root,e){root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=lexW(e.w);addFromDict(e,false);b.outerHTML=`<button class="btn s" data-learn="${esc(id)}">現在就學</button>`;const l=root.querySelector('[data-learn]');if(l)l.onclick=()=>{closeSheet();startSession('ids',[id])}});
+function bindEnt(root,e){bindUsage(root);root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=lexW(e.w);addFromDict(e,false);b.outerHTML=`<button class="btn s" data-learn="${esc(id)}">現在就學</button>`;const l=root.querySelector('[data-learn]');if(l)l.onclick=()=>{closeSheet();startSession('ids',[id])}});
  root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>wordSheet(b.dataset.open))}
 let dictQ='';
 function renderAICard(q){const el=$('aiCard');q=(q||'').trim();dictQ=q;const zh=/[㐀-鿿]/.test(q);
@@ -925,9 +930,16 @@ function renderAICard(q){const el=$('aiCard');q=(q||'').trim();dictQ=q;const zh=
  .catch(()=>{if(dictQ===q)el.innerHTML='<div class="pn aic"><div class="mut">要連上網路才能查大字典，內建單字還是可以用。</div></div>'})}
 async function dictFill(w,el){if(!el)return;try{const e=await DICT.find(w.w);if(!e||!el.isConnected)return;
  el.innerHTML=`${e.ph?`<div class="ipa">/${esc(e.ph)}/ ${tagHTML(e.t)}</div>`:''}${e.s.length>1||e.s[0]&&e.s[0][1]!==w.zh?`<div><b>字典解釋</b><div class="senses">${e.s.map(([p,z])=>`<div class="sense"><span class="pos">${esc(p||'—')}</span><span>${esc(z)}</span></div>`).join('')}</div></div>`:''}
- ${e.d&&e.d.length?`<div class="mut en">${esc(e.d[0])}</div>`:''}${Object.keys(e.x).length?`<div><b>詞形變化</b><div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div></div>`:''}`}catch(err){}}
+ ${e.d&&e.d.length?`<div class="mut en">${esc(e.d[0])}</div>`:''}${Object.keys(e.x).length?`<div><b>詞形變化</b><div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div></div>`:''}${usageHTML(Object.assign({},e,{ex:e.ex.filter(x=>x[0]!==w.ex)}))}`;bindUsage(el)}catch(err){}}
 
 function lexList(){const L=S.lex;if(!L)return[];const cs=new Set(S.custom.map(c=>c.id));const o=[];for(const id in L)if(!cs.has(id))o.push(Object.assign({id,ex:'',exZh:'',tip:''},L[id]));return o}
+function hiWord(sent,e){const forms=[e.w].concat(Object.values(e.x||{})).filter(Boolean).sort((a,b)=>b.length-a.length).map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));let h=esc(sent);if(!forms.length)return h;try{h=h.replace(new RegExp('\\b('+forms.join('|')+')\\b','gi'),'<b class="hl">$1</b>')}catch(err){}return h}
+function usageHTML(e){let h='';
+ if(e.ex&&e.ex.length)h+=`<div class="usg"><b class="usgT">例句</b>${e.ex.map(([en,zh])=>`<div class="exr"><button class="spk sm" data-say="${esc(en)}" aria-label="念例句">${spkI}</button><div><div class="en exen">${hiWord(en,e)}</div><div class="exzh">${esc(zh)}</div></div></div>`).join('')}</div>`;
+ if(e.col&&e.col.length)h+=`<div class="usg"><b class="usgT">常見搭配</b><div class="chips">${e.col.map(c=>`<button class="chip en" data-dq="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+ if(e.ph2&&e.ph2.length)h+=`<div class="usg"><b class="usgT">相關片語</b>${e.ph2.map(([p,z])=>`<button class="phr" data-dw="${esc(p)}"><b class="en">${esc(p)}</b><span>${esc(z)}</span></button>`).join('')}</div>`;
+ return h}
+function bindUsage(root){root.querySelectorAll('[data-dw]').forEach(b=>{if(!b.onclick)b.onclick=()=>dictSheet(b.dataset.dw)});root.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>dictSheet(b.dataset.dq.split(' ')[0]))}
 const ALL=()=>BASE.concat(BANK.map(b=>S.bx&&S.bx[b.id]?Object.assign({},b,S.bx[b.id]):b),S.custom.map(c=>Object.assign({deck:'my'},c)),lexList());
 const byId=id=>ALL().find(w=>w.id===id)||BKIDX[id];
 const st=id=>S.words[id]||{b:0};
