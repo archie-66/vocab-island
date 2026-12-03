@@ -163,6 +163,27 @@ html.night .isname,html.night h2{color:#fff8dc}
 @media(max-width:380px){.homeb{right:auto;left:12px}}
 #room{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 40%,#fff6e6,#f3dcc0 75%);flex-direction:column}#room:not([hidden]){display:flex}
 .rtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 0}.rtop b{font-size:20px}
+.seamap{width:100%;display:block;margin-top:10px;border-radius:18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.seamap .mi{cursor:pointer}.seamap .mi .mib{transition:transform .2s;transform-box:fill-box;transform-origin:center}.seamap .mi:not(.lock):hover .mib{transform:translateY(-3px)}
+.seamap .mi.lock .mib{filter:saturate(.3)}.seamap .mi.lock{opacity:.85}.seamap .flag{animation:vflag 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+#voy{position:fixed;inset:0;z-index:90;background:#79c9ff;animation:vin .45s ease both}#voy.out{animation:vout .6s ease both}#voy svg{width:100%;height:100%;display:block}
+#voy .vcap{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translateX(-50%);width:min(86vw,380px);background:rgba(255,253,245,.94);border-radius:20px;padding:12px 16px 14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.15);color:#4a3a2a}
+#voy .vcap b{display:block;font-size:16px}#voy .vcap span{display:block;font-size:12.5px;color:#7a6a5a;margin-top:2px}
+#voy .vpb{height:8px;border-radius:6px;background:#eadfca;margin-top:10px;overflow:hidden}#voy .vpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5bbcf5,#5ec26a);border-radius:6px;animation:vprog 3.3s ease-in-out forwards}
+#voy .vw{animation:vwave linear infinite}#voy .vbt{animation:vbob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}#voy .vwho{animation:vnod 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+#voy .vwk{animation:vwake 1.4s ease-in-out infinite}#voy .vcl{animation:vcloud linear infinite}#voy .vdst{animation:vdst 3.4s ease-out forwards;transform-box:fill-box;transform-origin:center bottom}
+#voy .vgl{animation:vgull 7s linear infinite}#voy .flap{animation:vflap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}#voy .vsp{animation:vspout 1.8s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+#voy .vdol{animation:vdol 2.2s ease-in-out infinite;transform-box:view-box;transform-origin:0 0}#voy .vfj{animation:vfj 1.8s ease-in-out infinite}#voy .vtu{animation:vtu 12s linear infinite}#voy .vbo,#voy .vje{animation:vbob2 2s ease-in-out infinite}#voy .vst{animation:vtw 2.4s ease-in-out infinite}#voy .flag{animation:vflag 1s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+@keyframes vin{from{opacity:0}}@keyframes vout{to{opacity:0}}@keyframes vprog{to{width:100%}}@keyframes vwave{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes vbob{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(5px) rotate(2.5deg)}}@keyframes vnod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-1px)}}
+@keyframes vwake{0%,100%{transform:translateX(0);opacity:.9}50%{transform:translateX(-8px);opacity:.5}}@keyframes vcloud{from{transform:translateX(-80px)}to{transform:translateX(420px)}}
+@keyframes vdst{from{transform:scale(.55) translateX(30px);opacity:.4}to{transform:scale(1);opacity:1}}@keyframes vgull{from{transform:translateX(430px)}to{transform:translateX(-90px)}}
+@keyframes vflap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.5)}}@keyframes vspout{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes vdol{0%{transform:translate(-30px,20px) rotate(40deg);opacity:0}15%{opacity:1}50%{transform:translate(0,-26px) rotate(0)}85%{opacity:1}100%{transform:translate(30px,20px) rotate(-40deg);opacity:0}}
+@keyframes vfj{0%,40%,100%{transform:translate(0,14px);opacity:0}55%{opacity:1;transform:translate(8px,-14px) rotate(-30deg)}75%{transform:translate(16px,10px) rotate(30deg);opacity:0}}
+@keyframes vtu{from{transform:translateX(-30px)}to{transform:translateX(430px)}}@keyframes vbob2{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+@keyframes vtw{0%,100%{opacity:.3}50%{opacity:1}}@keyframes vflag{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(6deg) scaleX(.88)}}
+#isl.placing .it{touch-action:none;cursor:grab}#isl .it.lift{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3))}#isl .free.hov circle{fill-opacity:.8;stroke:#ffd54f}
 #i3 .editbar{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px;z-index:3}#i3 .editbar .btn{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 #roomCv{flex:1;min-height:0;position:relative}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}#roomCv .rf{touch-action:none;-webkit-user-select:none;user-select:none}#roomCv .rf.lift use{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));opacity:.9}#roomCv .rt.rhov{fill:#c8f0c0}
 .rcapy{animation:bob 2.6s ease-in-out infinite}
@@ -517,7 +538,7 @@ html.night .isname,html.night h2{color:#fff8dc}
  </header>
 
  <section id="v-home">
-  <div class="i3" id="i3" hidden><div class="vbar" id="vbar"><button data-cam="all" aria-pressed="true">全島</button><button data-cam="shore">海邊</button><button data-cam="sea">望海</button><button data-cam="hill">山丘</button><button data-cam="orbit">環島</button><button id="b2d">平面圖</button></div><div class="hint3">拖曳旋轉・兩指縮放</div><button class="btn s y rxb" id="bRelax">看海放鬆</button><button class="btn s fishb" id="bFish">釣魚</button><button class="btn s homeb" id="bHome">我的小屋</button><div class="editbar"><button class="btn s w" id="bEdit">編輯小島</button><button class="btn s w" id="bIsle" hidden>去外島</button></div></div>
+  <div class="i3" id="i3" hidden><div class="vbar" id="vbar"><button data-cam="all" aria-pressed="true">全島</button><button data-cam="shore">海邊</button><button data-cam="sea">望海</button><button data-cam="hill">山丘</button><button data-cam="orbit">環島</button><button id="b2d">平面圖</button></div><div class="hint3">拖曳旋轉・兩指縮放</div><button class="btn s y rxb" id="bRelax">看海放鬆</button><button class="btn s fishb" id="bFish">釣魚</button><button class="btn s homeb" id="bHome">我的小屋</button><div class="editbar"><button class="btn s w" id="bEdit">裝飾小島</button><button class="btn s w" id="bIsle" hidden>去外島</button></div></div>
   <div id="i2" style="position:relative"><button class="btn s w" id="b3d" hidden style="position:absolute;left:8px;top:8px;z-index:3">回到 3D</button><div class="zoom"><button id="zIn" aria-label="放大小島">＋</button><button id="zOut" aria-label="縮小小島">－</button></div><div class="isl" id="islWrap"><svg id="isl" role="img" aria-label="你的單字小島"></svg></div></div>
   <div class="talk pn"><div class="cp" id="capy" role="button" tabindex="0" aria-label="柚柚"></div><div class="bub"><b>柚柚</b><p id="capyMsg"></p></div></div>
   <button class="btn big" id="bStart"><span id="bStartT">開始今日學習</span><small id="bStartS"></small></button>
@@ -1136,7 +1157,7 @@ function furnSheet(){const R=roomOf();
  $('sh').querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{R.wp=+b.dataset.wp;save();drawRoom();$('sh').querySelectorAll('[data-wp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('sh').querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{R.fl=+b.dataset.fp;save();drawRoom();$('sh').querySelectorAll('[data-fp]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
 
-const itemName=k=>k==='homeicon'?'我的小屋':(SHOP.find(s=>s[0]===k)||[0,k])[1];
+const itemName=k=>k==='homeicon'?'我的小屋':(SHOP.find(s=>s[0]===k)||[0,(RES.concat(LM).find(r=>r[1]===k)||[0,0,k])[2]])[1];
 /* ================= utils ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1187,7 +1208,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-1257';
+const APP_VER='2026.12.03-1324';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1367,15 +1388,26 @@ let COLS=8;const T=36,M=40,RAD=2.4;
 function land(r,c){const x=c+.5,y=r+.5,R=curR;const dx=Math.max(RAD-x,0,x-(COLS-RAD)),dy=Math.max(RAD-y,0,y-(R-RAD));return dx*dx+dy*dy<=(RAD-.35)**2}
 let curR=7;
 const OUT_LV=5;
-function isl(){S.isl=S.isl||{at:'main',bm:0,bo:0,store:{},seen:0,seenO:0};return S.isl}
+const ISLES=[['main','春之島',0,'主島，花開滿地的春天'],['sum','夏日島',5,'陽光、椰子和蔚藍的海'],['aut','秋楓島',8,'楓葉落滿地的秋天'],['win','冬雪島',11,'雪花飄飄的冬天']];
+const SEAP={main:{g:'#a6dd76',g2:'#99d469',ct:'#93c46a',c:'#b6926a',cb:'#9c7a55',s:'#f6e6b4',sw:'#e8d29a',d:'#86bf5e',tu:'#80c75a',css:['#a3da74','#97d168','#79b855','#7cc254','#f6e7b9']},
+ sum:{g:'#8ed65c',g2:'#84cd52',ct:'#79c24c',c:'#c79a78',cb:'#a77d5e',s:'#fbe2cf',sw:'#f0cdb4',d:'#9fcf62',tu:'#8fcc4e',css:['#8ed65c','#84cd52','#69ad42','#6fbf44','#fbe2cf']},
+ aut:{g:'#cf8f45',g2:'#c58539',ct:'#b37a3a',c:'#a9805c',cb:'#8c6849',s:'#f1dcb0',sw:'#e2c897',d:'#d3ad62',tu:'#d6873a',css:['#dcb063','#d2a453','#b8854a','#d0702e','#f1dcb0']},
+ win:{g:'#9db4c8',g2:'#92aabf',ct:'#8aa3ba',c:'#8b9aab',cb:'#6f7f91',s:'#e3e9ee',sw:'#ccd6df',d:'#c6d8e4',tu:'#a9c0d0',css:['#dbe7f0','#cfdde8','#a9bfcf','#a9c0d0','#e6edf2']}};
+function isl(){const I=S.isl=S.isl||{at:'main',bm:0,seen:0};I.b=I.b||{};I.st=I.st||{};
+ if(I.at==='outer'){I.at='sum';I.st.main=I.store||{};delete I.store}else if(I.store){if(Object.keys(I.store).length)I.st.sum=I.store;delete I.store}
+ if(I.bo){I.b.sum=(I.b.sum||0)+I.bo;delete I.bo}return I}
+function isleOf(k){return ISLES.find(x=>x[0]===k)||ISLES[0]}
+function pal(){return SEAP[isl().at]||SEAP.main}
 function lvMain(){return Math.floor(learned().length/30)+isl().bm}
-function lvOut(){return isl().bo+Math.max(0,Math.floor(learned().length/30)-OUT_LV)}
+function isleOpen(k){return k==='main'||lvMain()>=isleOf(k)[2]}
+function lvIsle(k){if(k==='main')return lvMain();return (isl().b[k]||0)+Math.max(0,Math.floor(learned().length/30)-isleOf(k)[2])}
 function outOpen(){return lvMain()>=OUT_LV}
-function curLv(){return isl().at==='outer'?lvOut():lvMain()}
-function expCost(o){const I=isl();return o?600+I.bo*300:400+I.bm*250}
-function goIsle(to){const I=isl();if(I.at===to)return;if(to==='outer'&&!outOpen())return toast(`小島擴張到第 ${OUT_LV} 級就能去外島`);const t=S.tiles;S.tiles=I.store||{};I.store=t;I.at=to;placing=null;save();E3.dirty=true;renderIsland();camTo('all');sfx('win');toast(to==='outer'?'搭船到外島了！這裡是一座新的小島，可以自由布置':'回到主島了');renderIsleBtn()}
-function renderIsleBtn(){const b=$('bIsle');if(!b)return;const I=isl();b.hidden=!outOpen();b.textContent=I.at==='outer'?'回主島':'去外島'}
-function islCheck(){const I=isl(),m=lvMain();if(m<=(I.seen||0)){I.seen=Math.max(I.seen||0,m);return false}const was=I.seen||0;I.seen=m;E3.dirty=true;renderIsleBtn();setTimeout(()=>{toast(`小島擴張了！現在是第 ${m} 級，土地變大了`);sfx('win');leaves(16)},700);if(was<OUT_LV&&m>=OUT_LV)setTimeout(()=>toast('外島開放了！到主頁按「去外島」搭船過去'),2600);return true}
+function curLv(){return lvIsle(isl().at)}
+function expCost(k){return k==='main'?400+isl().bm*250:600+(isl().b[k]||0)*300}
+function allTiles(){const I=isl();return Object.values(S.tiles).concat(...Object.values(I.st).map(t=>Object.values(t||{})))}
+function goIsle(to){const I=isl();if(I.at===to)return;if(!isleOpen(to))return toast(`主島到第 ${isleOf(to)[2]} 級才能去${isleOf(to)[1]}`);I.st[I.at]=S.tiles;S.tiles=I.st[to]||{};delete I.st[to];I.at=to;placing=null;save();E3.dirty=true;renderIsland();camTo('all',true);renderIsleBtn()}
+function renderIsleBtn(){const b=$('bIsle');if(!b)return;b.hidden=!outOpen();b.textContent='航海地圖'}
+function islCheck(){const I=isl(),m=lvMain();if(m<=(I.seen||0)){I.seen=Math.max(I.seen||0,m);return false}const was=I.seen||0;I.seen=m;E3.dirty=true;renderIsleBtn();setTimeout(()=>{toast(`小島擴張了！現在是第 ${m} 級，土地變大了`);sfx('win');leaves(16)},700);const nw=ISLES.filter(x=>x[2]&&was<x[2]&&m>=x[2]);if(nw.length)setTimeout(()=>toast(`${nw.map(x=>x[1]).join('、')}開放了！按「航海地圖」坐船過去`),2600);return true}
 function calcR(){const need=Math.max(Object.keys(S.tiles).length+4,24+curLv()*8);const maxC=Math.max(0,...Object.keys(S.tiles).map(k=>+k.split('_')[1]));COLS=Math.max(maxC+1,Math.min(16,Math.max(8,Math.ceil(Math.sqrt(need*1.2)))));let R=7;const cnt=R=>{let n=0;const o=curR;curR=R;for(let r=0;r<R;r++)for(let c=0;c<COLS;c++)if(land(r,c))n++;curR=o;return n};while(cnt(R)<need&&R<40)R++;curR=R;return R}
 function freeCells(){calcR();const out=[];for(let r=0;r<curR;r++)for(let c=0;c<COLS;c++){const k=r+'_'+c;const dc=Math.floor(COLS/2)-1;if(land(r,c)&&!S.tiles[k]&&!(r===curR-1&&(c===dc||c===dc+1)))out.push(k)}return out}
 function plant(tile){const f=freeCells();const k=f.length?f[rnd(f.length)]:null;if(!k)return null;S.tiles[k]=tile;return k}
@@ -1414,7 +1446,7 @@ function renderIsland(){
    if(night&&kd==='house')glow+=`<circle cx="${cx}" cy="${by-12*sc}" r="${22*sc}" fill="url(#glow)" opacity=".6"/>`;
    if(isDue(w.id))inner=`<g style="filter:saturate(.45)">${inner}</g><use href="#s-drop" x="${cx-6}" y="${by-ht-16}" width="12" height="14"/>`;
    sway=mo&&(kd==='tree'||kd==='flower')&&h%3===0;
-  }else{const wd=v.t==='r'?38:v.t==='h'?54:42,ht=v.t==='r'?45:v.t==='h'?62:50;inner=`<use href="#s-${v.k}" x="${cx-wd/2}" y="${by-ht}" width="${wd}" height="${ht}" ${v.t==='h'?`style="color:${ROOFS[homeOf().roof]||ROOFS[0]}"`:''}/>`;sway=mo&&v.k==='palm';if(v.k==='lamp')glow+=`<circle cx="${cx}" cy="${by-ht+12}" r="${night?34:18}" fill="url(#glow)" opacity="${night?1:.5}"/>`}
+  }else{const wd=v.t==='r'?38:v.t==='h'?54:42,ht=v.t==='r'?45:v.t==='h'?62:50;inner=`<use href="#s-${v.k}" x="${cx-wd/2}" y="${by-ht}" width="${wd}" height="${ht}" ${v.t==='h'?`style="color:${ROOFS[homeOf().roof]||ROOFS[0]}"`:''}/>`;sway=mo&&v.k==='palm';if(v.k==='lamp')glow+=`<circle cx="${cx}" cy="${by-ht+12}" r="${night?34:18}" fill="url(#glow)" opacity="${night?1:.5}"/>`;if(v.t==='d'&&(v.rot===1||v.rot===2))inner=`<g transform="matrix(-1,0,0,1,${2*cx},0)">${inner}</g>`}
   if(hiCell===k)inner=`<circle cx="${cx}" cy="${by-12}" r="${T*.62}" fill="none" stroke="#ffd54f" stroke-width="4"/>`+inner;
   const cls=['in'];if(dropSet.has(k))cls.push('drop');else if(v.t==='r')cls.push('bob');else if(sway)cls.push('sway');
   const st2=dropSet.has(k)?`animation-delay:${(di++)*.12}s`:sway?`animation-delay:-${hash(k)%40/10}s`:'';
@@ -1429,20 +1461,20 @@ function renderIsland(){
  if(mo&&learned().length>=200)s+=`<g class="cloud" style="animation-duration:110s;animation-delay:-40s"><g transform="translate(0 ${Math.round(H*.42)})" class="bob"><circle cx="30" cy="16" r="15" fill="#ff8a80" stroke="#c75b3c" stroke-width="2"/><path d="M30 1v30M17 10q13 6 26 0" fill="none" stroke="#ffd54f" stroke-width="2.5"/><path d="M21 28l5 10h8l5-10" fill="none" stroke="#8d6040" stroke-width="1.5"/><rect x="25" y="37" width="10" height="8" rx="2" fill="#c49a6c"/></g></g>`;
  if(dusk||night)s+=`<rect x="${gx-12}" y="${gy-12}" width="${IW+24}" height="${IH+26}" rx="${RAD*T+12}" fill="${night?'#1b2a6b':'#ff9a5a'}" opacity="${night?.32:.14}" style="pointer-events:none;mix-blend-mode:multiply"/>`;
  document.documentElement.classList.toggle('night',night);document.documentElement.classList.toggle('dusk',dusk);
- E3.dirty=true;if(typeof applyIsl==='function')applyIsl();
- const svg=$('isl');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.setProperty('--W',(W+260)+'px');svg.classList.toggle('z2',S.zoom===2);svg.classList.toggle('nomo',!mo);svg.innerHTML=s;dropSet=new Set()}
+ E3.dirty=true;if(typeof applyIsl==='function')applyIsl();renderIsleBtn();
+ const svg=$('isl');{const c=pal().css;['--grass','--grass2','--cliff','--tuft','--sand'].forEach((v,i)=>isl().at==='main'?svg.style.removeProperty(v):svg.style.setProperty(v,c[i]))}svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.setProperty('--W',(W+260)+'px');svg.classList.toggle('z2',S.zoom===2);svg.classList.toggle('nomo',!mo);svg.classList.toggle('placing',!!placing);svg.innerHTML=s;dropSet=new Set()}
 let walkT=0;
 function walkers(){clearInterval(walkT);walkT=setInterval(()=>{if(S.motion===false||view!=='home'||document.hidden)return;document.querySelectorAll('#isl .wk').forEach(g=>{if(Math.random()<.45){const dx=Math.round((Math.random()-.5)*44),dy=Math.round((Math.random()-.5)*26);g.style.transform=`translate(${dx}px,${dy}px)`}})},2800)}
 $('zIn').onclick=()=>{S.zoom=2;saveLocal();renderIsland();const w=$('islWrap');setTimeout(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2},30)};
-$('bEdit').onclick=()=>{sfx('tap');startPlace()};$('bIsle').onclick=()=>goIsle(isl().at==='outer'?'main':'outer');renderIsleBtn();
-$('bHome').onclick=()=>{sfx('tap');if(isl().at==='outer'&&homeOf().lv)return toast('小屋在主島，先按「回主島」');homeOf().lv?openRoom():homeSheet()};
+$('bEdit').onclick=()=>{sfx('tap');startPlace()};$('bIsle').onclick=()=>{sfx('tap');seaMap()};renderIsleBtn();
+$('bHome').onclick=()=>{sfx('tap');if(isl().at!=='main'&&homeOf().lv)return toast('小屋在主島，先打開「航海地圖」坐船回去');homeOf().lv?openRoom():homeSheet()};
 $('rX').onclick=()=>{closeRoom();sfx('tap')};$('rLook').onclick=()=>homeSheet();$('rShop').onclick=()=>furnSheet();$('rEdit').onclick=()=>{RM.edit=!RM.edit;if(RM.edit&&!RM.pick)RM.pick=Object.keys(roomOf().inv).find(k=>roomOf().inv[k]>0)||null;sfx('tap');drawRoom()};$('roomCv').addEventListener('click',roomTap);roomPointer();addEventListener('resize',()=>{if(!$('room').hidden)drawRoom()});
 $('zOut').onclick=()=>{S.zoom=1;saveLocal();renderIsland()};
 function ripple(e){const svg=$('isl');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',10);c.setAttribute('fill','none');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2.5');c.setAttribute('class','ripple');svg.appendChild(c);setTimeout(()=>c.remove(),1000)}
 $('isl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g){if(!placing){ripple(e);sfx('tap')}return}const k=g.dataset.k;
  if(placing){if(g.classList.contains('free')){if(!placing.k||!(S.inv[placing.k]>0))return toast('先在下面選一個要放的東西');S.tiles[k]=placing.k==='homeicon'?{t:'h',k:'homeicon'}:RES.some(x=>x[1]===placing.k)?{t:'r',k:placing.k}:{t:'d',k:placing.k};S.inv[placing.k]--;setTimeout(checkBadges,100);if(!S.inv[placing.k])delete S.inv[placing.k];if(!S.inv[placing.k])placing.k=Object.keys(S.inv)[0]||null;dropSet.add(k);sfx('plant');save();renderIsland();renderPlace();return}
-  const v=S.tiles[k];if(v&&v.t==='r'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='h'){S.inv.homeicon=1;delete S.tiles[k];placing.k='homeicon';sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='d'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}return}
+  return}
  const v=S.tiles[k];if(!v)return;const inn=g.querySelector('.in');inn.classList.remove('wiggle');void inn.getBBox;inn.classList.add('wiggle');setTimeout(()=>inn.classList.remove('wiggle'),520);sfx('tap');
  if(v.t==='w')wordSheet(v.id);else if(v.t==='r')resTalk(v.k);else if(v.t==='h')openRoom()});
 
@@ -1499,7 +1531,7 @@ function handbookSheet(){const L=learned().length,st5=stars(),sc=L+mastered().le
  <h3 style="margin-top:14px">徽章 <span class="mut">${BADGES.filter(b=>S.badges[b[0]]).length}/${BADGES.length}</span></h3><div class="badges">${BADGES.map(([id,n,d,ck,rw])=>`<div class="bdg ${S.badges[id]?'':'lock'}"><svg viewBox="0 0 24 24"><use href="#s-star"/></svg><b>${n}</b><small>${d}<br>獎勵 ${rw} 葉子幣</small></div>`).join('')}</div>
  <div class="center" style="margin-top:14px"><button class="btn s" id="hbOk">關閉</button></div>`);$('hbOk').onclick=closeSheet}
 $('cStar').onclick=()=>{sfx('tap');handbookSheet()};
-function landmarks(planted){const L=learned().length,got=[];S.unl=S.unl||{};const all=Object.values(S.tiles).concat(Object.values(isl().store||{}));for(const [n,k,nm] of LM.concat(RES)){if(L>=n&&!S.unl[k]){S.unl[k]=1;if(!all.some(v=>v.k===k)){S.inv[k]=(S.inv[k]||0)+1;got.push(nm)}}}if(got.length)setTimeout(()=>toast(`解鎖了 ${got.join('、')}！放進背包了，可以按「編輯小島」擺上去`),900);islCheck();return got}
+function landmarks(planted){const L=learned().length,got=[];S.unl=S.unl||{};const all=allTiles();for(const [n,k,nm] of LM.concat(RES)){if(L>=n&&!S.unl[k]){S.unl[k]=1;if(!all.some(v=>v.k===k)){S.inv[k]=(S.inv[k]||0)+1;got.push(nm)}}}if(got.length)setTimeout(()=>toast(`解鎖了 ${got.join('、')}！放進背包了，可以按「編輯小島」擺上去`),900);islCheck();return got}
 function bumpStreak(){const t=now(),td=today(),yd=dstr(t-DAY);if(S.lastStudy===td)return null;S.streak=S.lastStudy===yd?S.streak+1:1;S.lastStudy=td;S.msc=S.msc||{};
  const ms=[3,7,14,30,50,100,200,365].find(x=>x===S.streak&&!S.msc[x]);if(ms){S.msc[ms]=1;const c=Math.min(300,ms*10);S.coins+=c;return{ms,c}}return null}
 
@@ -1608,19 +1640,32 @@ function renderShop(){$('shopCapy').innerHTML=capy('happy');const hm=homeOf();
  $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=k==='rod'?(S.rod==='gold'?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);return `<div class="pn item">${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}<svg viewBox="0 0 40 48"><use href="#s-${k}"/></svg><b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${k==='rod'?(own?'已經在用了':'稀有魚更常上鉤'):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
  {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${x[0]}"/></svg>${x[1]}</span>`).join('')}</div>`}
  const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
- $('inv').innerHTML=inv.length?inv.map(([k,v])=>`${itemName(k)} ×${v}`).join('、')+`<div style="margin-top:10px"><button class="btn s y" id="goPlace">去島上擺放</button></div>`:'背包是空的。買了裝飾之後，可以到島上擺放；在擺放模式點已經放好的裝飾，可以把它收回背包。';
+ $('inv').innerHTML=inv.length?inv.map(([k,v])=>`${itemName(k)} ×${v}`).join('、')+`<div style="margin-top:10px"><button class="btn s y" id="goPlace">去裝飾小島</button></div>`:'背包是空的。買了裝飾之後，可以到島上擺放；在擺放模式點已經放好的裝飾，可以把它收回背包。';
  const gp=$('goPlace');if(gp)gp.onclick=()=>startPlace();
  const L=learned().length;$('resInfo').innerHTML=RES.map(([n,k,nm])=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><svg width="34" height="40" viewBox="0 0 40 48" style="${L>=n?'':'filter:grayscale(1);opacity:.45'}"><use href="#s-${k}"/></svg><span>${L>=n?`<b>${nm}</b> 已經搬來島上了`:`學會 ${n} 個字後，<b>${nm}</b> 會搬來`}</span></div>`).join('')}
 $('shopTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.scat=b.dataset.sc;saveLocal();sfx('tap');renderShop()});
 $('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const it=SHOP.find(s=>s[0]===b.dataset.buy);if(S.coins<it[2])return;
  if(it[0]==='rod'){if(S.rod==='gold')return toast('你已經有金釣竿了');S.coins-=it[2];S.rod='gold';save();sfx('coin');toast('換上金釣竿了！稀有的魚會更常上鉤');renderView();return}
  if(it[0]==='charm'){if((S.freeze||0)>=2)return toast('護身符最多只能帶 2 個');S.coins-=it[2];S.freeze=(S.freeze||0)+1;save();sfx('coin');toast('帶上連續護身符了！哪天忘了學，它會幫你保住紀錄');renderView();return}S.coins-=it[2];S.inv[it[0]]=(S.inv[it[0]]||0)+1;save();sfx('coin');toast(`買到了${it[1]}！放進背包了`);renderView()});
-function expHTML(){const I=isl(),m=lvMain(),L=learned().length,nxt=30-L%30,ex=(k,nm,lv,c,ok,sub)=>`<div class="hcard"><div style="width:56px;height:56px;border-radius:16px;background:${k==='o'?'#fbe2cf':'#d8f0c0'};display:grid;place-items:center;font-weight:800;font-size:18px;color:#5a7a3a">Lv${lv}</div><div style="flex:1"><b>${nm}</b><div class="mut">${sub}</div></div><button class="btn s ${S.coins>=c&&ok?'':'w'}" data-exp="${k}" ${S.coins>=c&&ok?'':'disabled'}>${leafI}${c}</button></div>`;
- return ex('m','擴張主島',m,expCost(0),m<30,`再背 ${nxt} 個單字會免費擴張一次；也可以花葉子幣直接擴張`)+(outOpen()?ex('o','擴張外島',lvOut(),expCost(1),lvOut()<30,'外島的土地比較貴一點'):`<div class="mut" style="margin-top:6px">主島到第 ${OUT_LV} 級會開放外島（現在第 ${m} 級）</div>`)}
-function bindExp(){$('shopExp').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const o=b.dataset.exp==='o',c=expCost(o);if(S.coins<c)return;S.coins-=c;const I=isl();if(o)I.bo++;else I.bm++;sfx('coin');if(!o)islCheck();else{E3.dirty=true;setTimeout(()=>toast(`外島擴張到第 ${lvOut()} 級了`),300)}save();renderView()})}
+function expHTML(){const m=lvMain(),L=learned().length,nxt=30-L%30,P=k=>SEAP[k].css;
+ return ISLES.map(([k,nm,need,desc])=>{const open=isleOpen(k),lv=lvIsle(k),c=expCost(k),ok=open&&lv<30&&S.coins>=c;
+  return `<div class="hcard" style="${open?'':'opacity:.6'}"><div style="width:56px;height:56px;border-radius:16px;background:${P(k)[0]};border:3px solid ${P(k)[4]};display:grid;place-items:center;font-weight:800;font-size:16px;color:#5a4a3a;flex:none">${open?'Lv'+lv:'🔒'}</div><div style="flex:1"><b>${nm}${isl().at===k?' <span class="mut">（你在這）</span>':''}</b><div class="mut">${open?(k==='main'?`再背 ${nxt} 個單字會免費擴張一次`:'外島的土地比較貴一點'):`主島到第 ${need} 級開放（現在第 ${m} 級）`}</div></div>${open?`<button class="btn s ${ok?'':'w'}" data-exp="${k}" ${ok?'':'disabled'}>${leafI}${c}</button>`:''}</div>`}).join('')}
+function bindExp(){$('shopExp').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const k=b.dataset.exp,c=expCost(k);if(S.coins<c)return;S.coins-=c;const I=isl();if(k==='main')I.bm++;else I.b[k]=(I.b[k]||0)+1;sfx('coin');if(k==='main')islCheck();else setTimeout(()=>toast(`${isleOf(k)[1]}擴張到第 ${lvIsle(k)} 級了`),300);E3.dirty=true;save();renderView()})}
+function cellAt(p){const c=Math.floor((p.x-M)/T),r=Math.floor((p.y-M)/T),k=r+'_'+c;if(!land(r,c))return null;return {k,ok:!!S.tiles[k]||freeCells().includes(k)}}
+function resName(k){const r=RES.find(x=>x[1]===k)||LM.find(x=>x[1]===k);return r?r[2]:k==='homeicon'?'小屋':itemName(k)}
+function tapDecor(k){const v=S.tiles[k];if(!v)return;if(v.t==='d'){v.rot=((v.rot||0)+1)%4;sfx('tap');save();renderIsland();toast(`轉了 90 度（${['正面','右側','背面','左側'][v.rot]}），3D 畫面看得最清楚`)}else if(v.t==='r')toast(`${resName(v.k)}會在島上散步；長按可以幫牠換位置`);else toast('長按可以把小屋搬到別的地方')}
+function collectTile(k){const v=S.tiles[k];if(!v)return;const key=v.t==='h'?'homeicon':v.k;S.inv[key]=(S.inv[key]||0)+1;delete S.tiles[k];placing.k=key;sfx('pop');toast(`${resName(key)}收回背包了`)}
+function islPointer(){const svg=$('isl');let D=null;const sp=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:0,y:0}};
+ svg.addEventListener('pointerdown',e=>{if(!placing)return;const g=e.target.closest('.it[data-k]');if(!g)return;D={k:g.dataset.k,g,x0:e.clientX,y0:e.clientY,p0:sp(e),drag:false,id:e.pointerId};
+  D.t=setTimeout(()=>{if(!D)return;D.drag=true;try{svg.setPointerCapture(D.id)}catch(err){}D.g.classList.add('lift');vib(25);sfx('pop')},380)});
+ svg.addEventListener('pointermove',e=>{if(!D)return;if(!D.drag){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)>10){clearTimeout(D.t);D=null}return}e.preventDefault();const p=sp(e);D.g.setAttribute('transform',`translate(${(p.x-D.p0.x).toFixed(1)},${(p.y-D.p0.y).toFixed(1)})`);svg.querySelectorAll('.free.hov').forEach(x=>x.classList.remove('hov'));const t=cellAt(p);if(t){const f=svg.querySelector(`.free[data-k="${t.k}"]`);if(f)f.classList.add('hov')}});
+ svg.addEventListener('pointerup',e=>{if(!D)return;clearTimeout(D.t);const d=D;D=null;if(!S.tiles[d.k])return;if(!d.drag){tapDecor(d.k);return}
+  const t=cellAt(sp(e));if(!t)collectTile(d.k);else if(!t.ok)toast('碼頭那邊不能放東西喔');else if(t.k!==d.k&&S.tiles[t.k])toast('那裡已經有東西了');else if(t.k!==d.k){S.tiles[t.k]=S.tiles[d.k];delete S.tiles[d.k];dropSet.add(t.k);sfx('plant')}save();renderIsland();renderPlace()});
+ svg.addEventListener('pointercancel',()=>{if(D){clearTimeout(D.t);D=null;renderIsland()}})}
+islPointer();
 function startPlace(){placing={k:Object.keys(S.inv).find(k=>S.inv[k]>0)||null};show('home');placing=placing||{k:null};renderPlace();renderIsland();$('islWrap').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderPlace(){const pb=$('pb');if(!placing){pb.hidden=true;return}pb.hidden=false;const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
- pb.innerHTML=`<b>擺放模式</b><span class="mut">點虛線圓圈放下；點已放好的裝飾可以收回。</span><div class="tg">${inv.map(([k,v])=>`<button data-pk="${k}" aria-pressed="${placing.k===k}">${itemName(k)} ×${v}</button>`).join('')||'<span class="mut">背包空了</span>'}</div><button class="btn s" id="pDone">完成</button>`;
+ pb.innerHTML=`<b>裝飾模式</b><span class="mut">選下面的東西，點虛線圓圈放下。擺好的裝飾：點一下轉 90 度，長按可以拖動，拖到島外就收回背包。</span><div class="tg">${inv.map(([k,v])=>`<button data-pk="${k}" aria-pressed="${placing.k===k}">${itemName(k)} ×${v}</button>`).join('')||'<span class="mut">背包空了</span>'}</div><button class="btn s" id="pDone">完成</button>`;
  pb.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{placing.k=b.dataset.pk;renderPlace()});$('pDone').onclick=endPlace}
 function endPlace(){placing=null;$('pb').hidden=true;renderIsland()}
 
@@ -1947,7 +1992,7 @@ function buildDot(c){const g=Geo();ell(g,ID,0,0,0,.05,.05,.05,c,-1);return g}
 function rr(hw,hh,r,off,seg=8){const P=[];const cs=[[hw-r,hh-r,0],[-(hw-r),hh-r,Math.PI/2],[-(hw-r),-(hh-r),Math.PI],[hw-r,-(hh-r),Math.PI*1.5]];for(const [cx,cz,a0] of cs)for(let i=0;i<=seg;i++){const a=a0+i/seg*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);P.push([cx+ca*(r+off),cz+sa*(r+off),ca,sa])}return P}
 function ring(g,A,B,ya,yb,ca,cb,na,nb){const n=A.length,b0=g.p.length/3;for(let i=0;i<n;i++){const a=A[i],b=B[i];vtx(g,[a[0],ya,a[1]],nrm(na(a)),ca,0);vtx(g,[b[0],yb,b[1]],nrm(nb(b)),cb,0)}for(let i=0;i<n;i++){const j=(i+1)%n,a=b0+i*2,c=b0+j*2;g.i.push(a,c,a+1,a+1,c,c+1)}}
 function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6;
- const OT=isl().at==='outer',grass=hex3(OT?'#bfe37a':'#a6dd76'),grass2=hex3(OT?'#b0d86c':'#99d469'),cliffT=hex3(OT?'#a9cf68':'#93c46a'),cliff=hex3(OT?'#c79a78':'#b6926a'),cliffB=hex3(OT?'#a77d5e':'#9c7a55'),sand=hex3(OT?'#fbe2cf':'#f6e6b4'),sandW=hex3(OT?'#f0cdb4':'#e8d29a');
+ const PL=pal(),SEA=isl().at,grass=hex3(PL.g),grass2=hex3(PL.g2),cliffT=hex3(PL.ct),cliff=hex3(PL.c),cliffB=hex3(PL.cb),sand=hex3(PL.s),sandW=hex3(PL.sw);
  const inn=rr(hw,hh,RAD,-.2),edge=rr(hw,hh,RAD,0),foot=rr(hw,hh,RAD,.06),beach=rr(hw,hh,RAD,1.05),under=rr(hw,hh,RAD,2.3);
  const c0=vtx(g,[0,TOP,0],[0,1,0],grass,0);for(const p of inn)vtx(g,[p[0],TOP,p[1]],[0,1,0],grass,0);for(let i=0;i<inn.length;i++)g.i.push(c0,c0+1+i,c0+1+(i+1)%inn.length);
  ring(g,inn,edge,TOP,TOP-.12,grass,cliffT,p=>[p[2]*.25,1,p[3]*.25],p=>[p[2],.7,p[3]]);
@@ -1958,12 +2003,13 @@ function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6
  for(let r=0;r<curR;r+=2){const z0=Math.max(-hh+.2,r-hh),z1=Math.min(hh-.2,r-hh+1),x=Math.min(xAt(z0+.02),xAt(z1-.02))-.03;if(x<=.1||z1<=z0)continue;const a=vtx(g,[-x,TOP+.004,z0],[0,1,0],grass2,0),b=vtx(g,[x,TOP+.004,z0],[0,1,0],grass2,0),c=vtx(g,[x,TOP+.004,z1],[0,1,0],grass2,0),d=vtx(g,[-x,TOP+.004,z1],[0,1,0],grass2,0);g.i.push(a,b,c,a,c,d)}
  const dc=Math.floor(COLS/2)-1,dx=dc+1-hw;for(let i=0;i<9;i++)box(g,id,dx,.24,hh-.05+i*.3,1.1,.07,.27,hex3(i%2?'#cf9c6c':'#c4915f'));for(const [px,pz] of [[-.5,hh+2.45],[.5,hh+2.45],[-.5,hh+1.3],[.5,hh+1.3]])cyl(g,id,dx+px,-.6,pz,.07,.07,.9,hex3('#8d6e4a'));
  const bench=E3.bench={x:-hw+2.3,z:hh+.62};disc(g,bench.x,.115,bench.z,.55,.28,hex3('#e9d49d'));buildItem(g,'bench',bench.x,.1,bench.z,1,null,0);
- for(const [x,z,s2] of [[-22,hh+42,3.2],[18,hh+50,4],[4,hh+64,2.4],[-40,-10,3],[38,4,3.5]]){ell(g,id,x,-.6,z,s2*1.6,s2*.55,s2*1.2,hex3('#86c870'),0,10,18);ell(g,id,x,-.75,z,s2*2,.4,s2*1.5,hex3('#f0dea8'),0,8,18);buildItem(g,'palm',x+s2*.2,s2*.35,z,s2*.7,null,x)}
+ for(const [x,z,s2] of [[-22,hh+42,3.2],[18,hh+50,4],[4,hh+64,2.4],[-40,-10,3],[38,4,3.5]]){ell(g,id,x,-.6,z,s2*1.6,s2*.55,s2*1.2,hex3(PL.d),0,10,18);ell(g,id,x,-.75,z,s2*2,.4,s2*1.5,sand,0,8,18);if(SEA==='aut'||SEA==='win'){for(const [ox,oz,sc] of [[-.3,0,.75],[.35,.2,.6]])buildItem(g,'tree',x+s2*ox,s2*.3,z+s2*oz,s2*sc,null,x,{c2:hex3(SEA==='aut'?(ox<0?'#f08a3c':'#e8553a'):'#f4f8fb')})}else buildItem(g,'palm',x+s2*.2,s2*.35,z,s2*.7,null,x)}
  for(const [x,z,r] of [[hw+2.4,-hh+2,.5],[hw+2.9,-hh+2.4,.3],[-hw-2.6,hh-1.5,.45],[hw+1.9,hh+3.2,.35]])ell(g,id,x,-.05,z,r,r*.6,r*.8,hex3('#b4bfc4'));
  E3.pick=[];const SP=E3.spr=[];
  for(let i=0;i<18;i++)SP.push((hash('fx'+i)%(COLS*10))/10-hw,1+(hash('fy'+i)%60)/100,(hash('fz'+i)%(curR*10))/10-hh,1,.95,.55,.22,4+(i*.137%1));
+ {const n=SEA==='win'?90:SEA==='aut'?45:SEA==='main'?22:0,cs=SEA==='win'?[[1,1,1]]:SEA==='aut'?[[.93,.36,.2],[.95,.55,.22],[.96,.72,.25],[.8,.3,.18]]:[[1,.75,.82],[1,.86,.9]];for(let i=0;i<n;i++){const c=cs[i%cs.length];SP.push((hash('sx'+i)%((COLS+6)*10))/10-hw-3,4+(hash('sy'+i)%10)/10,(hash('sz'+i)%((curR+6)*10))/10-hh-3,c[0],c[1],c[2],SEA==='win'?.13+(i%3)*.03:.17,5+((i*.6180339)%1)*.98)}}
  for(let r=0;r<curR;r++)for(let c=0;c<COLS;c++){const k=r+'_'+c;if(!land(r,c)||S.tiles[k])continue;const h=hash('t'+k),x=c+.5-hw+(h%9-4)/20,z=r+.5-hh+(h%7-3)/20;
-  if(h%4===0)for(let i=0;i<3;i++)ell(g,id,x+(i-1)*.07,TOP+.05,z+(i%2)*.04,.035,.09+i%2*.03,.035,hex3('#80c75a'),.6,6,8);else if(h%9===1){ell(g,id,x,TOP+.04,z,.06,.035,.06,COL.white);ell(g,id,x,TOP+.065,z,.025,.015,.025,COL.yel)}else if(h%13===2)ell(g,id,x,TOP+.04,z,.06,.035,.06,COL.pink)}
+  if(SEA==='win'){if(h%5===0)ell(g,id,x,TOP+.03,z,.16,.06,.12,COL.white,0,6,10);else if(h%11===3)ell(g,id,x,TOP+.02,z,.09,.03,.07,hex3('#dfeaf2'),0,5,8)}else if(SEA==='aut'&&h%3===1){const lc=hex3(['#e8553a','#f08a3c','#f2b33d','#c9452e'][h%4]);for(let i=0;i<2;i++)ell(g,id,x+(i?.1:-.05),TOP+.012,z+(i?.06:0),.07,.012,.04,lc,0,5,8,h%6+i)}else if(h%4===0)for(let i=0;i<3;i++)ell(g,id,x+(i-1)*.07,TOP+.05,z+(i%2)*.04,.035,.09+i%2*.03,.035,hex3(PL.tu),.6,6,8);else if(SEA!=='aut'&&h%9===1){ell(g,id,x,TOP+.04,z,.06,.035,.06,COL.white);ell(g,id,x,TOP+.065,z,.025,.015,.025,COL.yel)}else if(SEA!=='aut'&&h%13===2)ell(g,id,x,TOP+.04,z,.06,.035,.06,SEA==='sum'?hex3('#ff7f50'):COL.pink)}
  E3.res=[];const items=Object.entries(S.tiles);
  for(const [k,v] of items){const [r,c]=k.split('_').map(Number),x=c+.5-hw,z=r+.5-hh,h=hash(k),ry=(h%628)/100;if(E3.where==='relax'&&v.t!=='r'&&z>hh-2.6&&Math.abs(x-bench.x)<2)continue;
   if(v.t==='w'){const w=byId(v.id);if(!w)continue;const o=st(w.id),b=Math.max(1,o.b||1),sc=[.6,.62,.74,.86,1,1.08,1.16][b],kd=kindOf(w),hh2=hash(w.id);
@@ -1972,8 +2018,8 @@ function buildIslandGeo(){calcR();const g=Geo(),hw=COLS/2,hh=curR/2,id=ID,TOP=.6
    const dry=isDue(w.id);buildItem(g,kd,x,TOP,z,sc*(kd==='flower'?1.25:1),col,kd==='house'?0:ry,{dry,fruit:kd==='tree'&&b>=4,c2:['#6cc56a','#78cc6c','#5fbd62','#86d47a'].map(hex3)[hh2%4]});
    if(dry)SP.push(x,TOP+1.3*sc+.08,z,1,1,1,.34,2+(hh2%97)/100);if(b>=5)SP.push(x+.22*sc,TOP+1.05*sc,z+.1,1,.92,.55,.2,1+(hh2%89)/100);if(kd==='house')SP.push(x,TOP+.33*sc,z+.36*sc,.75,.55,.25,.75,3.5);
    E3.pick.push({x,y:TOP+.45*sc,z,r:.5*sc,id:w.id})}
-  else if(v.t==='d'){disc(g,x,TOP+.006,z,.38,.32,hex3('#86bf5e'));if(v.k==='lamp'){SP.push(x,TOP+1.0,z,1,.9,.55,1.6,3.3);SP.push(x,TOP+1.0,z,1,.95,.7,.7,0)}if(v.k==='lighthouse')SP.push(x,TOP+1.57,z,1,.92,.6,2.6,3.2);buildItem(g,v.k,x,TOP,z,1,null,v.k==='bench'||v.k==='house'?0:ry*.2);E3.pick.push({x,y:TOP+.5,z,r:.5,deco:v.k})}
-  else if(v.t==='h'){const hm=homeOf();if(!hm.lv)continue;disc(g,x,TOP+.006,z,.62,.55,hex3('#86bf5e'));buildHome(g,x,z,TOP,hm);if(hm.lv>=3)SP.push(x,TOP+.5,z+.45,1,.85,.5,1.4,3.4);E3.pick.push({x,y:TOP+.5,z,r:.75,home:1})}
+  else if(v.t==='d'){disc(g,x,TOP+.006,z,.38,.32,hex3(PL.d));if(v.k==='lamp'){SP.push(x,TOP+1.0,z,1,.9,.55,1.6,3.3);SP.push(x,TOP+1.0,z,1,.95,.7,.7,0)}if(v.k==='lighthouse')SP.push(x,TOP+1.57,z,1,.92,.6,2.6,3.2);buildItem(g,v.k,x,TOP,z,1,null,(v.rot||0)*Math.PI/2+(v.k==='bench'||v.k==='house'||v.rot!=null?0:ry*.2));E3.pick.push({x,y:TOP+.5,z,r:.5,deco:v.k})}
+  else if(v.t==='h'){const hm=homeOf();if(!hm.lv)continue;disc(g,x,TOP+.006,z,.62,.55,hex3(PL.d));buildHome(g,x,z,TOP,hm);if(hm.lv>=3)SP.push(x,TOP+.5,z+.45,1,.85,.5,1.4,3.4);E3.pick.push({x,y:TOP+.5,z,r:.75,home:1})}
   else if(v.t==='r'){E3.res.push({k:v.k,hx:x,hz:z,x,z,tx:x,tz:z,ry:0,next:0})}}
  return g}
 /* shaders */
@@ -2023,14 +2069,15 @@ else{float up=smoothstep(uHz,uHz+.35,vQ.y);c=mix(c,c+vec3(.05,.04,.12),smoothste
   c+=vec3(1.,.96,.88)*smoothstep(.0045,0.,dist)*fade*1.4+vec3(.7,.8,1.)*smoothstep(.018,0.,dist)*fade*.35+vec3(1.)*smoothstep(.012,0.,length(pa))*fade*.8;}}}
 gl_FragColor=vec4(c,1.);}`;
 const PVS=`attribute vec3 aP;attribute vec4 aC;attribute float aK;uniform mat4 uVP;uniform float uT,uS,uNight;varying vec4 vC;varying float vT;
-void main(){float ty=floor(aK+.001),ph=fract(aK);vec3 p=aP;if(ty>3.5){p+=vec3(sin(uT*.7+ph*6.3)*.45,sin(uT*1.3+ph*12.)*.28,cos(uT*.6+ph*9.)*.45);}if(ty>1.5&&ty<2.5){p.y+=sin(uT*2.+ph*6.3)*.05;}
-vec4 q=uVP*vec4(p,1.);gl_Position=q;float vis=ty>2.5?uNight:1.;float tw=1.;if(ty>.5&&ty<1.5)tw=.65+.35*sin(uT*3.+ph*6.3);if(ty>3.5)tw=.35+.65*(.5+.5*sin(uT*2.2+ph*20.));
+void main(){float ty=floor(aK+.001),ph=fract(aK);vec3 p=aP;if(ty>3.5&&ty<4.5){p+=vec3(sin(uT*.7+ph*6.3)*.45,sin(uT*1.3+ph*12.)*.28,cos(uT*.6+ph*9.)*.45);}if(ty>4.5){float H=3.7;p.y=aP.y-mod(uT*.3+ph*H*7.,H);p.x+=sin(uT*.8+ph*20.)*.4;p.z+=cos(uT*.6+ph*13.)*.3;}if(ty>1.5&&ty<2.5){p.y+=sin(uT*2.+ph*6.3)*.05;}
+vec4 q=uVP*vec4(p,1.);gl_Position=q;float vis=(ty>2.5&&ty<4.5)?uNight:1.;float tw=1.;if(ty>.5&&ty<1.5)tw=.65+.35*sin(uT*3.+ph*6.3);if(ty>3.5&&ty<4.5)tw=.35+.65*(.5+.5*sin(uT*2.2+ph*20.));
 gl_PointSize=vis<.01?0.:max(aC.a*uS/q.w,1.);vC=vec4(aC.rgb,vis*tw);vT=ty;}`;
 const PFS=`precision mediump float;varying vec4 vC;varying float vT;
 void main(){vec2 d=gl_PointCoord-.5;float r=length(d)*2.;vec4 o;
 if(vT>1.5&&vT<2.5){vec2 p=d*2.2;float y=p.y;float w=.5*(1.-(-y+.15)/.95);float e=y>=-.15?length(p-vec2(0.,.15))-.5:abs(p.x)-max(w,0.);if(y<-.8)e=1.;float a=smoothstep(.07,-.03,e);
  vec3 col=mix(vec3(.4,.75,1.),vec3(.2,.55,.95),d.y+.5);col=mix(vec3(.12,.4,.78),col,smoothstep(.0,-.12,e));col=mix(col,vec3(1.),smoothstep(.15,.07,length(p-vec2(-.16,.02))));o=vec4(col*a,a);}
 else if(vT>.5&&vT<1.5){float g=exp(-r*r*7.)*.9+(exp(-abs(d.x)*34.)*exp(-abs(d.y)*4.5)+exp(-abs(d.y)*34.)*exp(-abs(d.x)*4.5));g*=vC.a;o=vec4(vC.rgb*g,g*.35);}
+else if(vT>4.5){float a=(1.-smoothstep(.5,1.,r))*vC.a*.95;o=vec4(vC.rgb*a,a);}
 else{float g=exp(-r*r*4.5)*(1.-smoothstep(.8,1.,r))*vC.a;if(vT>3.5)g+=smoothstep(.22,.0,r)*vC.a*.8;o=vec4(vC.rgb*g,0.);}
 if(o.a<.004&&o.r+o.g+o.b<.004)discard;gl_FragColor=o;}`;
 function e3init(){if(E3.inited)return E3.ok;E3.inited=true;const cv=document.createElement('canvas');cv.id='gl';E3.cv=cv;let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})}catch(e){}if(!gl)return false;E3.gl=gl;E3.u32=!!gl.getExtension('OES_element_index_uint');
@@ -2541,7 +2588,69 @@ function navPush(){try{if(!(history.state&&history.state.vi))history.pushState({
 function navBack(){const o=navOpen();if(o==='sh')closeSheet();else if(o==='ov'){if(SS||FC||MG)save();closeOv()}else if(o==='room')closeRoom();else if(o==='fx')closeFishing();else if(o==='rx')closeRelax();else if(o==='place')endPlace();else if(o==='view')show('home');return o}
 addEventListener('popstate',()=>{const o=navBack();if(o&&navOpen())navPush()});
 {const mo=new MutationObserver(()=>{if(navOpen())navPush()});for(const id of ['sh','ov','room','fx','rx','pb'])if($(id))mo.observe($(id),{attributes:true,attributeFilter:['hidden','class']})}
-function repair(){let n=0;for(const T of [S.tiles,isl().store||{}])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
+/* ================= 航海地圖 + 坐船動畫 ================= */
+const MAPPOS={main:[92,168],sum:[252,82],aut:[262,206],win:[146,56]};
+function isleArt(k){return {main:`<circle cx="-9" cy="-6" r="3.2" fill="#ff9db1"/><circle cx="7" cy="-4" r="3" fill="#fff59d"/><circle cx="-1" cy="-10" r="3.2" fill="#ffb3c7"/><circle cx="12" cy="-9" r="2.6" fill="#fff"/><path d="M-9-3v4M7-1v4M-1-7v6" stroke="#5ca84a" stroke-width="1.4"/>`,
+ sum:`<path d="M3-2q-2-11 2-19" stroke="#8d6040" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M5-21q-10-3-14 3M5-21q9-4 14 2M5-21q-3-7-11-7M5-21q5-7 12-4" stroke="#3fae5a" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="4" cy="-19" r="2" fill="#8d6040"/><circle cx="-12" cy="-3" r="3" fill="#ff7f50"/>`,
+ aut:`<rect x="-2" y="-9" width="3.4" height="8" rx="1" fill="#8d6040"/><circle cx="0" cy="-15" r="8.5" fill="#e8742f"/><circle cx="-6" cy="-12" r="5.5" fill="#d94e2e"/><circle cx="6" cy="-18" r="4.5" fill="#f2a43a"/><rect x="10" y="-6" width="2.6" height="5" fill="#8d6040"/><circle cx="11.3" cy="-9" r="4.5" fill="#f2b33d"/>`,
+ win:`<rect x="-1.5" y="-7" width="3" height="6" fill="#8d6040"/><path d="M0-27l10 14h-4l7 8h-26l7-8h-4z" fill="#4f8f78"/><path d="M0-27l5 7h-10zM-7-13h14l2 3h-18z" fill="#fff"/><circle cx="13" cy="-4" r="4" fill="#fff"/><circle cx="13" cy="-10" r="3" fill="#fff"/><circle cx="12" cy="-10.5" r=".6" fill="#333"/><path d="M13-9l3 .6-3 .6z" fill="#ff8a3d"/>`}[k]}
+function seaMap(){const I=isl(),cur=I.at,cp=MAPPOS[cur];
+ const wv=Array.from({length:14},(_,i)=>{const x=hash('mw'+i)%320+10,y=hash('mh'+i)%250+10;return `<path d="M${x} ${y}q4-4 8 0q4-4 8 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/>`}).join('');
+ const routes=ISLES.filter(x=>x[0]!==cur).map(([k])=>{const q=MAPPOS[k];return `<path d="M${cp[0]} ${cp[1]}Q${(cp[0]+q[0])/2+24} ${(cp[1]+q[1])/2-26} ${q[0]} ${q[1]}" stroke="#fff" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round" fill="none" opacity="${isleOpen(k)?.95:.3}"/>`}).join('');
+ const isle=([k,nm,need])=>{const [x,y]=MAPPOS[k],o=isleOpen(k),c=SEAP[k].css,here=cur===k;
+  return `<g class="mi${o?'':' lock'}" data-go="${k}" transform="translate(${x} ${y})"><g class="mib"><ellipse cx="0" cy="9" rx="44" ry="15" fill="#fff" opacity=".3"/><ellipse cx="0" cy="5" rx="37" ry="13" fill="${c[4]}"/><ellipse cx="0" cy="1" rx="31" ry="10" fill="${c[0]}" stroke="${c[2]}" stroke-width="2"/>${isleArt(k)}${o?'':`<g transform="translate(0 -4)"><rect x="-9" y="-5" width="18" height="14" rx="3.5" fill="#6d5c4d"/><path d="M-5-5v-4a5 5 0 0 1 10 0v4" stroke="#6d5c4d" stroke-width="3" fill="none"/><circle cx="0" cy="2" r="2" fill="#fff"/></g>`}${here?`<g transform="translate(24 -20)"><path d="M0 2v-20" stroke="#6b4f3a" stroke-width="2.2" stroke-linecap="round"/><path class="flag" d="M0-18q7 1 13 4q-6 3-13 4z" fill="#ff7043"/></g>`:''}</g>
+  <text y="31" text-anchor="middle" font-size="12.5" font-weight="800" fill="#46382c" paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">${nm}</text><text y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="${o?'#2f7a9c':'#7b6a5a'}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${o?(here?'你在這裡':'Lv'+lvIsle(k)+'・點我坐船'):'主島 Lv'+need+' 開放'}</text></g>`};
+ openSheet(`<h3>航海地圖</h3><div class="mut">點一座島就會坐船過去。每座島是不同的季節，可以分開裝飾。</div>
+  <svg viewBox="0 0 340 270" class="seamap"><defs><radialGradient id="smg" cx=".45" cy=".45" r=".8"><stop offset="0" stop-color="#94e3f2"/><stop offset=".7" stop-color="#5cbde0"/><stop offset="1" stop-color="#3f9fcf"/></radialGradient></defs>
+  <rect width="340" height="270" rx="18" fill="url(#smg)"/><rect x="5" y="5" width="330" height="260" rx="14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 5"/>${wv}${routes}${ISLES.map(isle).join('')}
+  <g transform="translate(34 238)"><circle r="17" fill="#fff8e6" stroke="#c9a77a" stroke-width="2"/><path d="M0-14l4 14h-8z" fill="#e8553a"/><path d="M0 14l4-14h-8z" fill="#8aa0ad"/><text y="-19" text-anchor="middle" font-size="9" font-weight="800" fill="#6b4f3a">N</text></g></svg>`);
+ $('sh').querySelectorAll('[data-go]').forEach(g=>g.onclick=()=>{const k=g.dataset.go;if(k===cur)return toast('你已經在這座島上了');if(!isleOpen(k)){sfx('no');return toast(`主島到第 ${isleOf(k)[2]} 級才能去${isleOf(k)[1]}`)}sfx('tap');closeSheet();voyage(k)})}
+function crew(){const L=[{nm:'柚柚',a:`<svg x="-21" y="-38" width="42" height="40" viewBox="0 0 120 112">${capyInner()}</svg>`}];S.unl=S.unl||{};
+ for(const [,k,nm] of RES)if(S.unl[k]||allTiles().some(v=>v.k===k))L.push({nm,a:`<use href="#s-${k}" x="-17" y="-38" width="34" height="41"/>`});return L}
+const VOY_SKY={day:{sky:['#79c9ff','#d6f1ff'],sea:['#5cc3e6','#2c86bd'],wv:'#a6e9f7',lt:'#fff6b0',txt:'陽光很好'},dawn:{sky:['#ffb59e','#ffe8bf'],sea:['#77b9d6','#3c7fb0'],wv:'#c8e6f0',lt:'#fff0c2',txt:'清晨的海風涼涼的'},
+ dusk:{sky:['#ff8a6a','#ffd38f'],sea:['#5f8fc0','#2f5b92'],wv:'#ffc9a0',lt:'#ffe08a',txt:'夕陽把海染成橘色'},night:{sky:['#16224f','#3b4f8d'],sea:['#24467a','#0f2652'],wv:'#5f86c0',lt:'#fff6d2',txt:'滿天星星陪著你'}};
+function voyage(to){const I=isl(),from=I.at,dst=isleOf(to),C=crew(),who=C[rnd(C.length)],h=new Date().getHours(),pick=a=>a[rnd(a.length)];
+ const sk=Math.random()<.55?(h<6||h>=19?'night':h<9?'dawn':h>=16?'dusk':'day'):pick(['day','day','dawn','dusk','night']),V=VOY_SKY[sk],night=sk==='night';
+ const hull=pick(['#ff8a65','#5bbcf5','#ffd54f','#8bd06a','#ba8fe6','#ff8fab']),sailC=pick(['#fffdf5','#fff3d6','#ffe1ec','#e6f6ff']),patC=pick(['#ff7043','#42a5f5','#ffca28','#66bb6a','#ec6f9a']),pat=pick(['plain','stripe','dots','heart','star','leaf']);
+ const dc=SEAP[to].css,ex=shuf(['gulls','dolphin','whale','fish','turtle','bottle','rainbow','jelly']).filter(x=>!(x==='rainbow'&&night)).slice(0,3);
+ const asp=innerWidth/Math.max(1,innerHeight),VW=asp<.85?210:400,X0=(400-VW)/2,VH=Math.max(300,VW/asp),Y0=300-VH,X=f=>(X0+VW*f).toFixed(1);
+ const wave=(y,c,o,d,amp)=>`<g class="vw" style="animation-duration:${d}s"><path d="M0 ${y}${Array.from({length:10},(_,i)=>`q20 ${-amp} 40 0t40 0`).join('')}V310H0z" fill="${c}" opacity="${o}"/></g>`;
+ let sv=`<defs><linearGradient id="vsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${V.sky[0]}"/><stop offset="1" stop-color="${V.sky[1]}"/></linearGradient><linearGradient id="vse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${V.sea[0]}"/><stop offset="1" stop-color="${V.sea[1]}"/></linearGradient><radialGradient id="vlt"><stop offset="0" stop-color="${V.lt}" stop-opacity=".9"/><stop offset="1" stop-color="${V.lt}" stop-opacity="0"/></radialGradient>
+  <pattern id="vpat" width="12" height="12" patternUnits="userSpaceOnUse">${pat==='stripe'?`<rect width="12" height="6" fill="${patC}"/>`:pat==='dots'?`<circle cx="6" cy="6" r="2.4" fill="${patC}"/>`:''}</pattern></defs>
+  <rect y="-900" width="400" height="1200" fill="url(#vsk)"/>`;
+ const lx=+X(night?.78:sk==='dusk'?.2:sk==='dawn'?.82:.25),ly=night?Y0+80:sk==='dusk'?150:sk==='dawn'?140:Math.max(Y0+70,62);
+ sv+=`<circle cx="${lx}" cy="${ly}" r="46" fill="url(#vlt)"/>`+(night?`<circle cx="${lx}" cy="${ly}" r="15" fill="${V.lt}"/><circle cx="${lx+6}" cy="${ly-4}" r="13" fill="${V.sky[0]}"/>`+Array.from({length:28},(_,i)=>`<circle class="vst" cx="${(i*137)%400}" cy="${(Y0+(i*53)%(150-Y0)).toFixed(0)}" r="${.7+(i%3)*.45}" fill="#fff" style="animation-delay:-${i%7*.4}s"/>`).join(''):`<circle cx="${lx}" cy="${ly}" r="17" fill="${V.lt}"/>`);
+ if(ex.includes('rainbow'))sv+=`<g opacity=".5" fill="none" stroke-width="5">${['#ff8a80','#ffd180','#fff59d','#a5d6a7','#90caf9','#ce93d8'].map((c,i)=>`<path d="M${X(.08)} 172 A${VW*.34} ${VW*.31} 0 0 1 ${X(.76)} 172" stroke="${c}" transform="translate(${i*5} ${i*5}) scale(${1-i*.035})" />`).join('')}</g>`;
+ for(let i=0;i<3;i++)sv+=`<g class="vcl" style="animation-duration:${26+i*9}s;animation-delay:-${i*8}s"><g transform="translate(0 ${(Y0+30+i*(160-Y0)/4).toFixed(0)})" fill="#fff" opacity="${night?.18:.85}"><ellipse cx="30" cy="14" rx="26" ry="9"/><circle cx="20" cy="9" r="9"/><circle cx="36" cy="6" r="11"/></g></g>`;
+ /* destination island on horizon */
+ sv+=`<g transform="translate(${X(.84)} 172)"><g class="vdst"><g><ellipse cx="0" cy="2" rx="46" ry="9" fill="${dc[4]}"/><path d="M-38 1q12-20 38-21q26 1 38 21z" fill="${dc[0]}"/><path d="M-38 1q12-20 38-21q26 1 38 21" fill="none" stroke="${dc[2]}" stroke-width="2"/><g transform="translate(0 -14) scale(.9)">${isleArt(to)}</g></g></g></g>`;
+ sv+=`<rect y="170" width="400" height="140" fill="url(#vse)"/><rect y="170" width="400" height="2" fill="#fff" opacity=".45"/>`;
+ sv+=wave(184,V.wv,.35,9,4)+wave(200,V.sea[0],.55,6.5,5);
+ /* extras in sea / sky */
+ if(ex.includes('gulls'))sv+=`<g class="vgl"><g transform="translate(0 70)">${[0,22,40].map((x,i)=>`<path class="flap" d="M${x} ${i*9}q6-7 12 0q6-7 12 0" fill="none" stroke="${night?'#cfd8ff':'#4f5d66'}" stroke-width="2" stroke-linecap="round" style="animation-delay:-${i*.2}s"/>`).join('')}</g></g>`;
+ if(ex.includes('whale'))sv+=`<g transform="translate(${X(.16)} 186) scale(.8)"><path d="M-28 4q4-14 26-14q20 0 26 14z" fill="#4a6a8c"/><circle cx="12" cy="-3" r="1.6" fill="#fff"/><g class="vsp"><path d="M-6-10q-2-10-8-14M-6-10q0-12 0-16M-6-10q2-10 8-14" stroke="#e6f6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>`;
+ if(ex.includes('dolphin'))sv+=`<g transform="translate(${X(.84)} 228)"><g class="vdol"><path d="M-16 0q6-14 22-11q8 2 12 8l-6 1q-4-4-9-4l2 6q-8-3-11 2z" fill="#7d93a8"/><path d="M-2-11l3-7l4 6z" fill="#6d8397"/><circle cx="10" cy="-6" r="1.2" fill="#223"/></g></g>`;
+ if(ex.includes('fish'))sv+=[0,1].map(i=>`<g transform="translate(${X(.12+i*.7)} 236)"><g class="vfj" style="animation-delay:-${i*1.1}s"><path d="M-6 0q6-6 12 0q-6 6-12 0zM6 0l5-4v8z" fill="${['#ffb347','#7ec8ff'][i]}"/></g></g>`).join('');
+ if(ex.includes('turtle'))sv+=`<g class="vtu"><g transform="translate(0 246)"><ellipse cx="0" cy="0" rx="12" ry="6" fill="#6fae5f"/><path d="M-6-2h12M-3-5l2 6M3-5l-2 6" stroke="#4f8d45" stroke-width="1.2"/><circle cx="14" cy="-1" r="4" fill="#9ccf7f"/><ellipse cx="-9" cy="5" rx="4" ry="2" fill="#9ccf7f"/><ellipse cx="7" cy="5" rx="4" ry="2" fill="#9ccf7f"/></g></g>`;
+ if(ex.includes('bottle'))sv+=`<g transform="translate(${X(.2)} 262)"><g class="vbo"><rect x="-4" y="-14" width="8" height="16" rx="3" fill="#bfe6d6" opacity=".85"/><rect x="-2" y="-18" width="4" height="5" fill="#a9805c"/><rect x="-2.5" y="-9" width="5" height="7" fill="#fff6dc"/></g></g>`;
+ if(ex.includes('jelly'))sv+=[0,1].map(i=>`<g transform="translate(${X(.68+i*.14)} ${262+i*10})"><g class="vje" style="animation-delay:-${i}s"><path d="M-7 0a7 7 0 0 1 14 0z" fill="#ffc1e3" opacity=".85"/><path d="M-4 0q-1 5 0 8M0 0q1 5 0 9M4 0q-1 5 0 8" stroke="#ffc1e3" stroke-width="1.3" fill="none"/></g></g>`).join('');
+ /* boat */
+ const sailFill=pat==='stripe'||pat==='dots'?'url(#vpat)':sailC,emb=pat==='heart'?`<path d="M0 6c-6-5-9-8-6-11c2-2 5-1 6 1c1-2 4-3 6-1c3 3 0 6-6 11z" fill="${patC}"/>`:pat==='star'?`<path d="M0-6l2 5h5l-4 3l2 5l-5-3l-5 3l2-5l-4-3h5z" fill="${patC}"/>`:pat==='leaf'?`<path d="M-5 5q0-10 10-10q0 10-10 10zM-5 5l7-7" fill="#6cc56a" stroke="#4e9e4c" stroke-width="1"/>`:'';
+ sv+=`<g transform="translate(196 222)"><g class="vwk"><ellipse cx="-58" cy="16" rx="22" ry="3" fill="#fff" opacity=".6"/><ellipse cx="-88" cy="18" rx="16" ry="2.4" fill="#fff" opacity=".4"/><ellipse cx="-112" cy="19" rx="10" ry="2" fill="#fff" opacity=".25"/></g>
+  <g class="vbt"><ellipse cx="0" cy="17" rx="50" ry="5" fill="#000" opacity=".12"/>
+  <path d="M4-6v-80" stroke="#8d6040" stroke-width="3.4" stroke-linecap="round"/><path d="M4-86l16 4l-16 4z" fill="${patC}" class="flag"/>
+  <path d="M8-78q30 22 26 66h-26z" fill="${sailFill}" stroke="#d8cdb6" stroke-width="1.6" stroke-linejoin="round"/>${pat==='stripe'||pat==='dots'?`<path d="M8-78q30 22 26 66h-26z" fill="none" stroke="${patC}" stroke-opacity=".5" stroke-width="1.4"/>`:''}<g transform="translate(20 -40)">${emb}</g>
+  <path d="M0-74q-22 26-20 62h20z" fill="${sailC}" stroke="#d8cdb6" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/>
+  <g transform="translate(-16 -2)" class="vwho">${who.a}</g>
+  <path d="M-46-6h92q-4 16-20 22h-54q-14-6-18-22z" fill="${hull}" stroke="${shadeHex(hull,-.3)}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-44-2h88" stroke="#fff" stroke-opacity=".7" stroke-width="2.4"/><rect x="-46" y="-9" width="92" height="5" rx="2.5" fill="#b8865a"/>
+  <circle cx="-22" cy="6" r="3.4" fill="#fff" stroke="${shadeHex(hull,-.3)}" stroke-width="1.4"/><circle cx="0" cy="6" r="3.4" fill="#fff" stroke="${shadeHex(hull,-.3)}" stroke-width="1.4"/><circle cx="22" cy="6" r="3.4" fill="#fff" stroke="${shadeHex(hull,-.3)}" stroke-width="1.4"/></g></g>`;
+ sv+=wave(236,V.wv,.45,4.8,5)+wave(256,V.sea[1],.6,3.6,6);
+ if(night)sv+=`<rect y="-900" width="400" height="1200" fill="#0a1440" opacity=".12"/>`;
+ let o=$('voy');if(!o){o=document.createElement('div');o.id='voy';document.body.appendChild(o)}
+ o.innerHTML=`<svg viewBox="${X0} ${Y0.toFixed(0)} ${VW} ${VH.toFixed(0)}" preserveAspectRatio="xMidYMax slice">${sv}</svg><div class="vcap"><b>${who.nm}正在坐船前往${dst[1]}…</b><span>${V.txt}・${dst[3]}</span><div class="vpb"><i></i></div></div>`;
+ o.className='';o.hidden=false;document.body.style.overflow='hidden';sfx('pop');
+ setTimeout(()=>{goIsle(to);o.classList.add('out');setTimeout(()=>{o.hidden=true;document.body.style.overflow='';toast(`抵達${dst[1]}了！`);sfx('win')},600)},3400)}
+function repair(){let n=0;for(const T of [S.tiles,...Object.values(isl().st)])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
 S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
