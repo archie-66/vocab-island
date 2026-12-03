@@ -1246,6 +1246,7 @@ function addSheet(){
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 function settingsSheet(){
  openSheet(`<h3>設定</h3><label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
+ <p class="mut" style="font-size:12px;margin:0">字典資料：ECDICT（MIT 授權）・例句：Tatoeba.org（CC-BY 2.0 FR）・繁體轉換：OpenCC</p>
  ${a2hsCan()?'<div class="fld"><span>手機桌面</span><div class="tg"><button id="sA2">把 Vocaland 加到主畫面</button></div></div>':''}
  <div class="fld"><span>每天新單字目標</span><div class="tg">${[5,10,15,20].map(n=>`<button data-g="${n}" aria-pressed="${S.goal===n}">${n} 個</button>`).join('')}</div></div>
  <div class="fld"><span>新單字自動發音</span><div class="tg"><button data-au="1" aria-pressed="${S.auto}">開</button><button data-au="0" aria-pressed="${!S.auto}">關</button></div></div>
