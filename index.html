@@ -147,6 +147,9 @@ html.night .isname,html.night h2{color:#fff8dc}
 .spk.sm{width:32px;height:32px;min-width:32px;padding:0}.spk.sm svg{width:16px;height:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid #f0d9b0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-weight:800;color:#6a4a20;cursor:pointer}
 .phr{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:#f6efe2;border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}.phr span{color:#6a5a48;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.lvlb{display:inline-flex;gap:8px;align-items:center;background:#efe6ff;color:#6a45c4;font-weight:900;border-radius:99px;padding:6px 14px}.lvlb b{background:#8e6cd8;color:#fff;border-radius:99px;padding:2px 10px}
+.tgl{display:flex;gap:10px;align-items:flex-start;line-height:1.5;cursor:pointer}.tgl input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#5ec26a}
+#oTest.on{background:var(--okbg);border-color:var(--green)}
 .a2s{margin:6px 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:16px}
 .agrp{font-weight:800;font-size:13px;color:var(--mut,#8a7a68);margin:6px 2px 0}.dot.bk{color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
 .ipa{font-family:'Lucida Sans Unicode','Arial Unicode MS',system-ui,sans-serif;color:#7a6a58;font-size:16px}.lvls{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.lvl{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e6f4ff;color:#2f78b5}.lvl.c{background:#fff3d6;color:#b07a10}
@@ -885,7 +888,7 @@ const isBook=d=>typeof d==='string'&&d.startsWith('bk_');
 const bookOf=d=>BOOKS.find(b=>'bk_'+b[0]===d);
 const lexW=w=>'x_'+w.toLowerCase().replace(/\s+/g,'_');
 function loadBook(code){if(BK[code])return Promise.resolve(BK[code]);if(bkLoading[code])return bkLoading[code];
- bkLoading[code]=DICT.get('book_'+code+'.json').then(rows=>{const known=new Map(BASE.concat(BANK,S.custom.map(c=>Object.assign({deck:'my'},c))).map(w=>[w.w.toLowerCase(),w]));BK[code]=rows.map(r=>{const kn=known.get(r[0].toLowerCase());if(kn)return kn;const id=lexW(r[0]);const o=BKIDX[id]||{id,w:r[0],ph:r[1],pos:r[2],zh:r[3],ex:r[4]||'',exZh:r[5]||'',tip:'',deck:'bk_'+code};BKIDX[id]=o;return o});delete bkLoading[code];return BK[code]}).catch(e=>{delete bkLoading[code];throw e});return bkLoading[code]}
+ bkLoading[code]=DICT.get('book_'+code+'.json').then(rows=>{const known=new Map(BASE.concat(BANK,S.custom.map(c=>Object.assign({deck:'my'},c))).map(w=>[w.w.toLowerCase(),w]));BK[code]=rows.map(r=>{const kn=known.get(r[0].toLowerCase());if(kn){if(r[6])kn.rk=r[6];return kn}const id=lexW(r[0]);const o=BKIDX[id]||{id,w:r[0],ph:r[1],pos:r[2],zh:r[3],ex:r[4]||'',exZh:r[5]||'',rk:r[6]||0,tip:'',deck:'bk_'+code};BKIDX[id]=o;return o});delete bkLoading[code];return BK[code]}).catch(e=>{delete bkLoading[code];throw e});return bkLoading[code]}
 function lexSweep(){S.lex=S.lex||{};const cust=new Set(S.custom.map(c=>c.id));for(const id in S.words){if(id.startsWith('x_')&&!S.lex[id]&&!cust.has(id)&&BKIDX[id]){const o=BKIDX[id];S.lex[id]={w:o.w,pos:o.pos,zh:o.zh,ph:o.ph,ex:o.ex,exZh:o.exZh,deck:o.deck}}}}
 function bookReady(){const b=bookOf(S.deck);if(!b)return;loadBook(b[0]).then(()=>{if(S.dp&&S.dp.fb&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;if(view==='learn')renderLearn();if(view==='home')renderHome()}).catch(()=>{})}
 
@@ -932,6 +935,52 @@ async function dictFill(w,el){if(!el)return;try{const e=await DICT.find(w.w);if(
  el.innerHTML=`${e.ph?`<div class="ipa">/${esc(e.ph)}/ ${tagHTML(e.t)}</div>`:''}${e.s.length>1||e.s[0]&&e.s[0][1]!==w.zh?`<div><b>字典解釋</b><div class="senses">${e.s.map(([p,z])=>`<div class="sense"><span class="pos">${esc(p||'—')}</span><span>${esc(z)}</span></div>`).join('')}</div></div>`:''}
  ${e.d&&e.d.length?`<div class="mut en">${esc(e.d[0])}</div>`:''}${Object.keys(e.x).length?`<div><b>詞形變化</b><div class="fam">${Object.entries(e.x).filter(([k])=>XN[k]).map(([k,v])=>`<span><span class="pos">${XN[k]}</span> <b class="en">${esc(v)}</b></span>`).join('')}</div></div>`:''}${usageHTML(Object.assign({},e,{ex:e.ex.filter(x=>x[0]!==w.ex)}))}`;bindUsage(el)}catch(err){}}
 
+/* ================= 我的程度：分級測驗、自動跳過會的字、適性難度 ================= */
+const LB=[[0,1000],[1000,2000],[2000,3000],[3000,4500],[4500,6000],[6000,8000],[8000,11000],[11000,15000],[15000,20000],[20000,28000]];
+const CEFR=v=>v<1200?['A1','入門']:v<2500?['A2','基礎']:v<4000?['B1','中級']:v<6500?['B2','中高級']:v<10000?['C1','高級']:['C2','精通'];
+function recBook(v){return v<1500?'zk':v<3500?'gk':v<5000?'cet4':v<7000?'ielts':v<10000?'toefl':'gre'}
+function recGoal(v){return v<1500?10:v<5000?15:20}
+let PT=null;
+async function placeTest(fromOnb){
+ $('ov').hidden=false;document.body.style.overflow='hidden';
+ $('ov').innerHTML=`<div class="ovw"><div class="sbar"><button class="x" id="ptx" aria-label="離開">×</button><div class="prog"><i id="ptp"></i></div><span class="combo" id="ptn"></span></div><div class="sq" id="ptq"><div class="mut" style="text-align:center;margin-top:40px">準備題目中…</div></div><div class="sfb" id="ptf"></div></div>`;
+ $('ptx').onclick=()=>{PT=null;closeOv()};
+ let idx;try{idx=await DICT.get('idx.json')}catch(e){$('ptq').innerHTML='<div class="card">要連上網路才能做程度測驗喔</div>';return}
+ const pool=LB.map(([a,b])=>idx.filter(r=>r[3]>a&&r[3]<=b&&/^[a-z]{3,}$/.test(r[0])&&r[1]&&!/人名|姓氏|地名|縮寫|字母|名）|男子名|女子名|（美）|（英）|…|\.\.\./.test(r[1])&&r[1].length<=14));
+ PT={pool,band:2,n:0,N:20,res:LB.map(()=>[0,0]),used:new Set(),hist:[],fromOnb};nextPT()}
+function nextPT(){if(!PT)return;if(PT.n>=PT.N)return ptResult();
+ const P=PT.pool[PT.band];let w;for(let k=0;k<50;k++){const c=P[rnd(P.length)];if(!PT.used.has(c[0])){w=c;break}}if(!w)w=P[rnd(P.length)];PT.used.add(w[0]);
+ const others=shuf(P.filter(r=>r[0]!==w[0]&&r[1]!==w[1]&&r[2]===w[2])).slice(0,8);const pick=[];for(const o of others.concat(shuf(P).slice(0,8))){if(pick.length>=3)break;if(o[0]!==w[0]&&!pick.some(p=>p[1]===o[1])&&o[1]!==w[1])pick.push(o)}
+ const opts=shuf([w].concat(pick));PT.cur=w;
+ $('ptp').style.width=(PT.n/PT.N*100)+'%';$('ptn').textContent=`${PT.n+1}/${PT.N}`;
+ $('ptq').innerHTML=`<div class="qt">這個字是什麼意思？</div><div class="wrow"><h1 class="word">${esc(w[0])}</h1><button class="spk" data-say="${esc(w[0])}" aria-label="發音">${spkI}</button></div><div class="opts" id="pto">${opts.map((o,i)=>`<button class="opt" data-pw="${esc(o[0])}"><span class="k">${i+1}</span>${esc(o[1])}</button>`).join('')}</div>`;
+ $('ptf').innerHTML=`<button class="btn w" id="ptdk">不知道，跳過</button>`;
+ $('pto').querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>ansPT(b.dataset.pw===w[0],b));$('ptdk').onclick=()=>ansPT(false,null);popEl($('ptq'))}
+function ansPT(ok,btn){if(!PT||PT.lock)return;PT.lock=true;const r=PT.res[PT.band];r[1]++;if(ok)r[0]++;PT.hist.push([PT.band,ok]);
+ if(btn){$('pto').querySelectorAll('[data-pw]').forEach(x=>{x.disabled=true;if(x.dataset.pw===PT.cur[0])x.classList.add('ok')});if(!ok)btn.classList.add('no');sfx(ok?'ok':'no')}else sfx('tap');
+ setTimeout(()=>{if(!PT)return;PT.lock=false;PT.n++;PT.band=Math.max(0,Math.min(LB.length-1,PT.band+(ok?1:-1)));nextPT()},btn?650:200)}
+function ptEstimate(){const R=PT.res;let lo=-1,hi=LB.length;for(let i=0;i<LB.length;i++){if(R[i][1])break;lo=i}
+ const tested=R.map((r,i)=>r[1]?i:-1).filter(i=>i>=0);const top=Math.max(...tested),bot=Math.min(...tested);let v=0;
+ LB.forEach(([a,b],i)=>{const W=b-a;let p;if(R[i][1])p=Math.max(0,(R[i][0]/R[i][1]-.25)/.75);else p=i<bot?1:i>top?0:.5;v+=W*Math.min(1,Math.max(0,p))});return Math.round(v/100)*100}
+function ptResult(){const v=Math.max(300,ptEstimate()),[cf,cn]=CEFR(v),bk=recBook(v),b=BOOKS.find(x=>x[0]===bk),g=recGoal(v);PT=null;sfx('win');
+ $('ptp').style.width='100%';$('ptn').textContent='';
+ $('ptq').innerHTML=`<div class="res"><span style="width:110px">${capy('happy')}</span><div class="mut">你的英文單字量大約</div><h1 class="word" style="font-size:52px;margin:0">${v.toLocaleString()}<span style="font-size:22px"> 字</span></h1><div class="lvlb"><b>${cf}</b>${cn}</div>
+ <div class="card" style="text-align:left;display:flex;flex-direction:column;gap:10px;width:100%">
+  <div>📘 推薦詞書：<b>${b[1]}</b></div>
+  <div>🌱 每天新單字：<b>${g} 個</b></div>
+  <label class="tgl"><input type="checkbox" id="ptSkip" checked> <span>自動跳過比你程度簡單的常用字（大約前 ${Math.round(v*.7/100)*100} 個常用字）</span></label>
+  <label class="tgl"><input type="checkbox" id="ptDiff" checked> <span>題目難度跟著我的答題狀況自動調整</span></label>
+ </div><div class="mut" style="font-size:13px">測驗只是估計，之後可以在「學習」頁重新測、或在「設定」調整。</div></div>`;
+ $('ptf').innerHTML=`<button class="btn w" id="ptKeep">先不要套用</button><button class="btn" id="ptApply">套用到我的學習</button>`;
+ $('ptKeep').onclick=()=>{S.level={v,at:today(),cf};save();closeOv()};
+ $('ptApply').onclick=()=>{S.level={v,at:today(),cf};S.deck='bk_'+bk;S.goal=g;S.skipRank=$('ptSkip').checked?Math.round(v*.7):0;S.adapt=$('ptDiff').checked?'auto':'normal';if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();bookReady();closeOv();toast(`已切換到「${b[1]}」，每天 ${g} 個新字`)}}
+/* 太簡單的字自動跳過 */
+const tooEasy=w=>S.skipRank&&w.rk&&w.rk<S.skipRank&&!S.words[w.id];
+/* 適性難度：看最近 30 題的正確率 */
+function accNow(){const a=S.recent||[];if(a.length<10)return null;return a.reduce((s,x)=>s+x,0)/a.length}
+function diffMode(){const m=S.adapt||'auto';if(m!=='auto')return m;const a=accNow();return a===null?'normal':a<.7?'easy':a>.9?'hard':'normal'}
+function knowIt(){const it=SS.q[SS.i],w=it.w;S.words[w.id]={b:5,due:now()+86400000*60,n:1,l:0,at:now(),k:1};SS.q=SS.q.filter((q,i)=>i<=SS.i||q.w.id!==w.id);SS.total=SS.q.length;SS.done++;SS.i++;SS.fresh=SS.fresh.filter(x=>x!==w.id);save();sfx('pop');toast(`<b class="en">${esc(w.w)}</b> 已標記為會了，不會再出現`);renderQ()}
+
 function lexList(){const L=S.lex;if(!L)return[];const cs=new Set(S.custom.map(c=>c.id));const o=[];for(const id in L)if(!cs.has(id))o.push(Object.assign({id,ex:'',exZh:'',tip:''},L[id]));return o}
 function hiWord(sent,e){const forms=[e.w].concat(Object.values(e.x||{})).filter(Boolean).sort((a,b)=>b.length-a.length).map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));let h=esc(sent);if(!forms.length)return h;try{h=h.replace(new RegExp('\\b('+forms.join('|')+')\\b','gi'),'<b class="hl">$1</b>')}catch(err){}return h}
 function usageHTML(e){let h='';
@@ -950,7 +999,7 @@ const dueList=()=>ALL().filter(w=>isDue(w.id)).sort((a,b)=>st(a.id).due-st(b.id)
 const mastered=()=>ALL().filter(w=>st(w.id).b>=4);
 const kindOf=w=>/^v/.test(w.pos)?'tree':/^adj/.test(w.pos)?'flower':/^n/.test(w.pos)?'house':'mush';
 const deckWords=d=>isBook(d)?(BK[d.slice(3)]||[]):ALL().filter(w=>w.deck===d);
-function newPool(){const order=[S.deck].concat(DECKS.map(d=>d.id).filter(d=>d!==S.deck&&d!=='my'));const seen=new Set();return order.flatMap(d=>deckWords(d)).filter(w=>!st(w.id).b&&!seen.has(w.id)&&seen.add(w.id))}
+function newPool(){const order=[S.deck].concat(DECKS.map(d=>d.id).filter(d=>d!==S.deck&&d!=='my'));const seen=new Set();return order.flatMap(d=>deckWords(d)).filter(w=>!st(w.id).b&&!tooEasy(w)&&!seen.has(w.id)&&seen.add(w.id))}
 const newToday=()=>S.newDays[today()]||0;
 const newLeft=()=>Math.max(0,S.goal-newToday());
 const stars=()=>{const s=learned().length+mastered().length;return s>=140?5:s>=80?4:s>=40?3:s>=15?2:1};
@@ -1038,7 +1087,7 @@ $('isl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g
 
 /* ================= daily new words ================= */
 function dailyPack(){const t=today(),b=bookOf(S.deck);if(S.dp&&S.dp.d===t&&b&&S.dp.bk!==b[0]&&!S.dp.ids.some(id=>st(id).b))S.dp=null;
- if(!S.dp||S.dp.d!==t){const ids=[];let fb=0;if(b&&BK[b[0]]){for(const w of BK[b[0]]){if(!st(w.id).b)ids.push(w.id);if(ids.length>=10)break}}
+ if(!S.dp||S.dp.d!==t){const ids=[];let fb=0;if(b&&BK[b[0]]){for(const w of BK[b[0]]){if(!st(w.id).b&&!tooEasy(w))ids.push(w.id);if(ids.length>=10)break}}
   else{fb=b?1:0;let i=S.dpi||0,guard=0;while(ids.length<10&&guard<BANK.length){const w=BANK[i%BANK.length];if(!st(w.id).b)ids.push(w.id);i++;guard++}S.dpi=i%BANK.length}
   S.dp={d:t,ids,fb,bk:b?b[0]:''};saveLocal()}return S.dp}
 function renderPack(){const P=dailyPack(),ws=P.ids.map(byId).filter(Boolean),left=ws.filter(w=>!st(w.id).b);const [y,m,d]=today().split('-');
@@ -1136,7 +1185,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* learn view */
 function renderLearn(){
  const d=dueList().length,n=Math.min(newLeft(),newPool().length),L=learned().length;
- const M=[['daily','今日學習','新單字介紹＋多種題型，答錯的會再出現。',`新 ${n}・複習 ${Math.min(d,40)}`,'#5ec26a','<path d="M12 20V10M12 11C12 6 8 4 4 4c0 4 3 7 8 7zM12 9c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#fff"/>'],
+ const M=[['level','我的程度',S.level?'重新測一次，看看單字量有沒有變多。':'2 分鐘估算你的單字量，推薦適合的詞書和難度。',S.level?`約 ${S.level.v.toLocaleString()} 字・${S.level.cf}`:'還沒測過','#8e6cd8','<path d="M4 20V14M10 20V9M16 20V5M22 20H2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>'],['daily','今日學習','新單字介紹＋多種題型，答錯的會再出現。',`新 ${n}・複習 ${Math.min(d,40)}`,'#5ec26a','<path d="M12 20V10M12 11C12 6 8 4 4 4c0 4 3 7 8 7zM12 9c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#fff"/>'],
   ['review','澆水複習','只複習到期的單字，幫口渴的植物澆水。',`${d} 個要澆水`,'#5bbcf5','<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="#fff"/>'],
   ['quick','3 分鐘快速複習','零碎時間也能學：8 題就結束。',`${Math.min(8,L)} 題`,'#4db6ac','<circle cx="12" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 9v4l3 2M9 3h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'],
   ['hard','錯題特訓','專門練你答錯過的字。',`${hardList().length} 個常錯字`,'#ff7b6b','<path d="M12 3l9 16H3z" fill="#fff"/><path d="M12 9v5" stroke="#ff7b6b" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.3" fill="#ff7b6b"/>'],
@@ -1150,7 +1199,7 @@ function renderLearn(){
   return `<button class="area" data-d="${id}" aria-pressed="${S.deck===id}"><span class="dot bk" style="background:${col}">${n.slice(0,1)}</span><span><b>${n}</b> <span class="mut">${l}/${tot}</span><div class="bar"><i style="width:${tot?l/tot*100:0}%"></i></div></span><span class="mut">${S.deck===id?(ws?'學習中':'載入中…'):''}</span></button>`}).join('')+`<div class="agrp">柚柚精選・SAT 主題小島</div>`+DECKS.map(dk=>{const ws=deckWords(dk.id),l=ws.filter(w=>st(w.id).b>0).length;if(dk.id==='my'&&!ws.length)return'';
   return `<button class="area" data-d="${dk.id}" aria-pressed="${S.deck===dk.id}"><span class="dot" style="background:${dk.c}"><svg width="20" height="20"><use href="#s-${DICON[DECKS.indexOf(dk)]}"/></svg></span><span><b>${dk.n}</b> <span class="mut">${l}/${ws.length}</span><div class="bar"><i style="width:${ws.length?l/ws.length*100:0}%"></i></div></span><span class="mut">${S.deck===dk.id?'學習中':''}</span></button>`}).join('')}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sfx('tap');const m=b.dataset.m;
- if(m==='daily')startSession(dueList().length||Math.min(newLeft(),newPool().length)?'daily':'more');if(m==='review'){if(!dueList().length)return toast('現在沒有口渴的植物，太棒了！');startSession('review')}if(m==='flash')startFlash();if(m==='match')startMatch();if(m==='quick')startSession('quick');if(m==='spell')startSession('spell');if(m==='relax')openRelax();if(m==='fish')openFishing();if(m==='hard')startSession('hard')});
+ if(m==='daily')startSession(dueList().length||Math.min(newLeft(),newPool().length)?'daily':'more');if(m==='review'){if(!dueList().length)return toast('現在沒有口渴的植物，太棒了！');startSession('review')}if(m==='flash')startFlash();if(m==='match')startMatch();if(m==='quick')startSession('quick');if(m==='spell')startSession('spell');if(m==='relax')openRelax();if(m==='fish')openFishing();if(m==='hard')startSession('hard');if(m==='level')placeTest()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.deck=b.dataset.d;save();sfx('tap');renderLearn();const bk=bookOf(S.deck);if(bk)loadBook(bk[0]).then(()=>{if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;renderLearn();if($('dpack'))renderPack()}).catch(()=>toast('要連上網路才能下載詞書'))});
 
 /* dictionary */
@@ -1248,6 +1297,9 @@ function settingsSheet(){
  openSheet(`<h3>設定</h3><label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
  <p class="mut" style="font-size:12px;margin:0">字典資料：ECDICT（MIT 授權）・例句：Tatoeba.org（CC-BY 2.0 FR）・繁體轉換：OpenCC</p>
  ${a2hsCan()?'<div class="fld"><span>手機桌面</span><div class="tg"><button id="sA2">把 Vocaland 加到主畫面</button></div></div>':''}
+ <div class="fld"><span>我的程度${S.level?`：約 ${S.level.v.toLocaleString()} 字（${S.level.cf}）`:''}</span><div class="tg"><button id="sLv">${S.level?'重新測驗':'做程度測驗'}</button></div></div>
+ <div class="fld"><span>題目難度</span><div class="tg" id="sAd">${[['auto','自動調整'],['easy','簡單'],['normal','標準'],['hard','挑戰']].map(([k,n])=>`<button data-ad="${k}" aria-pressed="${(S.adapt||'auto')===k}">${n}</button>`).join('')}</div></div>
+ <div class="fld"><span>跳過太簡單的字</span><div class="tg" id="sSk">${[[0,'不跳過'],[1000,'前 1000'],[2000,'前 2000'],[3000,'前 3000'],[5000,'前 5000']].concat(S.skipRank&&![0,1000,2000,3000,5000].includes(S.skipRank)?[[S.skipRank,'前 '+S.skipRank]]:[]).map(([k,n])=>`<button data-sk="${k}" aria-pressed="${(S.skipRank||0)===k}">${n}</button>`).join('')}</div></div>
  <div class="fld"><span>每天新單字目標</span><div class="tg">${[5,10,15,20].map(n=>`<button data-g="${n}" aria-pressed="${S.goal===n}">${n} 個</button>`).join('')}</div></div>
  <div class="fld"><span>新單字自動發音</span><div class="tg"><button data-au="1" aria-pressed="${S.auto}">開</button><button data-au="0" aria-pressed="${!S.auto}">關</button></div></div>
  <div class="fld"><span>動態效果（海浪、雲、蝴蝶、島民散步）</span><div class="tg"><button data-mo="1" aria-pressed="${S.motion!==false}">開</button><button data-mo="0" aria-pressed="${S.motion===false}">關</button></div></div>
@@ -1262,7 +1314,7 @@ function settingsSheet(){
  $('sReset').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='真的要全部清掉嗎？再按一次';return}const keep={island:S.island,name:S.name};S=Object.assign(DEF(),keep,{lastOpen:today()});save();closeSheet();renderView();toast('小島重新開始了')};
  $('sBk').onclick=backupSheet;$('sTour').onclick=()=>tour(0);
  $('sOk').onclick=()=>{S.island=$('sIs').value.trim().slice(0,12);S.name=$('sNm').value.trim().slice(0,12);save();closeSheet();renderView()}}
-$('bSet').onclick=()=>{settingsSheet();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true)};
+$('bSet').onclick=()=>{settingsSheet();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true);if($('sLv'))$('sLv').onclick=()=>{closeSheet();placeTest()};if($('sAd'))$('sAd').onclick=e=>{const b=e.target.closest('[data-ad]');if(!b)return;S.adapt=b.dataset.ad;save();$('sAd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.ad==='auto'?'會依照你的答對率自動調整題型':'題目難度已調整')};if($('sSk'))$('sSk').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skipRank=+b.dataset.sk;if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();$('sSk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 
 /* residents */
 function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned();const t=today(),cnt=S.rq[t]||0;
@@ -1276,7 +1328,7 @@ function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned(
 
 /* ================= learning session ================= */
 let SS=null;
-function qTypes(w,b){const t=[];const c=clozeOf(w);if(b<=1)t.push('mc','mc');if(b<=2)t.push('rmc');if(canSpeak())t.push('listen');if(c&&b>=2)t.push('cloze');if(b>=3)t.push('type','rmc');if(b>=4&&c)t.push('type');return t}
+function qTypes(w,b){const t=[];const c=clozeOf(w);if(b<=1)t.push('mc','mc');if(b<=2)t.push('rmc');if(canSpeak())t.push('listen');if(c&&b>=2)t.push('cloze');if(b>=3)t.push('type','rmc');if(b>=4&&c)t.push('type');const m=diffMode();if(m==='easy'){const u=t.filter(x=>x!=='type');t=u.length?u.concat('mc'):['mc','rmc']}if(m==='hard'){if(b>=1)t.push('type');if(c)t.push('cloze')}return t}
 function startSession(kind,ids){
  if(placing)endPlace();
  let due=kind==='more'||kind==='ids'?[]:dueList().slice(0,40);let early=new Set();
@@ -1287,7 +1339,7 @@ function startSession(kind,ids){
  const q=[];const revQ=shuf(due).map(w=>({type:kind==='spell'?'type':(()=>{const t=qTypes(w,st(w.id).b);return t[rnd(t.length)]})(),w,rev:true}));
  for(let i=0;i<fresh.length;i+=3){const ch=fresh.slice(i,i+3);
   ch.forEach(w=>{q.push({type:'intro',w,isNew:true});q.push({type:'mc',w,isNew:true})});
-  ch.forEach(w=>{const opts=['rmc',canSpeak()?'listen':'rmc',clozeOf(w)?'cloze':'rmc'];q.push({type:opts[rnd(3)],w,isNew:true})});
+  ch.forEach(w=>{const dm=diffMode(),opts=dm==='easy'?['mc','rmc','rmc']:dm==='hard'?['type',clozeOf(w)?'cloze':'type',canSpeak()?'listen':'rmc']:['rmc',canSpeak()?'listen':'rmc',clozeOf(w)?'cloze':'rmc'];q.push({type:opts[rnd(3)],w,isNew:true})});
   q.push(...revQ.splice(0,3))}
  q.push(...revQ);
  SS={q,i:0,total:q.length,done:0,ok:0,ans:0,combo:0,maxC:0,wrong:new Set(),fresh:fresh.map(w=>w.id),rev:due.map(w=>w.id),kind,early};
@@ -1301,7 +1353,7 @@ function renderQ(){
  if(SS.i>=SS.q.length)return finish();
  const it=SS.q[SS.i],w=it.w;prog();const sq=$('sq'),fb=$('sfb');fb.className='sfb';fb.innerHTML='';let h='';
  if(it.type==='intro'){h=`<span class="tag">新單字</span><div class="wrow"><h1 class="word">${esc(w.w)}</h1><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button></div><div><span class="pos">${esc(w.pos)}</span> <span class="zh">${esc(w.zh)}</span></div>${exHTML(w)}${tipHTML(w)}<button class="btn s w" id="rep" style="align-self:flex-start">跟著念 <span id="repd" class="en">○ ○ ○</span></button>`;
-  sq.innerHTML=h;{let n=0;$('rep').onclick=()=>{say(w.w);n=Math.min(3,n+1);$('repd').textContent=['●','●','●'].slice(0,n).concat(['○','○','○'].slice(n)).join(' ');if(n===3){sfx('ok');$('rep').style.background='var(--okbg)'}}}fb.innerHTML=`<div class="msg" style="display:flex;align-items:center;gap:8px"><span style="width:52px;flex:none">${capy('talk')}</span>看完記住，等一下考你！</div><button class="btn" id="go">記住了！</button>`;$('go').onclick=()=>{SS.done++;SS.i++;sfx('pop');renderQ()};
+  sq.innerHTML=h;{let n=0;$('rep').onclick=()=>{say(w.w);n=Math.min(3,n+1);$('repd').textContent=['●','●','●'].slice(0,n).concat(['○','○','○'].slice(n)).join(' ');if(n===3){sfx('ok');$('rep').style.background='var(--okbg)'}}}fb.innerHTML=`<div class="msg" style="display:flex;align-items:center;gap:8px"><span style="width:52px;flex:none">${capy('talk')}</span>看完記住，等一下考你！</div><button class="btn w" id="kn">我已經會了</button><button class="btn" id="go">記住了！</button>`;$('go').onclick=()=>{SS.done++;SS.i++;sfx('pop');renderQ()};$('kn').onclick=knowIt;
   if(S.auto)say(w.w);popEl(sq);if(!w.ex&&AI)enrich(w).then(nw=>{if(nw&&SS&&SS.q[SS.i]&&SS.q[SS.i].type==='intro'&&SS.q[SS.i].w.id===w.id){SS.q[SS.i].w=nw;const ex=exHTML(nw)+tipHTML(nw);if(ex){const d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:12px';d.innerHTML=ex;$('sq').appendChild(d)}}});return}
  let opts=null;
  if(it.type==='mc'){h=`<div class="qt">這個單字是什麼意思？</div><div class="wrow"><h1 class="word">${esc(w.w)}</h1><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button></div>`;opts=shuf([w].concat(distract(w,'zh'))).map(o=>({id:o.id,t:o.zh,en:false}))}
@@ -1319,7 +1371,7 @@ function renderQ(){
   $('typ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('chk').click()}});popEl(sq);setTimeout(()=>$('typ').focus(),60)}}
 function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 function pick(b){const it=SS.q[SS.i];if(SS.lock)return;const ok=b.dataset.o===it.w.id;$('opts').querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===it.w.id)x.classList.add('ok')});if(!ok)b.classList.add('no');judge(ok,b)}
-function judge(ok,btn,inp){const it=SS.q[SS.i],w=it.w;SS.lock=true;SS.ans++;S.days[today()]=(S.days[today()]||0)+1;const fb=$('sfb');
+function judge(ok,btn,inp){const it=SS.q[SS.i],w=it.w;SS.lock=true;SS.ans++;S.recent=(S.recent||[]).concat(ok?1:0).slice(-30);S.days[today()]=(S.days[today()]||0)+1;const fb=$('sfb');
  if(inp){inp.classList.add(ok?'ok':'no');inp.disabled=true}
  if(ok){SS.ok++;SS.combo++;SS.maxC=Math.max(SS.maxC,SS.combo);if(!it.again)SS.done++;sfx('ok');vib(25);track('ok');if(SS.combo>=5)track('combo',SS.combo);if(SS.combo===5||SS.combo===10||SS.combo===15){toast(`連續答對 ${SS.combo} 題！手感超好`);leaves(8)}
   fb.className='sfb ok';fb.innerHTML=`<div class="msg" style="display:flex;align-items:center;gap:8px"><span style="width:52px;flex:none">${capy('happy')}</span><span>${PRAISE[rnd(PRAISE.length)]}${SS.combo>=3?`<small>連續答對 ${SS.combo} 題！</small>`:''}<small class="en">${esc(w.w)}・${esc(w.zh)}</small></span></div><button class="btn" id="nx">繼續</button>`;
@@ -1436,10 +1488,12 @@ function onboard(){ONB=true;$('ov').hidden=false;document.body.style.overflow='h
  <label class="fld" style="width:100%;text-align:left"><span>你的名字</span><input id="oNm" maxlength="12" placeholder="島主的名字"></label>
  <div class="fld" style="width:100%;text-align:left"><span>每天想種幾個新單字？（之後可以在設定改）</span><div class="tg" id="oGoal">${[[5,'輕鬆'],[10,'普通'],[15,'認真'],[20,'衝刺']].map(([n,l])=>`<button data-og="${n}" aria-pressed="${n===10}">${l} ${n} 個</button>`).join('')}</div></div>
  <div class="fld" style="width:100%;text-align:left"><span>想從哪一本開始背？（隨時可以換）</span><div class="tg" id="oBook">${BOOKS.slice(0,7).map(([c,n])=>`<button data-ob="bk_${c}" aria-pressed="${c==='gk'}">${n}</button>`).join('')}<button data-ob="d1" aria-pressed="false">SAT 精選</button></div></div>
+ <button class="btn w" id="oTest" style="width:100%">不確定程度？上島後先做 2 分鐘程度測驗</button>
  <button class="btn big" id="oGo">上島！</button><div class="mut">內建 15 萬字大字典＋8 本考試詞書，查得到的字都能種到島上。</div></div></div>`;S.deck='bk_gk';
  $('oBook').onclick=e=>{const b=e.target.closest('[data-ob]');if(!b)return;S.deck=b.dataset.ob;$('oBook').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('oGoal').onclick=e=>{const b=e.target.closest('[data-og]');if(!b)return;S.goal=+b.dataset.og;$('oGoal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
- $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();bookReady();closeOv();show('home');setTimeout(()=>tour(0),900);setTimeout(()=>a2hsAsk(),2000);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
+ let oT=false;$('oTest').onclick=()=>{oT=!oT;$('oTest').textContent=oT?'✓ 上島後會先做程度測驗':'不確定程度？上島後先做 2 分鐘程度測驗';$('oTest').classList.toggle('on',oT)};
+ $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();bookReady();closeOv();show('home');if(oT){S.tour=1;setTimeout(()=>placeTest(true),500)}else setTimeout(()=>tour(0),900);setTimeout(()=>a2hsAsk(),2000);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
 function daily(){if(!S.island)return;const t=today(),yd=dstr(now()-DAY);
  if(S.lastStudy&&S.lastStudy!==t&&S.lastStudy!==yd&&S.streak>0){const gap=Math.round((new Date(yd+'T12:00')-new Date(S.lastStudy+'T12:00'))/DAY);
   if(gap>0&&(S.freeze||0)>=gap){S.freeze-=gap;S.lastStudy=yd;setTimeout(()=>{toast(`連續護身符幫你保住了 ${S.streak} 天紀錄！`);leaves(10)},700)}
