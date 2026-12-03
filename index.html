@@ -197,6 +197,7 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 #pb .edi{width:68px;height:68px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 70%,light-dark(#eaf7dc,#3a4a36) 0,light-dark(#d9efc7,#2f3d2c) 70%)}#pb .edi img,#pb .edi svg{width:64px;height:64px;object-fit:contain}
 #pb .edc b{font-size:12px;line-height:1.25;text-align:center;font-weight:800}#pb .edc em{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;font-weight:800;background:#ff8a65;color:#fff;border-radius:999px;padding:1px 6px}
 #pb .edempty{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut)}
+#ov .ckp{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}#ov .ckp input{width:18px;height:18px}
 #sh .rbub{margin-top:12px;background:var(--panel2);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.5;position:relative}#sh .rbub:before{content:'';position:absolute;left:30px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--panel2)}#sh .rbub.pop{animation:rbpop .3s}@keyframes rbpop{0%{transform:scale(.96)}60%{transform:scale(1.02)}}
 #sh .rtask{margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}#sh .rtask .pbar{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden}#sh .rtask .pbar i{display:block;height:100%;background:var(--green);border-radius:6px}
 #sh .ropts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -1226,7 +1227,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-1818';
+const APP_VER='2026.12.03-1829';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1955,15 +1956,14 @@ function startSession(kind,ids){
  const fresh=ids?ids.map(byId).filter(w=>w&&!st(w.id).b):newPool().slice(0,nn);
  if(!due.length&&!fresh.length){toast('目前沒有要學的字');return}
  const q=[];const revQ=shuf(due).map(w=>({type:kind==='spell'?'type':(()=>{const t=qTypes(w,st(w.id).b);return t[rnd(t.length)]})(),w,rev:true}));
- for(let i=0;i<fresh.length;i+=3){const ch=fresh.slice(i,i+3);
-  ch.forEach(w=>{q.push({type:'intro',w,isNew:true});q.push({type:'mc',w,isNew:true})});
-  ch.forEach(w=>{const dm=diffMode(),opts=dm==='easy'?['mc','rmc','rmc']:dm==='hard'?['type',clozeOf(w)?'cloze':'type',canSpeak()?'listen':'rmc']:['rmc',canSpeak()?'listen':'rmc',clozeOf(w)?'cloze':'rmc'];q.push({type:opts[rnd(3)],w,isNew:true})});
-  q.push(...revQ.splice(0,3))}
+ for(const w of fresh){q.push({type:'intro',w,isNew:true});q.push({type:'mc',w,isNew:true});
+  {const dm=diffMode(),opts=dm==='easy'?['mc','rmc','rmc']:dm==='hard'?['type',clozeOf(w)?'cloze':'type',canSpeak()?'listen':'rmc']:['rmc',canSpeak()?'listen':'rmc',clozeOf(w)?'cloze':'rmc'];q.push({type:opts[rnd(3)],w,isNew:true})}
+  q.push(...revQ.splice(0,2))}
  q.push(...revQ);
- SS={q,i:0,total:q.length,done:0,ok:0,ans:0,combo:0,maxC:0,wrong:new Set(),fresh:fresh.map(w=>w.id),rev:due.map(w=>w.id),kind,early};
+ SS={q,i:0,total:q.length,done:0,ok:0,ans:0,combo:0,maxC:0,wrong:new Set(),fresh:fresh.map(w=>w.id),rev:due.map(w=>w.id),kind,early,cf:[],cr:[],coins:0,grown:[],watered:0,noAsk:false};
  $('ov').hidden=false;document.body.style.overflow='hidden';
  $('ov').innerHTML=`<div class="ovw"><div class="sbar"><button class="x" id="sx" aria-label="離開">×</button><div class="prog"><i id="sp"></i></div><span class="combo" id="sc"></span></div><div class="sq" id="sq"></div><div class="sfb" id="sfb"></div></div>`;
- $('sx').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';toast('再按一次 × 離開，這一輪進度不會存');setTimeout(()=>{if($('sx'))$('sx').dataset.c=''},2500);return}closeOv()};
+ $('sx').onclick=()=>stopSession();
  renderQ()}
 function closeOv(){ONB=false;$('ov').hidden=true;$('ov').innerHTML='';document.body.style.overflow='';SS=null;FC=null;MG&&clearInterval(MG.tm);MG=null;renderView()}
 function prog(){$('sp').style.width=Math.min(100,SS.done/SS.total*100)+'%';$('sc').textContent=SS.combo>=3?`連對 ${SS.combo}`:''}
@@ -1995,38 +1995,50 @@ function judge(ok,btn,inp){const it=SS.q[SS.i],w=it.w;SS.lock=true;SS.ans++;S.re
   fb.className='sfb ok';fb.innerHTML=`<div class="msg" style="display:flex;align-items:center;gap:8px"><span style="width:52px;flex:none">${capy('happy')}</span><span>${PRAISE[rnd(PRAISE.length)]}${SS.combo>=3?`<small>連續答對 ${SS.combo} 題！</small>`:''}<small class="en">${esc(w.w)}・${esc(w.zh)}</small></span></div><button class="btn" id="nx">繼續</button>`;
   if(it.type!=='listen'&&it.type!=='type'&&S.auto)say(w.w)}
  else{SS.combo=0;SS.wrong.add(w.id);if(!it.again)SS.done++;sfx('no');vib([30,40,30]);shake($('sq'));
-  SS.miss=SS.miss||{};SS.miss[w.id]=(SS.miss[w.id]||0)+1;const re=SS.miss[w.id]<=2;if(re)SS.q.splice(Math.min(SS.q.length,SS.i+4),0,{type:'mc',w,again:true,isNew:it.isNew});
+  SS.miss=SS.miss||{};SS.miss[w.id]=(SS.miss[w.id]||0)+1;const re=SS.miss[w.id]<=2;if(re)SS.q.splice(Math.min(SS.q.length,SS.i+(it.isNew?2:4)),0,{type:'mc',w,again:true,isNew:it.isNew});
   fb.className='sfb no';fb.innerHTML=`<div class="msg"><span>答案是 <b class="en" style="font-size:20px">${esc(w.w)}</b>・${esc(w.zh)}</span>${w.tip?`<small>${esc(w.tip)}</small>`:''}${re?'<small>這個字等一下會再出現一次</small>':''}</div><button class="btn o" id="nx">繼續</button>`;say(w.w)}
  prog();$('nx').onclick=next;$('nx').focus({preventScroll:true})}
-function next(){SS.lock=false;SS.i++;renderQ()}
+function commitWord(id,isNew){if(!SS||SS.cf.includes(id)||SS.cr.includes(id))return;const t=now();
+ if(isNew){const o=S.words[id]||{},wrong=SS.wrong.has(id);S.words[id]=Object.assign(o,{b:1,due:t+(wrong?4*36e5:DAY),n:(o.n||0)+1,l:o.l||0,at:t});SS.cf.push(id);SS.coins+=5;S.coins+=5;S.newDays[today()]=newToday()+1;track('new',1)}
+ else{const o=S.words[id];if(!o)return;o.n=(o.n||0)+1;SS.cr.push(id);
+  if(SS.wrong.has(id)){o.b=Math.max(1,o.b-(SS.early.has(id)?1:2));o.l=(o.l||0)+1;o.due=t+DAY}else if(SS.early.has(id)){SS.coins+=1;S.coins+=1}else{const was=o.b;o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;SS.coins+=3;S.coins+=3;SS.watered++;track('water',1);if(was<4&&o.b>=4)SS.grown.push(id)}}
+ save();renderTop&&renderTop()}
+function next(){SS.lock=false;const it=SS.q[SS.i],w=it&&it.w;SS.i++;
+ if(w&&!SS.q.slice(SS.i).some(x=>x.w.id===w.id)){const isNew=SS.fresh.includes(w.id);commitWord(w.id,isNew);
+  const left=SS.fresh.filter(id=>!SS.cf.includes(id)).length;if(isNew&&left>0&&!SS.noAsk)return checkpoint(w,left)}
+ renderQ()}
+function checkpoint(w,left){prog();const sq=$('sq'),fb=$('sfb');fb.className='sfb';
+ sq.innerHTML=`<div class="res"><div class="cp" style="width:96px">${capy('happy')}</div><h1 style="font-size:24px">學會了「<span class="en">${esc(w.w)}</span>」！</h1><div class="mut">${esc(w.zh)}・已經存好了</div>
+ <div class="rk"><div><b>${SS.cf.length}</b><span>這一輪學會</span></div><div><b>${left}</b><span>還有新字</span></div><div><b>+${SS.coins}</b><span>葉子幣</span></div></div>
+ <label class="ckp"><input type="checkbox" id="ckNo"> 這一輪不用再問我，直接一路學下去</label></div>`;
+ fb.innerHTML=`<button class="btn w" id="ckStop">先到這裡</button><button class="btn" id="ckGo">下一個單字</button>`;popEl(sq);sfx('win');
+ $('ckGo').onclick=()=>{SS.noAsk=$('ckNo').checked;renderQ()};$('ckStop').onclick=()=>finish();$('ckGo').focus({preventScroll:true})}
+function stopSession(){if(!SS){closeOv();return}const cur=SS.q[SS.i];if(cur&&SS.lock){next();if(!SS||$('ov').hidden)return}
+ if(SS.cf.length||SS.cr.length)return finish();closeOv();toast('這一輪還沒學完任何一個字，下次再來～')}
 addEventListener('keydown',e=>{if(!SS||$('ov').hidden)return;if(e.target.tagName==='INPUT')return;
  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#opts [data-o]')[+e.key-1];if(b&&!b.disabled)b.click()}
  else if(e.key==='Enter'){const n=$('nx')||$('go');if(n){e.preventDefault();n.click()}}});
 function finish(){
- const t=now(),planted=[],grown=[];let coins=0;
- for(const id of SS.fresh){const o=S.words[id]||{};const wrong=SS.wrong.has(id);S.words[id]=Object.assign(o,{b:1,due:t+(wrong?4*36e5:DAY),n:(o.n||0)+1,l:o.l||0,at:t});
-  coins+=5}
- S.newDays[today()]=newToday()+SS.fresh.length;
- let watered=0;for(const id of SS.rev){const o=S.words[id];if(!o)continue;o.n=(o.n||0)+1;
-  if(SS.wrong.has(id)){o.b=Math.max(1,o.b-(SS.early.has(id)?1:2));o.l=(o.l||0)+1;o.due=t+DAY}else if(SS.early.has(id)){coins+=1}else{const was=o.b;o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;coins+=3;watered++;if(was<4&&o.b>=4)grown.push(id)}
-  const cell=Object.keys(S.tiles).find(k=>S.tiles[k].t==='w'&&S.tiles[k].id===id);if(cell&&!SS.wrong.has(id))planted.push(cell)}
- const goalHit=newToday()>=S.goal&&!S.goalDay?.[today()];if(goalHit){S.goalDay=S.goalDay||{};S.goalDay[today()]=1;coins+=20}
+ const t=now(),planted=[],grown=SS.grown;let coins=SS.coins;
+ if(SS.i>=SS.q.length){for(const id of SS.fresh)commitWord(id,true);for(const id of SS.rev)commitWord(id,false);coins=SS.coins}
+ SS.fresh=SS.cf.slice();SS.rev=SS.cr.slice();
+ const goalHit=newToday()>=S.goal&&!S.goalDay?.[today()];if(goalHit){S.goalDay=S.goalDay||{};S.goalDay[today()]=1;coins+=20}if(SS.ended)return;SS.ended=true;
  const msr=bumpStreak();
  const moved=[];
  const lms=landmarks(planted);
- S.coins+=coins;save();
- if(SS.fresh.length)track('new',SS.fresh.length);if(watered)track('water',watered);if(SS.kind==='quick'||SS.kind==='hard'||SS.kind==='spell')track('quick');
+ if(goalHit)S.coins+=20;save();
+ if(SS.kind==='quick'||SS.kind==='hard'||SS.kind==='spell')track('quick');
  const tmr=ALL().filter(w=>{const o=st(w.id);return o.b>0&&o.due<=t+DAY}).length;
  SS.planted=planted;const acc=SS.ans?Math.round(SS.ok/SS.ans*100):100;
  $('sfb').className='sfb';$('sp').style.width='100%';
  $('sq').innerHTML=`<div class="res"><div class="cp">${capy(acc>=80?'happy':'talk')}</div><h1>${SS.fresh.length?'學好了！':SS.kind==='spell'?'拼字練習完成！':SS.kind==='quick'?'快速複習完成！':SS.kind==='hard'?'錯題特訓完成！':'複習完成！'}</h1>
  <div class="mut">${SS.fresh.length?`學會 ${SS.fresh.length} 個新單字`:''}${SS.fresh.length&&SS.rev.length?'，':''}${SS.rev.length?`複習了 ${SS.rev.length} 個字`:''}</div>
  <div class="rk"><div><b>${acc}%</b><span>正確率</span></div><div><b>+${coins}</b><span>葉子幣${goalHit?'（含目標獎勵 20）':''}</span></div><div><b>${SS.maxC}</b><span>最多連對</span></div><div><b>${S.streak}</b><span>連續天數</span></div></div>
- ${grown.length?`<div class="tip"><svg><use href="#s-spark"/></svg><div>${grown.length} 個字變成「精熟」，植物長大了！</div></div>`:''}
+ ${grown.length?`<div class="tip"><svg><use href="#s-spark"/></svg><div>${grown.length} 個字變成「精熟」了！</div></div>`:''}
  ${msr?`<div class="tip"><svg><use href="#s-sun"/></svg><div><b>連續 ${msr.ms} 天！</b>好習慣養成中，柚柚送你 ${msr.c} 葉子幣。</div></div>`:''}
  ${moved.length?`<div class="tip"><svg><use href="#s-star"/></svg><div>${moved.join('、')} 搬到你的島上了！點牠可以聊天喔。</div></div>`:''}
  ${lms.length?`<div class="tip"><svg><use href="#s-star"/></svg><div>島上蓋好了新地標：${lms.join('、')}！</div></div>`:''}
- <div class="mut">明天會有 ${tmr} 個字等你澆水，明天見！</div>
+ <div class="mut">明天會有 ${tmr} 個字要複習，明天見！</div>
  ${SS.wrong.size?`<div class="mut">這次答錯過的字：${[...SS.wrong].map(id=>esc(byId(id)?.w||'')).join('、')}</div>`:''}</div>`;
  $('sfb').innerHTML=`<button class="btn big" id="toIsl">去島上看看</button>${E3.ok?'<button class="btn big y" id="toSea">去海邊放鬆</button>':''}`;
  if($('toSea'))$('toSea').onclick=()=>{closeOv();openRelax()};
@@ -3151,7 +3163,7 @@ $('fxBtn').onclick=fishAction;$('fxX').onclick=closeFishing;$('fxDex').onclick=d
 /* ---------- 手機返回鍵：回上一層 ---------- */
 function navOpen(){return $('sh').classList.contains('on')?'sh':!$('ov').hidden?'ov':!$('room').hidden?'room':!$('fx').hidden?'fx':!$('rx').hidden?'rx':placing?'place':view!=='home'?'view':''}
 function navPush(){try{if(!(history.state&&history.state.vi))history.pushState({vi:1},'')}catch(e){}}
-function navBack(){const o=navOpen();if(o==='sh')closeSheet();else if(o==='ov'){if(SS||FC||MG)save();closeOv()}else if(o==='room')closeRoom();else if(o==='fx')closeFishing();else if(o==='rx')closeRelax();else if(o==='place')endPlace();else if(o==='view')show('home');return o}
+function navBack(){const o=navOpen();if(o==='sh')closeSheet();else if(o==='ov'){if(SS&&!SS.ended)stopSession();else{if(FC||MG)save();closeOv()}}else if(o==='room')closeRoom();else if(o==='fx')closeFishing();else if(o==='rx')closeRelax();else if(o==='place')endPlace();else if(o==='view')show('home');return o}
 addEventListener('popstate',()=>{const o=navBack();if(o&&navOpen())navPush()});
 {const mo=new MutationObserver(()=>{if(navOpen())navPush()});for(const id of ['sh','ov','room','fx','rx','pb'])if($(id))mo.observe($(id),{attributes:true,attributeFilter:['hidden','class']})}
 /* ================= 航海地圖 + 坐船動畫 ================= */
