@@ -1209,7 +1209,7 @@ async function fbLoad(){if(FB)return FB;const base=`https://www.gstatic.com/fire
  const app=A.initializeApp(FBC),auth=Au.getAuth(app);let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
  try{await Au.setPersistence(auth,Au.browserLocalPersistence)}catch(e){}FB={A,Au,F,app,auth,db};return FB}
 const learnedOf=st=>{try{return Object.values(st.words||{}).filter(o=>o&&o.b>0).length}catch(e){return 0}};
-function applyCloud(obj){const keepFlat=S.flat;S=Object.assign(DEF(),obj);if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();toast('已載入雲端進度')}
+function applyCloud(obj){if(ONB){ONB=false;closeOv()}const keepFlat=S.flat;S=Object.assign(DEF(),obj);if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();toast('已載入雲端進度')}
 async function cloudPull(user,first){const {F,db}=FB,ref=F.doc(db,'users',user.uid);let snap;try{snap=await F.getDoc(ref)}catch(e){$('sync').textContent='雲端暫時連不上，進度先存在這台裝置';return}
  if(!snap.exists()){DB={set:d=>F.setDoc(ref,Object.assign(d,{name:user.displayName||''}))};flush();return}
  const d=snap.data();let cloudS=null;try{cloudS=JSON.parse(d.state)}catch(e){}
@@ -1263,7 +1263,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-2002';
+const APP_VER='2026.12.03-2004';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2147,9 +2147,9 @@ function backupSheet(){openSheet(`<h3>備份與還原</h3><p class="mut" style="
 
 /* ================= onboarding & daily ================= */
 let ONB=false;
-function onboard(){ONB=true;$('ov').hidden=false;document.body.style.overflow='hidden';
+function onboard(){ONB=true;setTimeout(()=>{if($('oIn'))$('oIn').onclick=()=>{signIn()}},50);$('ov').hidden=false;document.body.style.overflow='hidden';
  $('ov').innerHTML=`<div class="ovw" style="justify-content:center"><div class="res"><div class="cp">${capy('happy')}</div><h1>歡迎來到 Vocaland！</h1>
- <p style="margin:0">我是柚柚。這座島現在空空的，每背 30 個英文單字，小島就會擴張一次，島上要擺什麼都由你決定。<br>先幫小島取個名字吧！</p>
+ <p style="margin:0">我是柚柚。這座島現在空空的，每背 30 個英文單字，小島就會擴張一次，島上要擺什麼都由你決定。<br>先幫小島取個名字吧！</p>${authCan()?`<button class="btn s w" id="oIn" style="align-self:center">已經在別的裝置學過？用 Google 登入取回進度</button>`:''}
  <label class="fld" style="width:100%;text-align:left"><span>小島名字</span><input id="oIs" maxlength="12" placeholder="例如：柚子島"></label>
  <label class="fld" style="width:100%;text-align:left"><span>你的名字</span><input id="oNm" maxlength="12" placeholder="島主的名字"></label>
  <div class="fld" style="width:100%;text-align:left"><span>每天想種幾個新單字？（之後可以在設定改）</span><div class="tg" id="oGoal">${[[5,'輕鬆'],[10,'普通'],[15,'認真'],[20,'衝刺']].map(([n,l])=>`<button data-og="${n}" aria-pressed="${n===10}">${l} ${n} 個</button>`).join('')}</div></div>
