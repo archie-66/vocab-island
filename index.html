@@ -161,6 +161,13 @@ html.night .isname,html.night h2{color:#fff8dc}
 .hreq{display:flex;flex-direction:column;gap:4px;margin-top:8px}.hreq svg{width:15px;height:15px;vertical-align:-2px}
 .swr{display:flex;gap:10px;flex-wrap:wrap}.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e6d6bd;cursor:pointer}.sw[aria-pressed=true]{box-shadow:0 0 0 3px #5ec26a}
 @media(max-width:380px){.homeb{right:auto;left:12px}}
+#room{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 40%,#fff6e6,#f3dcc0 75%);flex-direction:column}#room:not([hidden]){display:flex}
+.rtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 0}.rtop b{font-size:20px}
+#roomCv{flex:1;min-height:0;position:relative}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}
+.rcapy{animation:bob 2.6s ease-in-out infinite}
+.rbtns{display:flex;gap:8px;justify-content:center;padding:8px 12px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
+#roomBar{margin:0 12px;background:var(--panel);border-radius:22px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.12)}.rinv{display:flex;gap:8px;overflow-x:auto;padding-top:8px}.rinv button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--line);background:#fff;border-radius:16px;padding:4px 8px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.rinv button[aria-pressed=true]{border-color:var(--green);background:var(--okbg)}
+.swatch{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:4px;vertical-align:-3px;border:1px solid rgba(0,0,0,.1)}
 .a2s{margin:6px 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:16px}
 .agrp{font-weight:800;font-size:13px;color:var(--mut,#8a7a68);margin:6px 2px 0}.dot.bk{color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
 .ipa{font-family:'Lucida Sans Unicode','Arial Unicode MS',system-ui,sans-serif;color:#7a6a58;font-size:16px}.lvls{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.lvl{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e6f4ff;color:#2f78b5}.lvl.c{background:#fff3d6;color:#b07a10}
@@ -449,6 +456,23 @@ html.night .isname,html.night h2{color:#fff8dc}
 <symbol id="s-scarecrow" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="10" ry="2.5" opacity=".15"/><path d="M20 45V18M4 24h32" stroke="#8d5f3a" stroke-width="2.4"/><rect x="14" y="22" width="12" height="13" rx="2" fill="#5b8fd1"/><rect x="5" y="21" width="8" height="5" rx="2" fill="#ff8a65"/><rect x="27" y="21" width="8" height="5" rx="2" fill="#ff8a65"/><circle cx="20" cy="15" r="5.5" fill="#f5deb3"/><path d="M11 11h18" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/><path d="M15 11l2-6h6l2 6z" fill="#d4a017"/><circle cx="18" cy="15" r=".9" fill="#333"/><circle cx="22" cy="15" r=".9" fill="#333"/></symbol>
 <symbol id="s-leafpile" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="16" ry="2.5" opacity=".15"/><path d="M4 44Q20 28 36 44Z" fill="#ffa726"/><g><ellipse cx="12" cy="38" rx="5" ry="2" fill="#ef5350" transform="rotate(-20 12 38)"/><ellipse cx="22" cy="34" rx="5" ry="2" fill="#ffca28" transform="rotate(15 22 34)"/><ellipse cx="28" cy="40" rx="5" ry="2" fill="#ff7043" transform="rotate(-10 28 40)"/><ellipse cx="17" cy="41" rx="4" ry="1.8" fill="#ffca28"/></g><path d="M33 44V20" stroke="#8d5f3a" stroke-width="1.6"/><path d="M30 20h6l-1 6h-4z" fill="#a5734b"/></symbol>
 <symbol id="s-gift" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="16" ry="2.5" opacity=".15"/><rect x="5" y="29" width="16" height="15" rx="1.5" fill="#e53935"/><path d="M13 29v15M5 36h16" stroke="#ffd54f" stroke-width="2.6"/><rect x="22" y="33" width="13" height="11" rx="1.5" fill="#5bbcf5"/><path d="M28.5 33v11M22 38h13" stroke="#fff" stroke-width="2.4"/><rect x="9" y="19" width="10" height="10" rx="1.5" fill="#ffd54f"/><path d="M14 19v10M9 24h10" stroke="#e53935" stroke-width="2"/><path d="M14 19q-4-5-6-2q2 3 6 2q4-5 6-2q-2 3-6 2" fill="#e53935"/></symbol>
+<symbol id="f-bedI" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="24" ry="4" opacity=".15"/><path d="M8 34L30 24L54 36L32 48Z" fill="#fff" stroke="#d9c7ad" stroke-width="1.4"/><path d="M8 34v8l24 14v-8z" fill="#d49a62"/><path d="M32 48v8l22-12v-8z" fill="#c4874a"/><path d="M18 40L40 30L54 36L32 48Z" fill="#7fc8f0"/><path d="M10 33l8-4 8 4-8 4z" fill="#fff" stroke="#d9c7ad"/><path d="M6 36V18q0-3 3-4l3-1v22" fill="#d49a62"/></symbol>
+<symbol id="f-sofa" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="24" ry="4" opacity=".15"/><path d="M8 30L30 20L52 30v10L30 52L8 40Z" fill="#ff8a65"/><path d="M8 30L30 40L52 30L30 20Z" fill="#ffab91"/><path d="M8 30v-10l22-10v10z" fill="#ff7043"/><path d="M30 20v-10l22 10v10z" fill="#f4511e"/><path d="M14 36l16 8 16-8" stroke="#fff" stroke-opacity=".5" fill="none"/></symbol>
+<symbol id="f-rtable" viewBox="0 0 60 60"><ellipse cx="30" cy="53" rx="16" ry="4" opacity=".15"/><path d="M28 30h4v22h-4z" fill="#a5734b"/><ellipse cx="30" cy="30" rx="20" ry="10" fill="#d49a62"/><ellipse cx="30" cy="28" rx="20" ry="10" fill="#e6b07a"/><rect x="25" y="20" width="7" height="8" rx="1.5" fill="#fff"/><circle cx="37" cy="27" r="3.5" fill="#ff7b6b"/></symbol>
+<symbol id="f-chairI" viewBox="0 0 60 60"><ellipse cx="30" cy="54" rx="13" ry="3" opacity=".15"/><path d="M20 38v14M40 38v14M26 42v12M36 34v12" stroke="#a5734b" stroke-width="2.6"/><path d="M18 36l12-6 12 6-12 6z" fill="#d49a62"/><path d="M30 30V10l12 6v20" fill="#c4874a"/><path d="M33 16v14M38 19v14" stroke="#e6b07a" stroke-width="2"/></symbol>
+<symbol id="f-lampI" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="10" ry="3" opacity=".15"/><ellipse cx="30" cy="53" rx="8" ry="3" fill="#5a5a66"/><path d="M29 22h2v31h-2z" fill="#5a5a66"/><path d="M20 22l4-14h12l4 14z" fill="#fff3a0" stroke="#e0c060" stroke-width="1.4"/><ellipse cx="30" cy="22" rx="10" ry="2.5" fill="#ffe082"/></symbol>
+<symbol id="f-shelf" viewBox="0 0 60 60"><ellipse cx="30" cy="56" rx="20" ry="3" opacity=".15"/><path d="M12 8l20-6v50L12 58z" fill="#c4874a"/><path d="M32 2l14 6v50l-14-6z" fill="#a5734b"/><g stroke="#8d5f3a" stroke-width="2"><path d="M12 22l20-6M12 36l20-6"/></g><g><rect x="15" y="12" width="3" height="10" fill="#ff7b6b" transform="skewY(-17)"/><rect x="19" y="13" width="3" height="9" fill="#5bbcf5" transform="skewY(-17)"/><rect x="23" y="13" width="3" height="10" fill="#ffd54f" transform="skewY(-17)"/><rect x="15" y="27" width="3" height="9" fill="#8bc34a" transform="skewY(-17)"/><rect x="20" y="27" width="4" height="9" fill="#c3a8e8" transform="skewY(-17)"/></g></symbol>
+<symbol id="f-plantI" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="11" ry="3" opacity=".15"/><path d="M21 40h18l-3 14H24z" fill="#ff8a65"/><ellipse cx="30" cy="40" rx="9" ry="2.5" fill="#6d4c2f"/><path d="M30 40Q16 30 18 14Q28 24 30 40Q32 22 42 12Q46 30 30 40Q26 28 30 6Q36 22 30 40" fill="#58b85a"/></symbol>
+<symbol id="f-rug" viewBox="0 0 60 33"><ellipse cx="30" cy="16.5" rx="28" ry="14" fill="#ff8fab"/><ellipse cx="30" cy="16.5" rx="21" ry="10.5" fill="#ffc1d4"/><ellipse cx="30" cy="16.5" rx="13" ry="6.5" fill="#fff"/></symbol>
+<symbol id="f-tv" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="20" ry="3.5" opacity=".15"/><path d="M12 42l18-8 18 8-18 9z" fill="#a5734b"/><path d="M12 42v6l18 8v-5zM30 51v5l18-8v-6z" fill="#8d5f3a"/><path d="M14 36V14l20-8v22z" fill="#37474f"/><path d="M17 33V16l14-6v17z" fill="#80deea"/><path d="M34 6l6 3v22l-6-3z" fill="#263238"/><circle cx="24" cy="21" r="3" fill="#fff" opacity=".6"/></symbol>
+<symbol id="f-desk" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="20" ry="3.5" opacity=".15"/><path d="M10 30l20-9 20 9-20 9z" fill="#e6b07a"/><path d="M10 30v20M30 39v16M50 30v20" stroke="#a5734b" stroke-width="3"/><path d="M30 39l20-9v8l-20 9z" fill="#c4874a"/><rect x="22" y="22" width="9" height="6" rx="1" fill="#fff" transform="skewY(-24)"/><path d="M37 26v-8M35 18h4" stroke="#5a5a66" stroke-width="2"/><ellipse cx="37" cy="17" rx="4" ry="2" fill="#fff3a0"/></symbol>
+<symbol id="f-piano" viewBox="0 0 60 60"><ellipse cx="30" cy="56" rx="22" ry="3.5" opacity=".15"/><path d="M8 18l22-10 22 10v22L30 52 8 40z" fill="#2b2b33"/><path d="M8 18l22 10 22-10L30 8z" fill="#3d3d48"/><path d="M8 32l22 10 22-10v4L30 46 8 36z" fill="#fff"/><g stroke="#2b2b33" stroke-width="1"><path d="M12 34v4M16 36v4M20 38v4M24 40v4M36 40v4M40 38v4M44 36v4M48 34v4"/></g><path d="M30 46v8M12 41v9M48 41v9" stroke="#2b2b33" stroke-width="2.4"/></symbol>
+<symbol id="f-wardrobe" viewBox="0 0 60 60"><ellipse cx="30" cy="57" rx="20" ry="3" opacity=".15"/><path d="M12 8l18-6v54L12 58z" fill="#e6b07a"/><path d="M30 2l16 6v50l-16-6z" fill="#c4874a"/><path d="M21 6v50" stroke="#a5734b" stroke-width="1.6"/><circle cx="19" cy="30" r="1.4" fill="#ffd54f"/><circle cx="23" cy="29" r="1.4" fill="#ffd54f"/></symbol>
+<symbol id="f-fireplace" viewBox="0 0 60 60"><ellipse cx="30" cy="56" rx="22" ry="3" opacity=".15"/><path d="M8 14l22-8 22 8v34L30 56 8 48z" fill="#c0786a"/><path d="M8 14l22 8 22-8-22-8z" fill="#d9a092"/><path d="M16 50V32q7-6 14 0v22z" fill="#3a2a22"/><path d="M23 50q-5-8 2-14q2 6 5 2q4 6-2 12z" fill="#ffb74d"/><path d="M24 50q-2-4 2-7q2 4 1 7z" fill="#fff3a0"/><g stroke="#a9645a" stroke-width="1"><path d="M8 24l22 8 22-8M8 36l8 3M44 39l8-3"/></g></symbol>
+<symbol id="f-aquarium" viewBox="0 0 60 60"><ellipse cx="30" cy="56" rx="20" ry="3" opacity=".15"/><path d="M10 40l20 9 20-9v10L30 58 10 50z" fill="#a5734b"/><path d="M10 18l20 9 20-9v22l-20 9-20-9z" fill="#7fd0ff" opacity=".85"/><path d="M10 18l20-8 20 8-20 9z" fill="#b3e5fc"/><ellipse cx="22" cy="32" rx="4" ry="2.4" fill="#ff8a65"/><path d="M18 32l-3-2v4z" fill="#ff8a65"/><ellipse cx="36" cy="36" rx="3.4" ry="2" fill="#ffd54f"/><path d="M24 46q2-8 0-12M38 44q-2-6 1-10" stroke="#58b85a" stroke-width="2" fill="none"/><circle cx="30" cy="24" r="1.4" fill="#fff"/><circle cx="32" cy="20" r="1" fill="#fff"/></symbol>
+<symbol id="f-radio" viewBox="0 0 60 60"><ellipse cx="30" cy="52" rx="14" ry="3" opacity=".15"/><path d="M16 30l14-6 14 6v14l-14 6-14-6z" fill="#ef6f8a"/><path d="M16 30l14 6 14-6-14-6z" fill="#f48fb1"/><circle cx="24" cy="40" r="4" fill="#fff"/><circle cx="24" cy="40" r="2" fill="#5a5a66"/><path d="M33 38l7-3M33 42l7-3" stroke="#fff" stroke-width="1.6"/><path d="M38 28l6-12" stroke="#5a5a66" stroke-width="1.6"/></symbol>
+<symbol id="f-kitchen" viewBox="0 0 60 60"><ellipse cx="30" cy="56" rx="22" ry="3" opacity=".15"/><path d="M6 28l24-10 24 10v20L30 58 6 48z" fill="#fff"/><path d="M6 28l24 10 24-10-24-10z" fill="#cfd8dc"/><path d="M30 38v20" stroke="#cfd8dc" stroke-width="1.4"/><path d="M10 36l16 7v10l-16-7z" fill="#e3f2fd" stroke="#b0bec5"/><ellipse cx="38" cy="25" rx="5" ry="2.4" fill="#78909c"/><ellipse cx="20" cy="25" rx="4" ry="2" fill="#90a4ae"/><path d="M14 22q-2-6 2-8M44 22l2-6" stroke="#b0bec5" stroke-width="1.6" fill="none"/><circle cx="46" cy="16" r="2" fill="#5a5a66"/></symbol>
+
 
 <symbol id="s-homeicon" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="16" ry="3" opacity=".15"/><rect x="7" y="22" width="26" height="22" rx="3" fill="#fff6e2" stroke="#d9b48a" stroke-width="1.6"/><path d="M3 25L20 8L37 25Z" fill="currentColor" stroke="#000" stroke-opacity=".18" stroke-width="1.6" stroke-linejoin="round"/><rect x="16.5" y="32" width="7" height="12" rx="3" fill="#a5734b"/><rect x="10" y="27" width="5" height="5" rx="1" fill="#ffe7a3"/><rect x="25" y="27" width="5" height="5" rx="1" fill="#ffe7a3"/><path d="M27 15v-5h4v9" fill="#c0786a"/><circle cx="20" cy="18" r="2.4" fill="#fff" opacity=".6"/></symbol>
 <symbol id="s-mill" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="11" ry="2.5" opacity=".15"/><path d="M13 44L16 19H24L27 44Z" fill="#fff3d6" stroke="#c49a6c" stroke-width="1.5"/><rect x="18" y="35" width="5" height="9" rx="2" fill="#b07a52"/><g fill="#ff8a80" stroke="#d65a50" stroke-width="1"><path d="M20 18L8 6l3-2z"/><path d="M20 18L32 6l2 3z"/><path d="M20 18L32 30l-3 2z"/><path d="M20 18L8 30l-2-3z"/></g><circle cx="20" cy="18" r="3" fill="#8d6e63"/></symbol>
@@ -536,6 +560,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 <div id="shb" hidden></div>
 <div id="sh" role="dialog" aria-modal="true"></div>
 <div id="rx" hidden><div id="rxCv"></div><div class="rxTop"><button class="x" id="rxX" aria-label="離開">×</button><div class="rxBub" id="rxBub"></div></div><div class="rxBreath" id="rxBreath" hidden><div class="ring"></div><span id="rxBT">吸氣</span></div><div class="rxWord" id="rxWord"></div><div class="rxPanel" id="rxP"></div></div>
+<div id="room" hidden><div class="rtop"><button class="x" id="rX" aria-label="離開小屋">×</button><div><b id="roomTitle"></b><div class="mut" id="roomSub"></div></div></div><div id="roomCv"></div><div id="roomBar" hidden></div><div class="rbtns"><button class="btn s w" id="rLook">外觀・升級</button><button class="btn s y" id="rShop">家具型錄</button><button class="btn s" id="rEdit">擺家具</button></div></div>
 <div id="fx" hidden><div id="fxCv"></div>
  <div class="rxTop"><button class="x" id="fxX" aria-label="離開">×</button><span class="chip" id="fxN"></span><span class="chip" id="fxCoin"></span><button class="chip" id="fxDex" style="border:0;cursor:pointer;margin-left:auto">圖鑑</button></div>
  <div class="fxMsg" id="fxMsg"></div><div class="fxQ" id="fxQ" hidden></div>
@@ -869,33 +894,64 @@ function homeOf(){S.home=S.home||{lv:0,roof:0,wall:0,door:0};return S.home}
 function homeKey(){return Object.keys(S.tiles).find(k=>S.tiles[k].t==='h')}
 function homeFreeTile(){const f=freeCells().map(k=>{const [r,c]=k.split('_').map(Number);return [Math.abs(c-(COLS-1)/2)+Math.abs(r-1.5)*1.2,k]});f.sort((a,b)=>a[0]-b[0]);return f.length?f[0][1]:null}
 /* 3D：屋頂（三角柱，屋脊沿 x 軸） */
-function gable(g,tf,cx,y,cz,w,h,d,col){const P=v=>tf(v),A=P([cx-w/2,y,cz-d/2]),B=P([cx+w/2,y,cz-d/2]),C=P([cx+w/2,y,cz+d/2]),D=P([cx-w/2,y,cz+d/2]),E=P([cx-w/2,y+h,cz]),F=P([cx+w/2,y+h,cz]),O=P([cx,y+h*.35,cz]);
- flatTri(g,D,C,F,col,0,O);flatTri(g,D,F,E,col,0,O);flatTri(g,A,E,F,col,0,O);flatTri(g,A,F,B,col,0,O);flatTri(g,A,D,E,col,0,O);flatTri(g,B,F,C,col,0,O)}
-function winBox(g,tf,x,y,z,w,h,frame){box(g,tf,x,y,z,w+.05,h+.05,.03,frame);box(g,tf,x,y,z+.012,w,h,.03,hex3('#ffe7a3'),-1);box(g,tf,x,y,z+.03,w+.02,.022,.012,frame);box(g,tf,x,y,z+.03,.022,h+.02,.012,frame)}
-function buildHome(g,x,z,TOP,h){const lv=h.lv,R=hex3(ROOFS[h.roof]||ROOFS[0]),W=hex3(WALLS[h.wall]||WALLS[0]),Dr=hex3(DOORS[h.door]||DOORS[0]),tf=tfOf(x,TOP,z,0,lv>=4?1.15:1.05),frame=hex3('#ffffff'),R2=R.map(v=>v*.82);
- const flowers=(px,pz,n)=>{for(let i=0;i<n;i++)ell(g,tf,px+(i-(n-1)/2)*.09,.08,pz,.045,.04,.045,[COL.pink,COL.yel,hex3('#c3a8e8'),COL.red][i%4],.8,6,8)};
- if(lv===1){cyl(g,tf,0,0,0,.6,0,.85,R,0,4,Math.PI/4);for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;cyl(g,tf,Math.cos(a)*.31,0,Math.sin(a)*.31,.012,.012,.02,R2)}box(g,tf,0,.21,.43,.26,.4,.02,R2);box(g,tf,0,.2,.44,.16,.34,.02,hex3('#5a3f2e'));
-  box(g,tf,.55,.01,.35,.4,.02,.3,hex3('#ffd54f'));cyl(g,tf,-.5,0,.4,.02,.02,.42,hex3('#8d6e63'));ell(g,tf,-.5,.46,.4,.06,.07,.06,hex3('#fff3a0'),-1);return}
- if(lv===2){const logs=hex3('#c98d55'),logs2=hex3('#b57a45');for(let i=0;i<6;i++)box(g,tf,0,.05+i*.085,0,.84,.08,.66,i%2?logs:logs2);gable(g,tf,0,.55,0,.98,.38,.8,R);box(g,tf,0,.2,.335,.18,.36,.02,Dr);ell(g,tf,.05,.2,.35,.015,.015,.01,COL.yel);
-  winBox(g,tf,-.26,.33,.335,.16,.15,hex3('#8d5f3a'));cyl(g,tf,.26,.72,-.15,.06,.06,.3,hex3('#9e9e9e'));box(g,tf,0,.03,.47,.34,.06,.16,hex3('#d6b48a'));return}
- if(lv===3){box(g,tf,0,.3,0,.92,.6,.72,W);box(g,tf,0,.02,0,.96,.05,.76,hex3('#d7ccc8'));gable(g,tf,0,.6,0,1.08,.46,.88,R);box(g,tf,0,.22,.365,.2,.4,.02,Dr);ell(g,tf,.06,.22,.38,.017,.017,.012,COL.yel);
-  for(const sx of[-.3,.3]){winBox(g,tf,sx,.36,.365,.16,.16,frame);box(g,tf,sx,.25,.4,.22,.06,.07,hex3('#a5734b'));flowers(sx,.42,3)}
-  cyl(g,tf,.3,.86,-.18,.07,.07,.32,hex3('#c0786a'));box(g,tf,0,.45,.37,.03,.03,.03,COL.dark);ell(g,tf,0,.47,.4,.04,.045,.04,hex3('#fff3a0'),-1);
-  for(let i=0;i<4;i++)ell(g,tf,(i%2?.06:-.06),.01,.52+i*.13,.09,.015,.07,hex3('#e0d6c8'),0,6,10);cyl(g,tf,.62,0,.42,.025,.025,.42,hex3('#8d6e63'));box(g,tf,.62,.5,.42,.2,.13,.15,COL.red);return}
- if(lv===4){box(g,tf,0,.3,0,1.1,.6,.8,W);box(g,tf,0,.02,0,1.14,.05,.84,hex3('#d7ccc8'));box(g,tf,0,.62,.0,1.12,.05,.82,hex3('#ffffff'));box(g,tf,0,.9,-.05,1.0,.52,.66,W);gable(g,tf,0,1.16,-.05,1.16,.44,.8,R);
-  box(g,tf,0,.22,.405,.22,.42,.02,Dr);box(g,tf,0,.47,.47,.36,.03,.18,R2);for(const sx of[-.34,.34]){winBox(g,tf,sx,.33,.405,.18,.18,frame);flowers(sx,.46,3)}for(const sx of[-.3,0,.3])winBox(g,tf,sx,.9,.285,.16,.18,frame);
-  box(g,tf,0,.66,.36,1.0,.03,.14,hex3('#ffffff'));for(let i=0;i<9;i++)box(g,tf,-.48+i*.12,.74,.42,.025,.14,.025,frame);box(g,tf,0,.81,.42,1.0,.025,.03,frame);cyl(g,tf,-.36,1.3,-.25,.07,.07,.32,hex3('#c0786a'));
-  for(const sx of[-.7,.7]){cyl(g,tf,sx,0,.45,.02,.02,.5,COL.dark);ell(g,tf,sx,.55,.45,.06,.07,.06,hex3('#fff3a0'),-1)}return}
- /* lv5 villa */
- box(g,tf,0,.32,0,1.15,.64,.82,W);box(g,tf,0,.02,0,1.2,.05,.86,hex3('#d7ccc8'));box(g,tf,0,.94,-.04,1.05,.56,.7,W);gable(g,tf,0,1.22,-.04,1.2,.46,.84,R);
- box(g,tf,-.88,.26,.06,.6,.52,.62,W);gable(g,tf,-.88,.52,.06,.66,.3,.7,R);winBox(g,tf,-.88,.3,.375,.2,.18,frame);flowers(-.88,.44,4);
- cyl(g,tf,.78,0,.1,.26,.26,1.35,W,0,16);cyl(g,tf,.78,1.35,.1,.32,0,.5,R,0,16);for(let i=0;i<3;i++){const a=.35+i*.55;box(g,tf,.78+Math.sin(a)*.255,.55+i*.34,.1+Math.cos(a)*.255,.1,.14,.02,hex3('#ffe7a3'),-1)}
- cyl(g,tf,.78,1.85,.1,.012,.012,.32,COL.dark);box(g,tf,.86,2.1,.1,.16,.1,.01,R2,.6);
- box(g,tf,0,.24,.42,.24,.46,.02,Dr);box(g,tf,0,.5,.5,.44,.03,.22,R2);for(const sx of[-.12,.12])cyl(g,tf,sx*2.2,0,.6,.03,.03,.5,frame);
- for(const sx of[-.36,.36]){winBox(g,tf,sx,.36,.42,.2,.2,frame);flowers(sx,.52,3)}for(const sx of[-.32,0,.32])winBox(g,tf,sx,.96,.315,.17,.2,frame);
- box(g,tf,0,.68,.38,1.05,.03,.14,frame);for(let i=0;i<9;i++)box(g,tf,-.48+i*.12,.76,.44,.025,.14,.025,frame);box(g,tf,0,.83,.44,1.05,.025,.03,frame);
- for(let i=0;i<14;i++){const xx=-1.15+i*.18;box(g,tf,xx,.12,.82,.04,.22,.04,frame)}box(g,tf,-.14,.2,.82,2.3,.03,.03,frame);
- for(const sx of[-1.15,1.1]){cyl(g,tf,sx,0,.62,.02,.02,.55,COL.dark);ell(g,tf,sx,.6,.62,.06,.07,.06,hex3('#fff3a0'),-1)}ell(g,tf,1.05,.2,.6,.18,.16,.18,hex3('#6cc56a'),1);ell(g,tf,-1.2,.18,-.35,.16,.15,.16,hex3('#58b85a'),1)}
+/* ---------- 小屋 3D（重做：屋簷、門窗貼齊、牆角、地基） ---------- */
+function sub(tf,ox,oy,oz,ry=0,rx=0,rz=0){const a=Math.cos(ry),b=Math.sin(ry),c=Math.cos(rx),d=Math.sin(rx),e=Math.cos(rz),h=Math.sin(rz);
+ const R=v=>{let x=v[0]*e-v[1]*h,y=v[0]*h+v[1]*e,z=v[2];const y2=y*c-z*d,z2=y*d+z*c;return [x*a+z2*b,y2,-x*b+z2*a]};
+ const f=v=>{const r=R(v);return tf([r[0]+ox,r[1]+oy,r[2]+oz])};const tn=tf.n||(v=>v);f.n=v=>tn(R(v));return f}
+const shade=(c,k)=>c.map(v=>Math.max(0,Math.min(1,v*k)));
+/* 斜屋頂：屋脊沿 x，屋簷高度 y，屋脊高 y+h，房子深 d */
+function roofG(g,tf,cx,y,cz,w,d,h,col,over=.09,th=.06,gableCol){const a=Math.atan2(h,d/2),L=Math.hypot(h,d/2)+over;
+ for(const s of[-1,1]){const mz=cz+s*(L/2-.0)*Math.cos(a),my=y+h-(L/2)*Math.sin(a)+th*.5;box(g,sub(tf,cx,my,mz,0,s*a),0,0,0,w+over*2,th,L,col);
+  box(g,sub(tf,cx,my-th*.55,mz,0,s*a),0,0,0,w+over*2-.02,.012,L-.02,shade(col,.62))}
+ box(g,tf,cx,y+h+th*.75,cz,w+over*2+.04,th*.9,th*1.4,shade(col,.8));
+ if(gableCol){const P=(x,yy,z)=>tf([x,yy,z]);for(const sx of[-1,1]){const x=cx+sx*w/2,O=P(cx,y+h*.3,cz);flatTri(g,P(x,y,cz-d/2),P(x,y,cz+d/2),P(x,y+h,cz),gableCol,0,O)}}}
+function walls(g,tf,cx,y0,cz,w,h,d,col,trim,base=true){box(g,tf,cx,y0+h/2,cz,w,h,d,col);
+ for(const sx of[-1,1])for(const sz of[-1,1])box(g,tf,cx+sx*(w/2-.015),y0+h/2,cz+sz*(d/2-.015),.06,h+.005,.06,trim);
+ box(g,tf,cx,y0+h-.02,cz,w+.03,.04,d+.03,trim);
+ if(base)box(g,tf,cx,y0+.045,cz,w+.05,.09,d+.05,hex3('#bdb3a6'))}
+function door(g,tf,x,y0,z,w,h,col,face=1){const F=hex3('#7a5234');box(g,tf,x,y0+h/2+.02,z+face*.012,w+.07,h+.05,.03,F);box(g,tf,x,y0+h/2,z+face*.026,w,h,.02,col);
+ box(g,tf,x,y0+h*.72,z+face*.038,w*.6,.012,.006,shade(col,.8));box(g,tf,x,y0+h*.4,z+face*.038,w*.6,.012,.006,shade(col,.8));ell(g,tf,x+w*.32,y0+h*.48,z+face*.042,.018,.018,.012,COL.yel);
+ box(g,tf,x,y0+.012,z+face*.08,w+.16,.024,.13,hex3('#c9bfb2'))}
+function win(g,tf,x,y,z,w,h,o={}){const fr=hex3('#ffffff'),face=o.face||1;box(g,tf,x,y,z+face*.012,w+.06,h+.06,.025,fr);box(g,tf,x,y,z+face*.022,w,h,.012,hex3('#ffe7a3'),-1);
+ box(g,tf,x,y,z+face*.03,.018,h,.008,fr);box(g,tf,x,y,z+face*.03,w,.018,.008,fr);box(g,tf,x,y-h/2-.04,z+face*.04,w+.1,.03,.07,hex3('#d9c7ad'));
+ if(o.shut)for(const s of[-1,1])box(g,tf,x+s*(w/2+.07),y,z+face*.02,.07,h+.04,.02,o.shut);
+ if(o.fl){box(g,tf,x,y-h/2-.09,z+face*.07,w+.04,.07,.08,hex3('#a5734b'));for(let i=0;i<4;i++)ell(g,tf,x-w/2+.04+i*(w-.08)/3,y-h/2-.04,z+face*.075,.035,.035,.035,[COL.pink,COL.yel,hex3('#c3a8e8'),COL.red][i%4],.8,6,8)}}
+function chimney(g,tf,x,y,z,h){box(g,tf,x,y+h/2,z,.14,h,.14,hex3('#c0786a'));box(g,tf,x,y+h,z,.18,.04,.18,hex3('#8d5a4f'))}
+function lampPost(g,tf,x,z,h=.5){cyl(g,tf,x,0,z,.05,.04,.04,COL.dark,0,10);cyl(g,tf,x,0,z,.018,.018,h,COL.dark,0,8);box(g,tf,x,h+.04,z,.1,.1,.1,hex3('#fff3a0'),-1);cyl(g,tf,x,h+.09,z,.08,0,.06,COL.dark,0,4,Math.PI/4)}
+function bushB(g,tf,x,z,r,c){ell(g,tf,x,r*.8,z,r,r*.85,r,c||hex3('#6cc56a'),.4,8,12);ell(g,tf,x+r*.6,r*.6,z+.02,r*.6,r*.55,r*.6,hex3('#58b85a'),.4,7,10)}
+function aTent(g,tf,w,d,h,c1,c2){const P=(x,y,z)=>tf([x,y,z]),O=P(0,h*.3,0),n=4;
+ for(let i=0;i<n;i++){const z0=-d/2+i*d/n,z1=z0+d/n,col=i%2?c2:c1;for(const s of[-1,1]){flatTri(g,P(s*w/2,0,z0),P(s*w/2,0,z1),P(0,h,z1),col,0,O);flatTri(g,P(s*w/2,0,z0),P(0,h,z1),P(0,h,z0),col,0,O)}}
+ for(const z of[-d/2,d/2])flatTri(g,P(-w/2,0,z),P(w/2,0,z),P(0,h,z),c1,0,O);
+ const dz=d/2+.004;flatTri(g,P(-w*.2,0,dz),P(w*.2,0,dz),P(0,h*.62,dz),hex3('#4a3426'),0,P(0,h*.2,0));
+ flatTri(g,P(w*.2,0,dz+.002),P(w*.34,0,dz+.06),P(0,h*.62,dz+.002),c2,0,P(0,h*.2,d));
+ box(g,tf,0,h+.01,0,.035,.035,d+.16,hex3('#8d6e63'));for(const z of[-d/2-.08,d/2+.08])box(g,tf,0,h/2,z,.03,h+.02,.03,hex3('#8d6e63'))}
+function buildHome(g,x,z,TOP,hh){const lv=hh.lv,R=hex3(ROOFS[hh.roof]||ROOFS[0]),Wc=hex3(WALLS[hh.wall]||WALLS[0]),Dc=hex3(DOORS[hh.door]||DOORS[0]),tf=tfOf(x,TOP,z,0,lv>=4?1.08:1),trim=hex3('#c9a27e'),Rs=shade(R,.85);
+ if(lv===1){aTent(g,tf,.9,.95,.78,R,hex3('#fff6e2'));box(g,tf,0,.006,.72,.5,.012,.34,hex3('#ffd54f'));for(let i=0;i<3;i++)box(g,tf,-.18+i*.18,.014,.72,.06,.004,.34,hex3('#ff8a65'));lampPost(g,tf,-.62,.5,.42);
+  cyl(g,tf,.62,0,.45,.12,.1,.12,hex3('#9fb0b8'),0,12);ell(g,tf,.62,.2,.45,.07,.08,.07,hex3('#ffb74d'),-1,8,10);return}
+ if(lv===2){const L1=hex3('#c98d55'),L2=hex3('#b57a45'),W=.86,D=.7,H=.5;
+  for(let i=0;i<6;i++){const y=.05+i*.085,c=i%2?L1:L2;for(const s of[-1,1]){cyl(g,sub(tf,0,y,s*(D/2-.02),0,0,Math.PI/2),0,-(W/2+.06),0,.045,.045,W+.12,c,0,10);cyl(g,sub(tf,s*(W/2-.02),y+.04,0,0,Math.PI/2,0),0,-(D/2+.06),0,.045,.045,D+.12,c,0,10)}}
+  box(g,tf,0,.27,0,W-.06,.52,D-.06,shade(L1,.9));roofG(g,tf,0,H+.04,0,W,D,.36,R,.1,.06,shade(L1,1.05));
+  door(g,tf,.14,.0,D/2+.03,.18,.36,Dc);win(g,tf,-.22,.3,D/2+.03,.16,.15,{shut:Rs});chimney(g,tf,.28,H+.15,-.15,.35);
+  box(g,tf,-.5,.04,.2,.12,.08,.3,hex3('#a5734b'));for(let i=0;i<3;i++)cyl(g,tf,-.5,.08,.1+i*.1,.04,.04,.03,hex3('#d49a62'),0,10);lampPost(g,tf,.55,.48,.38);return}
+ if(lv===3){const W=.9,D=.72,H=.56;walls(g,tf,0,0,0,W,H,D,Wc,trim);roofG(g,tf,0,H,0,W,D,.42,R,.11,.065,Wc);
+  door(g,tf,0,.09,D/2,.2,.36,Dc);box(g,tf,0,.52,D/2+.05,.05,.05,.05,COL.dark);ell(g,tf,0,.52,D/2+.08,.035,.04,.035,hex3('#fff3a0'),-1);
+  for(const sx of[-.29,.29])win(g,tf,sx,.34,D/2,.16,.16,{shut:Rs,fl:1});chimney(g,tf,.26,H+.2,-.16,.4);
+  for(let i=0;i<4;i++)ell(g,tf,(i%2?.05:-.05),.008,D/2+.22+i*.12,.08,.012,.06,hex3('#e0d6c8'),0,6,10);cyl(g,tf,.6,0,.42,.02,.02,.42,hex3('#8d6e63'),0,8);box(g,tf,.6,.47,.42,.16,.12,.22,COL.red);ell(g,tf,.6,.53,.42,.08,.05,.11,COL.red);
+  bushB(g,tf,-.62,.3,.13);bushB(g,tf,-.56,-.25,.11);return}
+ const W=1.0,D=.74,H1=.56,H2=.5;
+ walls(g,tf,0,0,0,W,H1,D,Wc,trim);walls(g,tf,0,H1,0,W,H2,D,Wc,trim,false);box(g,tf,0,H1,0,W+.06,.05,D+.06,trim);roofG(g,tf,0,H1+H2,0,W,D,.44,R,.11,.065,Wc);
+ door(g,tf,0,.09,D/2,.22,.38,Dc);{const aw=sub(tf,0,.56,D/2+.12,0,.35);box(g,aw,0,0,0,.4,.03,.26,Rs)}for(const sx of[-.38,.38])cyl(g,tf,sx*.45,.09,D/2+.2,.018,.018,.44,COL.white,0,8);
+ for(const sx of[-.32,.32])win(g,tf,sx,.34,D/2,.17,.17,{shut:Rs,fl:1});for(const sx of[-.3,0,.3])win(g,tf,sx,H1+.26,D/2,.15,.18,{});
+ box(g,tf,0,H1+.02,D/2+.13,W*.8,.04,.24,trim);for(let i=0;i<=10;i++)box(g,tf,-W*.4+i*W*.08,H1+.13,D/2+.24,.022,.18,.022,COL.white);box(g,tf,0,H1+.23,D/2+.24,W*.8+.02,.025,.03,COL.white);
+ chimney(g,tf,-.3,H1+H2+.2,-.16,.42);
+ if(lv===4){lampPost(g,tf,-.7,.5,.5);lampPost(g,tf,.7,.5,.5);bushB(g,tf,-.66,-.2,.14);bushB(g,tf,.66,-.2,.14);for(let i=0;i<4;i++)ell(g,tf,(i%2?.05:-.05),.008,D/2+.3+i*.12,.08,.012,.06,hex3('#e0d6c8'),0,6,10);return}
+ /* lv5：側翼＋塔樓＋旗子＋花園 */
+ walls(g,tf,-.86,0,.05,.6,.46,.6,Wc,trim);roofG(g,tf,-.86,.46,.05,.6,.6,.3,R,.08,.055,Wc);win(g,tf,-.86,.27,.35,.18,.16,{shut:Rs,fl:1});
+ {const tx=.8,tz=.05,tr=.22,th=1.05;cyl(g,tf,tx,0,tz,tr+.03,tr+.03,.1,hex3('#bdb3a6'),0,18);cyl(g,tf,tx,.1,tz,tr,tr,th,Wc,0,18);cyl(g,tf,tx,.1+th,tz,tr+.03,tr+.03,.05,trim,0,18);cyl(g,tf,tx,.15+th,tz,tr+.1,0,.5,R,0,18);
+  for(const [yy,a] of [[.38,0],[.78,0],[.78,.9]]){const f=sub(tf,tx,yy,tz,a);win(g,f,0,0,tr-.01,.11,.15,{})}cyl(g,tf,tx,.65+th,tz,.012,.012,.28,COL.dark,0,6);box(g,tf,tx+.08,.86+th,tz,.15,.09,.01,Rs,.6)}
+ for(let i=0;i<11;i++)bushB(g,tf,-1.1+i*.2,.62,.07+((i*7)%3)*.012,i%3?hex3('#6cc56a'):hex3('#7fcf72'));for(let i=0;i<5;i++)ell(g,tf,(i%2?.05:-.05),.008,D/2+.28+i*.12,.08,.012,.06,hex3('#e0d6c8'),0,6,10);
+ lampPost(g,tf,-.32,.72,.46);lampPost(g,tf,.32,.72,.46);for(const [bx,c] of [[-1.15,COL.pink],[1.15,COL.yel]])for(let i=0;i<3;i++)ell(g,tf,bx+(i-1)*.08,.06,.35,.04,.04,.04,c,.6,6,8)}
+
 /* 3D：新裝飾 */
 function buildItem2(g,tf,kind,dz){const W=COL.wood,G=hex3('#6cc56a'),G2=hex3('#58b85a');
  switch(kind){
@@ -952,11 +1008,11 @@ function homeSheet(){const h=homeOf(),L=learned().length,lv=h.lv,nx=HOME_LV[lv+1
  <div class="hlv">${[1,2,3,4,5].map(i=>`<span class="${i<=lv?'on':''}" title="${HOME_LV[i][0]}">${i}</span>`).join('<i></i>')}</div>
  ${nx?`<div class="card" style="margin-top:10px"><b>${lv?'下一級':'第 1 級'}：${nx[0]}</b><div class="mut">${nx[3]}</div>${req}<div class="center" style="margin-top:10px"><button class="btn" id="hUp" ${L>=nx[2]&&S.coins>=nx[1]?'':'disabled'}>${lv?'升級小屋':'開始蓋房子'}（${nx[1]} 葉子幣）</button></div></div>`:'<div class="card" style="margin-top:10px;text-align:center"><b>已經是最高級的海景別墅了！</b><div class="mut">你是島上最厲害的島主 🎉</div></div>'}
  ${lv?sw(ROOFS,'roof','屋頂顏色')+(lv>=3?sw(WALLS,'wall','牆壁顏色'):'')+(lv>=2?sw(DOORS,'door','門的顏色'):''):''}
- <div class="center" style="margin-top:12px">${lv?'<button class="btn s w" id="hMove">搬到別的位置</button>':''}<button class="btn s w" id="hClose">關閉</button></div>`);
- $('hClose').onclick=closeSheet;
+ <div class="center" style="margin-top:12px">${lv&&$('room').hidden?'<button class="btn s" id="hIn">進入小屋</button>':''}${lv?'<button class="btn s w" id="hMove">搬到別的位置</button>':''}<button class="btn s w" id="hClose">關閉</button></div>`);
+ $('hClose').onclick=closeSheet;if($('hIn'))$('hIn').onclick=openRoom;
  $('sh').querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{h[b.dataset.hk]=+b.dataset.hi;save();E3.dirty=true;renderIsland();$('hPrev').innerHTML=homeSVG(h,true);$('sh').querySelectorAll(`[data-hk="${b.dataset.hk}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('tap')});
- if($('hUp'))$('hUp').onclick=()=>{const n=HOME_LV[h.lv+1];if(!n||S.coins<n[1]||learned().length<n[2])return;S.coins-=n[1];h.lv++;if(!homeKey()){const k=homeFreeTile();if(k)S.tiles[k]={t:'h',k:'homeicon'}}save();E3.dirty=true;sfx('win');leaves(16);closeSheet();renderTop&&renderTop();show('home');renderIsland();setTimeout(()=>{toast(h.lv===1?'小帳篷搭好了！這是你在島上的家':`小屋升級成「${n[0]}」了！`);if(typeof camHome==='function')camHome()},400);checkBadges()};
- if($('hMove'))$('hMove').onclick=()=>{const k=homeKey();if(k)delete S.tiles[k];S.inv.homeicon=1;save();closeSheet();startPlace();placing.k='homeicon';renderPlace();toast('點一個虛線圓圈，把小屋搬過去')}}
+ if($('hUp'))$('hUp').onclick=()=>{const n=HOME_LV[h.lv+1];if(!n||S.coins<n[1]||learned().length<n[2])return;S.coins-=n[1];h.lv++;if(!homeKey()){const k=homeFreeTile();if(k)S.tiles[k]={t:'h',k:'homeicon'}}save();E3.dirty=true;sfx('win');leaves(16);closeSheet();renderTop&&renderTop();if(!$('room').hidden)drawRoom();else{show('home');renderIsland()}setTimeout(()=>{toast(h.lv===1?'小帳篷搭好了！這是你在島上的家':`小屋升級成「${n[0]}」了！`);if(typeof camHome==='function')camHome()},400);checkBadges()};
+ if($('hMove'))$('hMove').onclick=()=>{closeRoom();const k=homeKey();if(k)delete S.tiles[k];S.inv.homeicon=1;save();closeSheet();startPlace();placing.k='homeicon';renderPlace();toast('點一個虛線圓圈，把小屋搬過去')}}
 function camHome(){const k=homeKey();if(!k||!E3.ok)return;calcR();const [r,c]=k.split('_').map(Number),hw=COLS/2,hh=curR/2;Object.assign(E3.tgt,{tx:c+.5-hw,ty:.5,tz:r+.5-hh,yaw:.25,pitch:.62,dist:5.4});E3.auto=false}
 
 SHOP.push(...SHOP2);
@@ -986,6 +1042,66 @@ function buildItem3(g,tf,kind){const R=COL.red,Y=COL.yel,W=COL.white,G=hex3('#6c
  default:return false}return true}
 
 SHOP.push(...SEASON2);
+/* ================= 小屋室內 ================= */
+const RSIZE=[0,3,4,5,6,7];
+const FURN=[['bedI','小床',80],['sofa','沙發',90],['rtable','小圓桌',40],['chairI','木椅',30],['lampI','立燈',35],['shelf','書櫃',70],['plantI','盆栽',25],['rug','圓地毯',30],['tv','電視',120],['desk','書桌',60],['piano','鋼琴',260],['wardrobe','衣櫃',90],['fireplace','壁爐',180],['aquarium','魚缸',150],['radio','收音機',45],['kitchen','流理台',140]];
+const WALLP=[['#fff3e0','#ffe0b2','奶油條紋'],['#e3f2fd','#bbdefb','天空藍'],['#f3e5f5','#e1bee7','薰衣草'],['#e8f5e9','#c8e6c9','薄荷綠'],['#fff8e1','#ffecb3','檸檬黃'],['#fce4ec','#f8bbd0','櫻花粉']];
+const FLOORP=[['#d7a86e','#c99556','木地板'],['#e6d3b3','#d8c19b','淺色木頭'],['#b0bec5','#cfd8dc','灰白磁磚'],['#a5d6a7','#c8e6c9','草綠地毯'],['#ffcc80','#ffe0b2','暖橘格子'],['#9fa8da','#c5cae9','藍紫格子']];
+function roomOf(){S.room=S.room||{items:[],inv:{},wp:0,fl:0};return S.room}
+let RM={edit:false,pick:null};
+function fsym(k){return `#f-${k}`}
+function openRoom(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';drawRoom();sfx('pop')}
+function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false}
+function drawRoom(){const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
+ const tw=Math.min(110,(W-24)/N),th=tw/2,WH=tw*1.55,P=(r,c)=>[(c-r)*tw/2,(c+r)*th/2],ox=W/2,oy=Math.max(WH+30,(Hh-(N*th)-WH)/2+WH);
+ const pt=(r,c)=>{const p=P(r,c);return `${(p[0]+ox).toFixed(1)},${(p[1]+oy).toFixed(1)}`};
+ const wp=WALLP[R.wp]||WALLP[0],fl=FLOORP[R.fl]||FLOORP[0],night=(new Date().getHours()>=18||new Date().getHours()<6);
+ let s=`<defs><linearGradient id="wpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wp[0]}"/><stop offset="1" stop-color="${wp[1]}"/></linearGradient><radialGradient id="rglow"><stop offset="0" stop-color="#fff3a0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3a0" stop-opacity="0"/></radialGradient></defs>`;
+ const A=P(0,0),B=P(0,N),C=P(N,0);
+ /* 牆 */
+ s+=`<polygon points="${pt(0,0)} ${pt(N,0)} ${(C[0]+ox)},${C[1]+oy-WH} ${(A[0]+ox)},${A[1]+oy-WH}" fill="url(#wpg)" style="filter:brightness(.93)"/>`;
+ s+=`<polygon points="${pt(0,0)} ${pt(0,N)} ${(B[0]+ox)},${B[1]+oy-WH} ${(A[0]+ox)},${A[1]+oy-WH}" fill="url(#wpg)"/>`;
+ for(let i=1;i<N*2;i++){const t=i/(N*2);const L=[A[0]+(C[0]-A[0])*t+ox,A[1]+(C[1]-A[1])*t+oy],Rr=[A[0]+(B[0]-A[0])*t+ox,A[1]+(B[1]-A[1])*t+oy];s+=`<path d="M${L[0]} ${L[1]}v${-WH}M${Rr[0]} ${Rr[1]}v${-WH}" stroke="${wp[1]}" stroke-width="${tw*.08}" opacity=".55"/>`}
+ s+=`<path d="M${C[0]+ox} ${C[1]+oy-WH}L${A[0]+ox} ${A[1]+oy-WH}L${B[0]+ox} ${B[1]+oy-WH}" stroke="#c9a27e" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M${C[0]+ox} ${C[1]+oy}L${A[0]+ox} ${A[1]+oy}L${B[0]+ox} ${B[1]+oy}" stroke="#a5734b" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
+ /* 窗戶（右牆）＋門（左牆） */
+ {const t0=.35,t1=.65,y0=WH*.72,y1=WH*.25,q=t=>[A[0]+(B[0]-A[0])*t+ox,A[1]+(B[1]-A[1])*t+oy];const a=q(t0),b=q(t1);
+  s+=`<polygon points="${a[0]},${a[1]-y0} ${b[0]},${b[1]-y0} ${b[0]},${b[1]-y1} ${a[0]},${a[1]-y1}" fill="${night?'#2a3d6e':'#bfe9ff'}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+  const m=q(.5);s+=`<path d="M${m[0]} ${m[1]-y0}V${m[1]-y1}M${a[0]} ${(a[1]+b[1])/2-(y0+y1)/2}L${b[0]} ${(a[1]+b[1])/2-(y0+y1)/2+(b[1]-a[1])/2-(b[1]-a[1])/2}" stroke="#fff" stroke-width="3"/>`;
+  if(night)s+=`<circle cx="${a[0]+(b[0]-a[0])*.7}" cy="${a[1]-y0*.85}" r="${tw*.08}" fill="#fff8d0"/>`;else s+=`<circle cx="${a[0]+(b[0]-a[0])*.3}" cy="${a[1]-y0*.8}" r="${tw*.09}" fill="#fff59d"/>`;
+  const qd=t=>[A[0]+(C[0]-A[0])*t+ox,A[1]+(C[1]-A[1])*t+oy];const d0=qd(.62),d1=qd(.82);s+=`<polygon points="${d0[0]},${d0[1]} ${d1[0]},${d1[1]} ${d1[0]},${d1[1]-WH*.62} ${d0[0]},${d0[1]-WH*.62}" fill="${(DOORS[h.door]||DOORS[0])}" stroke="#7a5234" stroke-width="3"/><circle cx="${d0[0]+(d1[0]-d0[0])*.8}" cy="${d0[1]+(d1[1]-d0[1])*.8-WH*.3}" r="3" fill="#ffd54f"/>`}
+ /* 地板 */
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){s+=`<polygon class="rt" data-rc="${r}_${c}" points="${pt(r,c)} ${pt(r,c+1)} ${pt(r+1,c+1)} ${pt(r+1,c)}" fill="${(r+c)%2?fl[0]:fl[1]}" stroke="rgba(0,0,0,.06)"/>`}
+ const occ=new Set(R.items.map(it=>it.r+'_'+it.c));
+ if(RM.edit)for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!occ.has(r+'_'+c)){const p=P(r+.5,c+.5);s+=`<ellipse class="rfree" data-rc="${r}_${c}" cx="${p[0]+ox}" cy="${p[1]+oy}" rx="${tw*.3}" ry="${th*.3}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 4"/>`}
+ /* 家具（地毯先畫，其餘依深度） */
+ const its=R.items.filter(it=>it.r<N&&it.c<N).slice().sort((a,b)=>(a.k==='rug'?-1:0)-(b.k==='rug'?-1:0)||(a.r+a.c)-(b.r+b.c));
+ const capyAt=RM.capy&&RM.capy.r<N?RM.capy:{r:Math.min(N-1,1),c:Math.min(N-1,Math.floor(N/2))};
+ let capyDrawn=false;const drawCapy=()=>{if(capyDrawn||occ.has(capyAt.r+'_'+capyAt.c))return;capyDrawn=true;const p=P(capyAt.r+.5,capyAt.c+.5),w=tw*.72;s+=`<g transform="translate(${p[0]+ox-w/2},${p[1]+oy-w*.92})"><g class="rcapy"><svg width="${w}" height="${w}" viewBox="0 0 120 112">${capyInner()}</svg></g></g>`};
+ for(const it of its){if(it.k!=='rug'&&!capyDrawn&&capyAt.r+capyAt.c<it.r+it.c)drawCapy();const p=P(it.r+.5,it.c+.5),w=it.k==='rug'?tw*1.05:tw*1.02,hh2=it.k==='rug'?w*.55:w;
+  s+=`<g class="rf${RM.edit?' ed':''}" data-ri="${R.items.indexOf(it)}"><use href="${fsym(it.k)}" x="${p[0]+ox-w/2}" y="${p[1]+oy-hh2*(it.k==='rug'?.5:.86)}" width="${w}" height="${hh2}"/>${(it.k==='lampI'||it.k==='fireplace')&&night?`<circle cx="${p[0]+ox}" cy="${p[1]+oy-w*.55}" r="${tw*.8}" fill="url(#rglow)"/>`:''}</g>`}
+ drawCapy();
+ box.innerHTML=`<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}">${s}</svg>`;
+ $('roomTitle').textContent=`${S.name?S.name+'的':'我的'}${HOME_LV[h.lv][0]}`;$('roomSub').textContent=`房間 ${N}×${N}・家具 ${R.items.length} 件`;
+ $('rEdit').textContent=RM.edit?'完成擺放':'擺家具';renderRoomBar()}
+function capyInner(){const m=(capy('happy')||'').match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m?m[1]:''}
+function renderRoomBar(){const R=roomOf(),bar=$('roomBar');if(!RM.edit){bar.innerHTML='';bar.hidden=true;return}bar.hidden=false;const inv=Object.entries(R.inv).filter(([k,v])=>v>0);
+ bar.innerHTML=`<div class="mut">點下面的家具，再點地板上的虛線圓圈擺上去；點已經擺好的家具可以收回。</div><div class="rinv">${inv.map(([k,v])=>`<button data-rk="${k}" aria-pressed="${RM.pick===k}"><svg viewBox="0 0 60 60" width="40" height="40"><use href="${fsym(k)}"/></svg><span>${FURN.find(f=>f[0]===k)[1]}×${v}</span></button>`).join('')||'<span class="mut">家具背包是空的，先去「家具型錄」買幾件吧！</span>'}</div>`;
+ bar.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{RM.pick=b.dataset.rk;renderRoomBar()})}
+function roomTap(e){const R=roomOf();const f=e.target.closest('[data-ri]'),fr=e.target.closest('.rfree'),t=e.target.closest('[data-rc]');
+ if(RM.edit){if(f){const it=R.items[+f.dataset.ri];R.items.splice(+f.dataset.ri,1);R.inv[it.k]=(R.inv[it.k]||0)+1;RM.pick=it.k;sfx('pop');save();drawRoom();return}
+  if(fr||t){const rc=(fr||t).dataset.rc;if(R.items.some(it=>it.r+'_'+it.c===rc))return;if(!RM.pick||!(R.inv[RM.pick]>0))return toast('先在下面選一件家具');const [r,c]=rc.split('_').map(Number);R.items.push({k:RM.pick,r,c});R.inv[RM.pick]--;if(!R.inv[RM.pick]){delete R.inv[RM.pick];RM.pick=Object.keys(R.inv)[0]||null}sfx('plant');save();drawRoom()}return}
+ if(f){const it=R.items[+f.dataset.ri],n=FURN.find(x=>x[0]===it.k)[1];sfx('tap');if(it.k==='aquarium'){const d=Object.keys(S.dex||{}).length;toast(`魚缸裡養著你釣到的魚：圖鑑 ${d}/${FISH.length} 種`)}else if(it.k==='piano'){toast('叮咚～柚柚也想學鋼琴');sfx('win')}else if(it.k==='radio'){toast('收音機正在播放今日單字：'+(S.dp&&S.dp.ids[0]?(byId(S.dp.ids[0])||{}).w||'':''))}else toast(n);return}
+ if(t){const [r,c]=t.dataset.rc.split('_').map(Number);RM.capy={r,c};sfx('tap');drawRoom()}}
+function furnSheet(){const R=roomOf();
+ openSheet(`<h3>家具型錄</h3><div class="mut">買的家具會先放進家具背包，再到房間裡擺。</div><div class="shop" style="margin-top:10px">${FURN.map(([k,n,p])=>{const own=R.items.filter(i=>i.k===k).length+(R.inv[k]||0);return `<div class="pn item"><svg viewBox="0 0 60 60" width="70" height="70"><use href="${fsym(k)}"/></svg><b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">已有 ${own}</span><button class="btn s ${S.coins>=p?'':'w'}" data-fb="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('')}</div>
+ <div class="fld" style="margin-top:12px"><span>壁紙</span><div class="tg">${WALLP.map((w,i)=>`<button data-wp="${i}" aria-pressed="${R.wp===i}"><i class="swatch" style="background:linear-gradient(90deg,${w[0]} 50%,${w[1]} 50%)"></i>${w[2]}</button>`).join('')}</div></div>
+ <div class="fld"><span>地板</span><div class="tg">${FLOORP.map((w,i)=>`<button data-fp="${i}" aria-pressed="${R.fl===i}"><i class="swatch" style="background:linear-gradient(90deg,${w[0]} 50%,${w[1]} 50%)"></i>${w[2]}</button>`).join('')}</div></div>
+ <div class="center" style="margin-top:12px"><button class="btn s" id="fbDone">好了</button></div>`);
+ $('fbDone').onclick=()=>{closeSheet();drawRoom()};
+ $('sh').querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const it=FURN.find(f=>f[0]===b.dataset.fb);if(S.coins<it[2])return;S.coins-=it[2];R.inv[it[0]]=(R.inv[it[0]]||0)+1;save();sfx('coin');toast(`買了${it[1]}！到房間按「擺家具」放上去`);RM.pick=it[0];furnSheet();renderTop&&renderTop()});
+ $('sh').querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{R.wp=+b.dataset.wp;save();drawRoom();$('sh').querySelectorAll('[data-wp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('sh').querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{R.fl=+b.dataset.fp;save();drawRoom();$('sh').querySelectorAll('[data-fp]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+
 const itemName=k=>k==='homeicon'?'我的小屋':(SHOP.find(s=>s[0]===k)||[0,k])[1];
 /* ================= utils ================= */
 const $=id=>document.getElementById(id);
@@ -1258,7 +1374,8 @@ function renderIsland(){
 let walkT=0;
 function walkers(){clearInterval(walkT);walkT=setInterval(()=>{if(S.motion===false||view!=='home'||document.hidden)return;document.querySelectorAll('#isl .wk').forEach(g=>{if(Math.random()<.45){const dx=Math.round((Math.random()-.5)*44),dy=Math.round((Math.random()-.5)*26);g.style.transform=`translate(${dx}px,${dy}px)`}})},2800)}
 $('zIn').onclick=()=>{S.zoom=2;saveLocal();renderIsland();const w=$('islWrap');setTimeout(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2},30)};
-$('bHome').onclick=()=>{sfx('tap');homeSheet()};
+$('bHome').onclick=()=>{sfx('tap');homeOf().lv?openRoom():homeSheet()};
+$('rX').onclick=()=>{closeRoom();sfx('tap')};$('rLook').onclick=()=>homeSheet();$('rShop').onclick=()=>furnSheet();$('rEdit').onclick=()=>{RM.edit=!RM.edit;if(RM.edit&&!RM.pick)RM.pick=Object.keys(roomOf().inv).find(k=>roomOf().inv[k]>0)||null;sfx('tap');drawRoom()};$('roomCv').addEventListener('click',roomTap);addEventListener('resize',()=>{if(!$('room').hidden)drawRoom()});
 $('zOut').onclick=()=>{S.zoom=1;saveLocal();renderIsland()};
 function ripple(e){const svg=$('isl');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',10);c.setAttribute('fill','none');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2.5');c.setAttribute('class','ripple');svg.appendChild(c);setTimeout(()=>c.remove(),1000)}
@@ -1266,7 +1383,7 @@ $('isl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g
  if(placing){if(g.classList.contains('free')){if(!placing.k||!(S.inv[placing.k]>0))return toast('先在下面選一個要放的東西');S.tiles[k]=placing.k==='homeicon'?{t:'h',k:'homeicon'}:{t:'d',k:placing.k};S.inv[placing.k]--;setTimeout(checkBadges,100);if(!S.inv[placing.k])delete S.inv[placing.k];if(!S.inv[placing.k])placing.k=Object.keys(S.inv)[0]||null;dropSet.add(k);sfx('plant');save();renderIsland();renderPlace();return}
   const v=S.tiles[k];if(v&&v.t==='d'&&v.lm)return toast('地標不能收起來喔');if(v&&v.t==='h'){S.inv.homeicon=1;delete S.tiles[k];placing.k='homeicon';sfx('pop');save();renderIsland();renderPlace();return}if(v&&v.t==='d'){S.inv[v.k]=(S.inv[v.k]||0)+1;delete S.tiles[k];placing.k=v.k;sfx('pop');save();renderIsland();renderPlace();return}return}
  const v=S.tiles[k];if(!v)return;const inn=g.querySelector('.in');inn.classList.remove('wiggle');void inn.getBBox;inn.classList.add('wiggle');setTimeout(()=>inn.classList.remove('wiggle'),520);sfx('tap');
- if(v.t==='w')wordSheet(v.id);else if(v.t==='r')resTalk(v.k);else if(v.t==='h')homeSheet()});
+ if(v.t==='w')wordSheet(v.id);else if(v.t==='r')resTalk(v.k);else if(v.t==='h')openRoom()});
 
 /* ================= daily new words ================= */
 function dailyPack(){const t=today(),b=bookOf(S.deck);if(S.dp&&S.dp.d===t&&b&&S.dp.bk!==b[0]&&!S.dp.ids.some(id=>st(id).b))S.dp=null;
@@ -1739,7 +1856,7 @@ function buildItem(g,kind,x,y,z,s,col,ry,opt={}){const tf=tfOf(x,y,z,ry,s),dz=op
  else if(kind==='lamp'){cyl(g,tf,0,0,0,.13,.11,.07,COL.dark);cyl(g,tf,0,0,0,.035,.035,1.05,COL.dark);ell(g,tf,0,1.12,0,.13,.05,.13,COL.dark);ell(g,tf,0,1.0,0,.1,.12,.1,hex3('#fff3a0'),-1)}
  else if(kind==='bench'){const W=COL.wood;box(g,tf,0,.27,0,.92,.07,.32,W);box(g,tf,0,.47,-.14,.92,.2,.05,W);for(const sx of[-.38,.38])box(g,tf,sx,.12,0,.06,.24,.28,hex3('#8d6e4a'))}
  else if(kind==='mail'){cyl(g,tf,0,0,0,.04,.04,.55,hex3('#8d6e63'));box(g,tf,0,.62,0,.34,.2,.24,COL.red);ell(g,tf,0,.72,0,.17,.07,.12,COL.red);box(g,tf,.19,.72,0,.02,.16,.05,COL.yel)}
- else if(kind==='tent'){cyl(g,tf,0,0,0,.62,0,.82,hex3('#ffb74d'),0,4,Math.PI/4);box(g,tf,0,.2,.44,.22,.38,.02,hex3('#c9762a'))}
+ else if(kind==='tent'){aTent(g,tf,.9,.85,.78,hex3('#ffb74d'),hex3('#ffe0b2'));box(g,tf,0,.006,.62,.42,.012,.28,hex3('#8bc34a'))}
  else if(kind==='fountain'){cyl(g,tf,0,0,0,.6,.64,.2,COL.gray);cyl(g,tf,0,.17,0,.53,.53,.04,COL.water);cyl(g,tf,0,.2,0,.09,.09,.45,hex3('#dde4e8'));cyl(g,tf,0,.62,0,.22,.27,.07,COL.gray);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;ell(g,tf,Math.cos(a)*.28,.5,Math.sin(a)*.28,.04,.08,.04,hex3('#b5e3ff'),1)}ell(g,tf,0,.82,0,.05,.1,.05,hex3('#b5e3ff'),1)}
  else if(kind==='mill'){cyl(g,tf,0,0,0,.33,.22,1.1,COL.cream);cyl(g,tf,0,1.1,0,.27,0,.3,COL.red);for(let i=0;i<4;i++){const a=i*Math.PI/2+.4,f=v=>tf([v[0]*Math.cos(a)-v[1]*Math.sin(a),.95+v[0]*Math.sin(a)+v[1]*Math.cos(a),.36+v[2]]);f.n=v=>v;box(g,f,.3,0,0,.55,.11,.02,hex3('#ff9a90'),.3)}ell(g,tf,0,.95,.37,.065,.065,.045,hex3('#8d6e63'))}
  else if(kind==='bed'){box(g,tf,0,.08,0,.85,.16,.5,hex3('#b0907f'));for(const [bx,c] of [[-.25,COL.pink],[0,COL.yel],[.25,hex3('#c3a8e8')]]){cyl(g,tf,bx,.16,0,.02,.02,.2,COL.stem,.4);ell(g,tf,bx,.38,0,.1,.075,.1,c,1)}}
@@ -1889,7 +2006,7 @@ function pickAt(cx,cy){if(!E3.VP)return;if(E3.where==='fish'){fishTap(cx,cy);ret
  const a=M4.xf(I,[x,y,-1,1]),b=M4.xf(I,[x,y,1,1]),o=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],f=[b[0]/b[3],b[1]/b[3],b[2]/b[3]];let d=[f[0]-o[0],f[1]-o[1],f[2]-o[2]];const l=Math.hypot(...d);d=d.map(v=>v/l);
  let best=null,bt=1e9;const test=(s,payload)=>{const ox=o[0]-s.x,oy=o[1]-s.y,oz=o[2]-s.z,bq=ox*d[0]+oy*d[1]+oz*d[2],c=ox*ox+oy*oy+oz*oz-s.r*s.r,h=bq*bq-c;if(h<0)return;const t=-bq-Math.sqrt(h);if(t>0&&t<bt){bt=t;best=payload}};
  for(const s of E3.pick)test(s,s);for(const r of E3.res)test({x:r.x,y:.95,z:r.z,r:.45},{res:r.k});if(E3.capyPos)test({x:E3.capyPos[0],y:E3.capyPos[1]+.5,z:E3.capyPos[2],r:.5},{capy:1});
- if(!best)return;sfx('tap');if(best.id){if(E3.where==='relax'){const w=byId(best.id);if(w){rxSay(`<b class="en">${esc(w.w)}</b>　${esc(w.zh)}`);say(w.w)}}else wordSheet(best.id)}else if(best.res){if(E3.where!=='relax')resTalk(best.res)}else if(best.capy)capyTap();else if(best.home&&E3.where!=='relax')homeSheet()}
+ if(!best)return;sfx('tap');if(best.id){if(E3.where==='relax'){const w=byId(best.id);if(w){rxSay(`<b class="en">${esc(w.w)}</b>　${esc(w.zh)}`);say(w.w)}}else wordSheet(best.id)}else if(best.res){if(E3.where!=='relax')resTalk(best.res)}else if(best.capy)capyTap();else if(best.home&&E3.where!=='relax')openRoom()}
 function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;const vis=E3.where==='relax'?!$('rx').hidden:E3.where==='fish'?!$('fx').hidden:(view==='home'&&!S.flat&&!placing&&!document.hidden&&$('ov').hidden);if(!vis)return;
  const gl=E3.gl,cv=E3.cv,dpr=Math.min(E3.dprCap||2,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);if(!W||!H){E3.raf=requestAnimationFrame(e3frame);return}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const t=now/1000,dt=Math.min(.1,E3.lastT?t-E3.lastT:.016);E3.lastT=t;E3.fa=(E3.fa||.016)*.96+dt*.04;if(E3.fa>.045&&(E3.dprCap||2)>1&&t-(E3.adj||0)>4){E3.dprCap=Math.max(1,(E3.dprCap||2)-.5);E3.adj=t}const mo=S.motion!==false;
