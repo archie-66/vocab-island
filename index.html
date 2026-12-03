@@ -1165,7 +1165,7 @@ function renderList(){const q=$('q').value.trim(),ql=q.toLowerCase();const base=
  let ws;
  if(q){ws=base.map(w=>{const e=w.w.toLowerCase();const sc=e===ql?4:e.startsWith(ql)?3:e.includes(ql)?2:w.zh.includes(q)?1:0;return[w,sc]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].w.localeCompare(b[0].w)).map(x=>x[0])}
  else ws=base.filter(w=>!bLet||(w.w[0]||'').toUpperCase()===bLet).sort((a,b)=>a.w.localeCompare(b.w));
- $('dcnt').textContent=q?`找到 ${ws.length} 個字`:`你的單字 ${ALL().length} 個・上面搜尋可以查 15 萬字大字典${bLet?`・${bLet} 開頭 ${ws.length} 個`:''}`;
+ $('dcnt').textContent=q?(ws.length?`你的單字裡有 ${ws.length} 個`:'你的單字裡還沒有，上面是大字典的結果'):`你的單字 ${ALL().length} 個・上面搜尋可以查 15 萬字大字典${bLet?`・${bLet} 開頭 ${ws.length} 個`:''}`;
  $('list').innerHTML=ws.length?ws.map(w=>{const s=st(w.id),c=!s.b?'':s.b>=4?'s3':isDue(w.id)?'s1':'s2';return `<div class="row" data-w="${esc(w.id)}"><span class="st ${c}" title="${!s.b?'還沒學':s.b>=4?'精熟':isDue(w.id)?'要澆水':'學習中'}"></span><div><div class="w">${esc(w.w)}</div><div class="z">${esc(w.pos)} ${esc(w.zh)}</div></div><button class="star ${s.star?'on':''}" data-star="${esc(w.id)}" aria-label="收藏">★</button><button class="spk" data-say="${esc(w.w)}" aria-label="發音">${spkI}</button></div>`}).join(''):(q?'':`<div class="mut" style="text-align:center;padding:14px">這裡還沒有單字</div>`)}
 function renderBook(){
  $('deckChips').innerHTML=[['all','全部區域']].concat(DECKS.map(d=>[d.id,d.n])).map(([k,n])=>`<button data-bd="${k}" aria-pressed="${bDeck===k}">${n}</button>`).join('');
