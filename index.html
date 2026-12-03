@@ -198,6 +198,7 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 #pb .edc b{font-size:12px;line-height:1.25;text-align:center;font-weight:800}#pb .edc em{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;font-weight:800;background:#ff8a65;color:#fff;border-radius:999px;padding:1px 6px}
 #pb .edempty{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut)}
 #ov .ckp{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}#ov .ckp input{width:18px;height:18px}
+#sh .gbtn{display:inline-flex;align-items:center;gap:6px}#sh .acct small{font-weight:600}.sync a{color:var(--green);font-weight:800}
 #sh .rbub{margin-top:12px;background:var(--panel2);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.5;position:relative}#sh .rbub:before{content:'';position:absolute;left:30px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--panel2)}#sh .rbub.pop{animation:rbpop .3s}@keyframes rbpop{0%{transform:scale(.96)}60%{transform:scale(1.02)}}
 #sh .rtask{margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}#sh .rtask .pbar{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden}#sh .rtask .pbar i{display:block;height:100%;background:var(--green);border-radius:6px}
 #sh .ropts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -1197,9 +1198,44 @@ let DB=null,saveT=0,saving=false,again=false;
 const saveLocal=()=>{try{localStorage.setItem('vocab-island',JSON.stringify(S))}catch(e){}};
 function save(){try{lexSweep()}catch(e){}S.upd=now();saveLocal();if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 async function flush(){if(!DB)return;if(saving){again=true;return}saving=true;
- try{await DB.set({state:JSON.stringify(S),upd:S.upd});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
+ try{const st=JSON.stringify(S);if(st.length>950000)throw new Error('too big');await DB.set({state:st,upd:S.upd||now()});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
  saving=false;if(again){again=false;flush()}}
-function cloud(){$('sync').textContent='進度存在這台裝置的瀏覽器裡，記得偶爾到設定備份';}
+
+/* ================= Google 登入＋雲端同步（Firebase） ================= */
+const FBC={apiKey:'AIzaSyBull6z9wjDcQtlY1oS4ZbvLbH6V8p5--c',authDomain:'vocaland-ef79f.firebaseapp.com',projectId:'vocaland-ef79f',storageBucket:'vocaland-ef79f.firebasestorage.app',messagingSenderId:'1086450382332',appId:'1:1086450382332:web:a2e32a2a68bae1fb9f6e79'};
+const FBV='10.14.1';let FB=null,USER=null;
+const authCan=()=>{try{return !/claude\.ai|claudeusercontent/.test(location.hostname)&&window.top===window.self&&/^https?:/.test(location.protocol)}catch(e){return false}};
+async function fbLoad(){if(FB)return FB;const base=`https://www.gstatic.com/firebasejs/${FBV}/`;const [A,Au,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+ const app=A.initializeApp(FBC),auth=Au.getAuth(app);let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
+ try{await Au.setPersistence(auth,Au.browserLocalPersistence)}catch(e){}FB={A,Au,F,app,auth,db};return FB}
+const learnedOf=st=>{try{return Object.values(st.words||{}).filter(o=>o&&o.b>0).length}catch(e){return 0}};
+function applyCloud(obj){const keepFlat=S.flat;S=Object.assign(DEF(),obj);if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();toast('已載入雲端進度')}
+async function cloudPull(user,first){const {F,db}=FB,ref=F.doc(db,'users',user.uid);let snap;try{snap=await F.getDoc(ref)}catch(e){$('sync').textContent='雲端暫時連不上，進度先存在這台裝置';return}
+ if(!snap.exists()){DB={set:d=>F.setDoc(ref,Object.assign(d,{name:user.displayName||''}))};flush();return}
+ const d=snap.data();let cloudS=null;try{cloudS=JSON.parse(d.state)}catch(e){}
+ const setDB=()=>{DB={set:dd=>F.setDoc(ref,Object.assign(dd,{name:user.displayName||''}))}};
+ if(!cloudS){setDB();flush();return}
+ const lc=learnedOf(S),cc=learnedOf(cloudS),lu=S.upd||0,cu=d.upd||cloudS.upd||0;
+ if(Math.abs(cu-lu)<3000){setDB();$('sync').textContent='已同步到雲端，換裝置也能接著學';return}
+ if(!first){setDB();if(cu>lu){if(SS||FC||MG||placing||!$('room').hidden)return;applyCloud(cloudS)}else flush();return}
+ if(lc===0||lc<=cc&&cu>=lu){setDB();applyCloud(cloudS);return}
+ if(cc===0){setDB();flush();return}
+ openSheet(`<h3>要用哪一份進度？</h3><div class="mut">這台裝置跟雲端的進度不一樣，選一份當作之後的進度（另一份會被取代）。</div>
+  <div class="pn card" style="margin-top:12px"><b>雲端的進度</b><div class="mut">學會 ${cc} 個字・${(cloudS.coins||0)} 葉子幣・${new Date(cu).toLocaleString('zh-TW')}</div><button class="btn s" id="cfC" style="margin-top:8px">用雲端的</button></div>
+  <div class="pn card" style="margin-top:10px"><b>這台裝置的進度</b><div class="mut">學會 ${lc} 個字・${S.coins||0} 葉子幣・${new Date(lu).toLocaleString('zh-TW')}</div><button class="btn s w" id="cfL" style="margin-top:8px">用這台的</button></div>`);
+ $('cfC').onclick=()=>{setDB();closeSheet();applyCloud(cloudS)};$('cfL').onclick=()=>{setDB();closeSheet();S.upd=now();flush();toast('已把這台裝置的進度存到雲端')}}
+async function authInit(){if(!authCan())return;try{await fbLoad()}catch(e){console.warn('firebase',e);return}const {Au,auth}=FB;
+ try{const r=await Au.getRedirectResult(auth);if(r&&r.user)toast(`歡迎，${r.user.displayName||''}！`)}catch(e){}
+ let first=true;Au.onAuthStateChanged(auth,async u=>{USER=u;if(u){await cloudPull(u,first);first=false}else{DB=null;cloud()}renderAcct()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER&&FB)cloudPull(USER,false)})}
+async function signIn(){if(!authCan())return toast('請在 archie-66.github.io 的網站上登入');try{await fbLoad()}catch(e){return toast('連不上 Google，請檢查網路')}const {Au,auth}=FB,pv=new Au.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
+ try{const r=await Au.signInWithPopup(auth,pv);toast(`登入成功，歡迎 ${r.user.displayName||''}！`);sfx('win')}catch(e){const c=e&&e.code||'';if(/popup-blocked|operation-not-supported|web-storage/.test(c)){try{await Au.signInWithRedirect(auth,pv)}catch(e2){toast('登入失敗：'+(e2.code||e2.message))}}else if(!/popup-closed|cancelled-popup/.test(c))toast('登入失敗：'+(c||e.message))}}
+async function signOutNow(){if(!FB)return;try{await flush()}catch(e){}await FB.Au.signOut(FB.auth);DB=null;toast('已登出，進度還會留在這台裝置');renderAcct()}
+function acctHTML(){if(!authCan())return '';if(USER)return `<div class="fld acct"><span style="display:flex;gap:10px;align-items:center">${USER.photoURL?`<img src="${esc(USER.photoURL)}" width="34" height="34" alt="" referrerpolicy="no-referrer" style="border-radius:50%">`:''}<span><b>${esc(USER.displayName||'已登入')}</b><br><small class="mut">${esc(USER.email||'')}・進度會自動同步</small></span></span><div class="tg"><button id="sOut">登出</button></div></div>`;
+ return `<div class="fld acct"><span>Google 帳號<br><small class="mut">登入後進度存到雲端，換手機、平板都能接著學</small></span><div class="tg"><button id="sIn" class="gbtn"><svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button></div></div>`}
+function renderAcct(){const a=document.querySelector('#sh .acct');if(a){a.outerHTML=acctHTML();bindAcct()}const b=$('bAcct');if(b){b.innerHTML=USER&&USER.photoURL?`<img src="${esc(USER.photoURL)}" alt="" referrerpolicy="no-referrer">`:'';b.classList.toggle('on',!!USER)}}
+function bindAcct(){if($('sIn'))$('sIn').onclick=signIn;if($('sOut'))$('sOut').onclick=signOutNow}
+function cloud(){$('sync').innerHTML=authCan()?'進度目前只存在這台裝置。<a href="#" id="syncIn">用 Google 登入</a>就能雲端同步':'進度存在這台裝置的瀏覽器裡';const a=$('syncIn');if(a)a.onclick=e=>{e.preventDefault();signIn()}}
 let TTS=null,AI=null;function caps(){}
 const canSpeak=()=>('speechSynthesis' in window);
 let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Karen','Daniel','Google UK English Female'];VOICE=pref.map(n=>vs.find(v=>v.name.includes(n))).find(Boolean)||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
@@ -1227,7 +1263,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.03-1829';
+const APP_VER='2026.12.03-2002';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1913,7 +1949,7 @@ function addSheet(){
   S.custom.push({id:'c'+now().toString(36)+n,w,zh:m.slice(1).join('，').trim().slice(0,40),pos:'',ex:'',exZh:'',tip:''});n++}
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 function settingsSheet(){
- openSheet(`<h3>設定</h3><label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
+ openSheet(`<h3>設定</h3>${acctHTML()}<label class="fld"><span>小島名字</span><input id="sIs" value="${esc(S.island)}" maxlength="12"></label><label class="fld"><span>你的名字</span><input id="sNm" value="${esc(S.name)}" maxlength="12"></label>
  ${a2hsCan()?'<div class="fld"><span>手機桌面</span><div class="tg"><button id="sA2">把 Vocaland 加到主畫面</button></div></div>':''}
  <div class="fld"><span>版本 ${APP_VER}</span><div class="tg"><button id="sUpd">檢查更新</button></div></div>
  <div class="fld"><span>我的程度${S.level?`：約 ${S.level.v.toLocaleString()} 字（${S.level.cf}）`:''}</span><div class="tg"><button id="sLv">${S.level?'重新測驗':'做程度測驗'}</button></div></div>
@@ -1933,7 +1969,7 @@ function settingsSheet(){
  $('sReset').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='真的要全部清掉嗎？再按一次';return}const keep={island:S.island,name:S.name};S=Object.assign(DEF(),keep,{lastOpen:today()});save();closeSheet();renderView();toast('小島重新開始了')};
  $('sBk').onclick=backupSheet;$('sTour').onclick=()=>tour(0);
  $('sOk').onclick=()=>{S.island=$('sIs').value.trim().slice(0,12);S.name=$('sNm').value.trim().slice(0,12);save();closeSheet();renderView()}}
-$('bSet').onclick=()=>{settingsSheet();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true);if($('sUpd'))$('sUpd').onclick=()=>checkUpdate(true);if($('sLv'))$('sLv').onclick=()=>{closeSheet();placeTest()};if($('sAd'))$('sAd').onclick=e=>{const b=e.target.closest('[data-ad]');if(!b)return;S.adapt=b.dataset.ad;save();$('sAd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.ad==='auto'?'會依照你的答對率自動調整題型':'題目難度已調整')};if($('sSk'))$('sSk').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skipRank=+b.dataset.sk;if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();$('sSk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('bSet').onclick=()=>{settingsSheet();bindAcct();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true);if($('sUpd'))$('sUpd').onclick=()=>checkUpdate(true);if($('sLv'))$('sLv').onclick=()=>{closeSheet();placeTest()};if($('sAd'))$('sAd').onclick=e=>{const b=e.target.closest('[data-ad]');if(!b)return;S.adapt=b.dataset.ad;save();$('sAd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.ad==='auto'?'會依照你的答對率自動調整題型':'題目難度已調整')};if($('sSk'))$('sSk').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skipRank=+b.dataset.sk;if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();$('sSk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 
 /* residents */
 function resTalkOld(k){track('chat');const r=RES.find(x=>x[1]===k);const L=learned();const t=today(),cnt=S.rq[t]||0;
@@ -3232,7 +3268,7 @@ function repair(){let n=0;for(const T of [S.tiles,...Object.values(isl().st)])fo
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
 S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
-caps();cloud();
+caps();cloud();setTimeout(authInit,400);
 }
 </script>
 </body>
