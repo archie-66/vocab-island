@@ -310,6 +310,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 .rxPno .pn-ic{font-size:18px;animation:pnB 1.6s ease-in-out infinite}@keyframes pnB{50%{transform:translateY(-3px)}}.rxPno .pn-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}.rxPno .pn-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rxPno small{font-size:11px;color:#8a7a6a}.rxPno .pn-b{border:0;background:#ffe9b8;border-radius:50%;width:34px;height:34px;font-size:15px;flex:none;cursor:pointer}
 .mlist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}.mrow{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:14px;padding:8px 10px}.mrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wkc{background:linear-gradient(135deg,#fff3c4,#ffe08a);border-radius:18px;padding:10px 12px;margin-bottom:12px;box-shadow:inset 0 0 0 2px #f2c14e}.wkc.soon{background:#fff8e1;box-shadow:inset 0 0 0 2px #f6e3a8}.wkc.done{background:#eaf7e3;box-shadow:inset 0 0 0 2px #b5dea0}.wkh{display:flex;align-items:center;gap:10px}.wki{font-size:28px}.wkh b{display:block;color:#6a4a10}.wkh small{color:#8a6a2a;font-size:12px}.wkc .qrow{background:rgba(255,255,255,.55)}.wkr{font-size:12px;color:#8a6a2a;margin-top:6px}
+.errBar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:200;background:#3a2a2a;color:#ffd9d0;font-size:11px;line-height:1.4;padding:8px 10px;border-radius:12px;opacity:.92;word-break:break-all}
 .chipPop{position:fixed;z-index:60;background:#fffdf5;color:#4a3a2a;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.5;animation:cpIn .2s ease both}.chipPop:before{content:'';position:absolute;top:-7px;left:calc(var(--ax) - 7px);border:7px solid transparent;border-top:0;border-bottom-color:#fffdf5}.chipPop p{margin:6px 0}.chipPop b svg{width:18px;height:18px;vertical-align:-3px}@keyframes cpIn{from{opacity:0;transform:translateY(-6px)}}
 .coinPill{position:fixed;z-index:80;display:none;align-items:center;justify-content:center;gap:4px;padding:0 10px;border-radius:999px;background:#fff6d6;color:#6a4a1a;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.2);pointer-events:none}.coinPill.on{display:flex}.coinPill svg{width:20px;height:20px}.coinPill.bump{animation:cpB .25s ease}@keyframes cpB{50%{transform:scale(1.18)}}
 .coinFx{position:fixed;left:0;top:0;z-index:81;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}.coinFx svg{width:30px;height:30px}
@@ -1135,10 +1136,12 @@ const RSIZE=[0,3,4,5,6,7];
 const FURN=[['bedI','小床',80],['sofa','沙發',90],['rtable','小圓桌',40],['chairI','木椅',30],['lampI','立燈',35],['shelf','書櫃',70],['plantI','盆栽',25],['rug','圓地毯',30],['tv','電視',120],['desk','書桌',60],['piano','鋼琴',260],['wardrobe','衣櫃',90],['fireplace','壁爐',180],['aquarium','魚缸',150],['radio','收音機',45],['kitchen','流理台',140]];
 const WALLP=[['#fff3e0','#ffe0b2','奶油條紋'],['#e3f2fd','#bbdefb','天空藍'],['#f3e5f5','#e1bee7','薰衣草'],['#e8f5e9','#c8e6c9','薄荷綠'],['#fff8e1','#ffecb3','檸檬黃'],['#fce4ec','#f8bbd0','櫻花粉']];
 const FLOORP=[['#d7a86e','#c99556','木地板'],['#e6d3b3','#d8c19b','淺色木頭'],['#b0bec5','#cfd8dc','灰白磁磚'],['#a5d6a7','#c8e6c9','草綠地毯'],['#ffcc80','#ffe0b2','暖橘格子'],['#9fa8da','#c5cae9','藍紫格子']];
-function roomOf(){S.room=S.room||{items:[],inv:{},wp:0,fl:0};return S.room}
+function roomOf(){const r=S.room=(S.room&&typeof S.room==='object')?S.room:{};if(!Array.isArray(r.items))r.items=[];r.items=r.items.filter(it=>it&&typeof it.k==='string'&&Number.isFinite(+it.r)&&Number.isFinite(+it.c));if(!r.inv||typeof r.inv!=='object')r.inv={};r.wp=r.wp||0;r.fl=r.fl||0;return r}
 let RM={edit:false,pick:null};
 function fsym(k){return `#f-${k}`}
-function openRoom(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';if(room3()){const box=$('roomCv');box.innerHTML='';box.appendChild(E3.cv);E3.where='room';E3.roomDirty=true;RD.capy=null;const N=roomN();const bx=$('roomCv'),asp=(bx.clientWidth||390)/Math.max(1,bx.clientHeight||600);Object.assign(E3.tgt,{tx:-.1,ty:.5,tz:-.1,yaw:.78,pitch:.62,dist:(N*1.25+2.4)*(asp<.8?1.3:asp<1.1?1.1:1)});Object.assign(E3.cam,E3.tgt);E3.auto=false;e3kick()}drawRoom();sfx('pop')}
+function openRoom(){try{openRoom0()}catch(e){errShow(e,'小屋');roomFallback()}}
+function roomFallback(){try{if(E3.where==='room'){E3.where='home';applyIsl()}E3.noRoom3=true;$('room').hidden=false;drawRoom()}catch(e){errShow(e,'小屋2')}}
+function openRoom0(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';if(room3()){const box=$('roomCv');box.innerHTML='';box.appendChild(E3.cv);E3.where='room';E3.roomDirty=true;RD.capy=null;const N=roomN();const bx=$('roomCv'),asp=(bx.clientWidth||390)/Math.max(1,bx.clientHeight||600);Object.assign(E3.tgt,{tx:-.1,ty:.5,tz:-.1,yaw:.78,pitch:.62,dist:(N*1.25+2.4)*(asp<.8?1.3:asp<1.1?1.1:1)});Object.assign(E3.cam,E3.tgt);E3.auto=false;e3kick()}drawRoom();sfx('pop')}
 function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false;RD.drag=null;if(E3.where==='room'){E3.where='home';applyIsl();camTo('all',true)}}
 function drawRoom(){if(E3.where==='room'){const h=homeOf(),R=roomOf(),N=roomN();E3.roomDirty=true;e3kick();$('roomTitle').textContent=`${S.name?S.name+'的':'我的'}${HOME_LV[h.lv][0]}`;$('roomSub').textContent=`房間 ${N}×${N}・家具 ${R.items.length} 件`;$('rEdit').textContent=RM.edit?'完成擺放':'擺家具';renderRoomBar();return}
  const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
@@ -1296,7 +1299,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.04-1812';
+const APP_VER='2026.12.04-1820';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1886,7 +1889,10 @@ const FURN3={
 };
 const RD={drag:null,lp:0,hl:null,capy:null};
 function roomN(){return RSIZE[homeOf().lv]||3}
-function room3(){return E3.ok&&!S.flat&&!E3.lost}
+function room3(){return E3.ok&&!S.flat&&!E3.lost&&!E3.noRoom3}
+/* 出錯時在畫面下方顯示簡短訊息，方便截圖回報 */
+function errShow(e,where){try{const m=(e&&(e.message||e.reason&&e.reason.message||String(e)))||'?';if(/firebase|network|fetch|Load failed|NotAllowedError|AbortError|play\(\)|The operation was aborted|interrupted/i.test(m))return;const st=(e&&e.stack||'').split('\n').slice(0,2).join(' ').replace(/https?:\/\/[^ )]*\//g,'').slice(0,140);let b=$('errBar');if(!b){b=document.createElement('div');b.id='errBar';b.className='errBar';document.body.appendChild(b);b.onclick=()=>b.remove()}b.textContent=`出了點問題（${where||''}）：${m.slice(0,90)}  ${st}  v${typeof APP_VER!=='undefined'?APP_VER:''}`;clearTimeout(errShow.t);errShow.t=setTimeout(()=>b.remove(),15000)}catch(x){}}
+addEventListener('error',e=>errShow(e.error||e,'頁面'));addEventListener('unhandledrejection',e=>errShow(e.reason||e,'背景'));
 function buildRoomGeo(){const g=Geo(),R=roomOf(),N=roomN(),H2=N/2,wp=WALLP[R.wp]||WALLP[0],fl=FLOORP[R.fl]||FLOORP[0],WH=2.2,c1=hex3(fl[0]),c2=hex3(fl[1]),w1=hex3(wp[0]),w2=hex3(wp[1]),hm=homeOf();
  rb(g,ID,0,-.1,0,N+.32,.2,N+.32,hex3('#a67650'),0,.15,4,8);
  if(R.fl<=1){const pw=.25,rows=Math.round(N/pw);for(let i=0;i<rows;i++){const z=-H2+pw*(i+.5),off=(i*.37)%1.1;let x=-H2-off;while(x<H2){const x0=Math.max(-H2,x),x1=Math.min(H2,x+1.1);if(x1-x0>.05){const h=hash('p'+i+'_'+Math.round(x*10)),c=(h%3===0?c2:h%3===1?c1:c1.map(v=>v*.95));rb(g,ID,(x0+x1)/2,.0,z,x1-x0-.015,.04,pw-.015,c,0,.25,4,8)}x+=1.1}}}
@@ -1905,7 +1911,8 @@ function buildRoomGeo(){const g=Geo(),R=roomOf(),N=roomN(),H2=N/2,wp=WALLP[R.wp]
  const items=R.items.filter(it=>it.r<N&&it.c<N);for(const it of items){if(RD.drag&&RD.drag.it===it)continue;const x=it.c+.5-H2,z=it.r+.5-H2,f=FURN3[it.k];if(!f)continue;if(it.k!=='rug')disc(g,x,.026,z,.42,.38,c1.map(v=>v*.8),18);f(g,tfOf(x,.024,z,(it.rot||0)*Math.PI/2,1))}
  if(RM.edit){const occ=new Set(items.map(it=>it.r+'_'+it.c));for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!occ.has(r+'_'+c)){const x=c+.5-H2,z=r+.5-H2;tube(g,ID,arcPts(20,t=>[x+Math.cos(t*Math.PI*2)*.3,.035,z+Math.sin(t*Math.PI*2)*.3]),.014,[1,1,1],0,4)}}
  return g}
-function roomFrame(gl,W,H,VP,eye,t,dt,mo){if(E3.roomDirty||!E3.roomM){free(E3.roomM);E3.roomM=upload(buildRoomGeo());E3.roomDirty=false}
+function roomFrame(gl,W,H,VP,eye,t,dt,mo){try{roomFrame0(gl,W,H,VP,eye,t,dt,mo)}catch(e){errShow(e,'小屋3D');roomFallback()}}
+function roomFrame0(gl,W,H,VP,eye,t,dt,mo){if(E3.roomDirty||!E3.roomM){free(E3.roomM);E3.roomM=upload(buildRoomGeo());E3.roomDirty=false}
  const T=TOD[curTod()],nt=T.night,bg=nt>.5?hex3('#2b2f45'):hex3('#f6e7cf'),L=nrm([.55,1,.75]),u=E3.pm.u,N=roomN(),H2=N/2;const SHD=shadowPass([0,.6,0],N/2+1.6,L,t,()=>{drawMesh(E3.roomM,M4.model(0,0,0,0,1));if(RD.capy)drawMesh(E3.dyn.capy,M4.model(RD.capy.x,.03,RD.capy.z,RD.capy.ry,.85))});
  gl.viewport(0,0,W,H);gl.clearColor(bg[0],bg[1],bg[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);for(let i=4;i<8;i++)gl.disableVertexAttribArray(i);
  gl.useProgram(E3.pm.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uT,mo?t:0);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uSun,nt>.5?[.55,.5,.5]:[1,.96,.9]);gl.uniform3fv(u.uAS,nt>.5?[.36,.36,.48]:[.62,.6,.58]);gl.uniform3fv(u.uAG,nt>.5?[.3,.26,.24]:[.5,.45,.4]);gl.uniform3fv(u.uFog,bg);gl.uniform3fv(u.uCam,eye);gl.uniform1f(u.uFD,0);gl.uniform1f(u.uNight,nt);gl.uniform1f(u.uEm,0);gl.uniform3fv(u.uRim,[1,.95,.88]);gl.uniform1f(u.uA,1);useShadow(u,SHD);
@@ -2696,7 +2703,7 @@ function e3init(){if(E3.inited)return E3.ok;E3.inited=true;const cv=document.cre
  E3.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);
  E3.dyn={capy:upload(buildCritter('capy')),boat:upload(buildBoat()),cloud:upload(buildCloud()),ff:upload(buildDot(hex3('#fff59d')))};for(const k of['crab','penguin','squirrel','rabbit'])E3.dyn[k]=upload(buildAmbient(k));{const g=Geo();tube(g,ID,[[.1,.3,.06],[.16,.62,.3],[.2,.86,.6]],[.014,.011,.008],WD.m,0,6);tube(g,ID,[[.2,.86,.6],[.21,.2,1.0],[.22,-.32,1.15]],.003,[.95,.95,.92],0,3);ell(g,ID,.22,-.3,1.15,.03,.035,.03,hex3('#ff5a4a'));ell(g,ID,.22,-.27,1.15,.03,.012,.03,[1,1,1]);E3.dyn.rrod=upload(g)}
  for(const k of['cat','frog','bear','duck'])E3.dyn[k]=upload(buildCritter(k));
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();E3.lost=true});cv.addEventListener('webglcontextrestored',()=>{E3.inited=false;E3.lost=false});
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();E3.lost=true;E3.ap={};if(!$('room').hidden&&E3.where==='room')setTimeout(roomFallback,50)});cv.addEventListener('webglcontextrestored',()=>{E3.inited=false;E3.lost=false;E3.ap={};E3.roomM=null;E3.roomDirty=true;E3.dirty=true});
  controls(cv);initFishMeshes();E3.ok=true;return true}
 function upload(g){const gl=E3.gl,m={b:[]};let P=g.p,N=g.n,C=g.c,W=g.w,I=g.i;const nv=P.length/3;
  if(I.length&&!E3.u32&&nv>=65536){const p=[],n=[],c=[],w=[];for(const x of I){p.push(P[x*3],P[x*3+1],P[x*3+2]);n.push(N[x*3],N[x*3+1],N[x*3+2]);c.push(C[x*3],C[x*3+1],C[x*3+2]);w.push(W[x])}P=p;N=n;C=c;W=w;I=[]}
