@@ -1141,7 +1141,7 @@ let RM={edit:false,pick:null};
 function fsym(k){return `#f-${k}`}
 function openRoom(){try{openRoom0()}catch(e){errShow(e,'小屋');roomFallback()}}
 function roomFallback(){try{if(E3.where==='room'){E3.where='home';applyIsl()}E3.noRoom3=true;$('room').hidden=false;drawRoom()}catch(e){errShow(e,'小屋2')}}
-function openRoom0(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';if(room3()){const box=$('roomCv');box.innerHTML='';box.appendChild(E3.cv);E3.where='room';E3.roomDirty=true;RD.capy=null;const N=roomN();const bx=$('roomCv'),asp=(bx.clientWidth||390)/Math.max(1,bx.clientHeight||600);Object.assign(E3.tgt,{tx:-.1,ty:.5,tz:-.1,yaw:.78,pitch:.62,dist:(N*1.25+2.4)*(asp<.8?1.3:asp<1.1?1.1:1)});Object.assign(E3.cam,E3.tgt);E3.auto=false;e3kick()}drawRoom();sfx('pop')}
+function openRoom0(){const h=homeOf();if(!h.lv)return homeSheet();closeSheet();RM={edit:false,pick:null};$('room').hidden=false;document.body.style.overflow='hidden';if(room3()){const box=$('roomCv');box.innerHTML='';box.appendChild(E3.cv);E3.where='room';E3.roomDirty=true;RD.capy=null;const N=roomN();const bx=$('roomCv'),asp=(bx.clientWidth||390)/Math.max(1,bx.clientHeight||600);Object.assign(E3.tgt,{tx:-.1,ty:.5,tz:-.1,yaw:.78,pitch:.62,dist:(N*1.25+2.4)*(asp<.8?1.3:asp<1.1?1.1:1)});Object.assign(E3.cam,E3.tgt);E3.auto=false;e3kick()}drawRoom();sfx('pop');setTimeout(()=>{if(!$('room').hidden&&E3.where==='room'){const b=$('roomCv');if(!b.clientWidth||!b.clientHeight||!E3.cv.width)roomFallback()}},900)}
 function closeRoom(){$('room').hidden=true;document.body.style.overflow='';RM.edit=false;RD.drag=null;if(E3.where==='room'){E3.where='home';applyIsl();camTo('all',true)}}
 function drawRoom(){if(E3.where==='room'){const h=homeOf(),R=roomOf(),N=roomN();E3.roomDirty=true;e3kick();$('roomTitle').textContent=`${S.name?S.name+'的':'我的'}${HOME_LV[h.lv][0]}`;$('roomSub').textContent=`房間 ${N}×${N}・家具 ${R.items.length} 件`;$('rEdit').textContent=RM.edit?'完成擺放':'擺家具';renderRoomBar();return}
  const h=homeOf(),R=roomOf(),N=RSIZE[h.lv]||3,box=$('roomCv'),W=box.clientWidth||360,Hh=box.clientHeight||Math.max(420,innerHeight-190);
@@ -1331,7 +1331,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.04-2215';
+const APP_VER='2026.12.05-0750';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1590,7 +1590,7 @@ let walkT=0;
 function walkers(){clearInterval(walkT);walkT=setInterval(()=>{if(S.motion===false||view!=='home'||document.hidden)return;document.querySelectorAll('#isl .wk').forEach(g=>{if(Math.random()<.45){const dx=Math.round((Math.random()-.5)*44),dy=Math.round((Math.random()-.5)*26);g.style.transform=`translate(${dx}px,${dy}px)`}})},2800)}
 $('zIn').onclick=()=>{S.zoom=2;saveLocal();renderIsland();const w=$('islWrap');setTimeout(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2},30)};
 $('bEdit').onclick=()=>{sfx('tap');startPlace()};$('bIsle').onclick=()=>{sfx('tap');seaMap()};renderIsleBtn();
-$('bHome').onclick=()=>{sfx('tap');if(isl().at!=='main'&&homeOf().lv)return toast('小屋在主島，先打開「航海地圖」坐船回去');homeOf().lv?openRoom():homeSheet()};
+$('bHome').onclick=()=>{sfx('tap');if(isl().at!=='main'&&homeOf().lv){openSheet(`<h3 style="color:var(--ink);text-shadow:none">小屋在主島</h3><p class="mut">現在在外島，要坐船回主島進小屋嗎？</p><div class="center" style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn w" id="hmNo">先不要</button><button class="btn" id="hmGo">回主島進小屋</button></div>`);$('hmNo').onclick=closeSheet;$('hmGo').onclick=()=>{closeSheet();goIsle('main');setTimeout(openRoom,450)};return}homeOf().lv?openRoom():homeSheet()};
 $('rX').onclick=()=>{closeRoom();sfx('tap')};$('rLook').onclick=()=>homeSheet();$('rShop').onclick=()=>furnSheet();$('rEdit').onclick=()=>{RM.edit=!RM.edit;if(RM.edit&&!RM.pick)RM.pick=Object.keys(roomOf().inv).find(k=>roomOf().inv[k]>0)||null;sfx('tap');drawRoom()};$('roomCv').addEventListener('click',roomTap);roomPointer();addEventListener('resize',()=>{if(!$('room').hidden)drawRoom()});
 $('zOut').onclick=()=>{S.zoom=1;saveLocal();renderIsland()};
 function ripple(e){const svg=$('isl');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
@@ -3115,7 +3115,7 @@ function capyFrame(t,dt,b,eye,mo){if(!E3.cp)E3.cp=buildCapyParts();const relax=E
  if(CA.st==='eat'){const s2=Math.max(.05,(1-p))*.55;drawMesh(E3.cp.yuzu,M4.mul(Hm,Mx(0,.05,.5,0,0,0,s2,s2,s2)))}
  E3.capyPos=[px,py,pz];E3.capyHead=[px,py+jy+1.1*sc,pz];
  const bb=$('cbub');if(!bb.hidden){if(t>CA.bubT)bb.hidden=true;else{const q=scr(px,py+jy+1.28*sc,pz);if(q){bb.style.left=q[0]+'px';bb.style.top=q[1]+'px'}}}
- const cm=$('cmenu');if(!cm.hidden){const q=scr(px,py,pz);if(q){const w=cm.offsetWidth,h=cm.offsetHeight;cm.style.left=Math.max(8,Math.min(innerWidth-w-8,q[0]-w/2))+'px';cm.style.top=Math.max(8,Math.min(innerHeight-h-90,q[1]+28))+'px'}}}
+ }
 function camCapy(){if(!E3.capyPos)return;const [x,y,z]=E3.capyPos;Object.assign(E3.tgt,{tx:x,ty:.55,tz:z,yaw:.32,pitch:.22,dist:3.2});E3.auto=false;E3.preset='capy';document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed','false'))}
 const CAPY_HI=['嗨嗨！要摸摸頭嗎？','今天也一起加油吧～','你來看我了！好開心','柚子香香的，要聞聞看嗎？','我剛剛在看海浪喔'],CAPY_PET=['好舒服～','嘿嘿，再摸一下','最喜歡你了！','呼嚕呼嚕～'],CAPY_EAT=['好好吃！謝謝你','柚子最棒了','咔滋咔滋～'],CAPY_FULL=['今天吃飽飽了，明天再餵我吧～'],CAPY_JUMP=['轉圈圈～','你看你看！','嘿咻！'];
 function cfDay(){if(!S.cf||S.cf.d!==today())S.cf={d:today(),pet:0,feed:0,quiz:0};return S.cf}
@@ -3123,7 +3123,9 @@ function gainFr(n,kind,cap){const c=cfDay();if(kind){if(c[kind]>=cap)return fals
 function capyMenuHTML(){const L=frLv(),a=(L-1)**2*6,b=L*L*6,c=cfDay();
  return `<div class="cm-h"><b>柚柚</b><span>好感度 Lv ${L}</span><button class="cm-x" data-ca="close" aria-label="關閉">×</button></div><div class="cm-bar"><i style="width:${Math.min(100,((S.fr||0)-a)/(b-a)*100)}%"></i></div>
  <div class="cm-b"><button data-ca="pet">摸摸頭</button><button data-ca="feed">餵柚子<small>${Math.max(0,3-c.feed)}</small></button><button data-ca="jump">轉圈圈</button><button data-ca="quiz">考考我</button><button data-ca="outfit">換裝</button></div>`}
-function capyOpenMenu(){const m=$('cmenu');m.innerHTML=capyMenuHTML();m.hidden=false;popEl(m)}
+function cmenuPlace(){const m=$('cmenu');if(m.hidden)return;const box=(E3.cv&&E3.cv.parentElement)||$('i3'),r=box.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';m.style.top=Math.max(8,Math.min(innerHeight-h-90,r.bottom-h-14))+'px'}
+function capyOpenMenu(){const m=$('cmenu');m.innerHTML=capyMenuHTML();m.hidden=false;cmenuPlace();popEl(m)}
+addEventListener('resize',()=>cmenuPlace());addEventListener('scroll',()=>{const m=$('cmenu');if(m&&!m.hidden)cmenuPlace()},{passive:true});
 function capyTap(){sfx('pop');CA.lastI=E3.time||0;if(E3.where==='fish'){capyDo('pet',1.4);emote('hearts');fxSay(['加油！一定釣得到','我也想吃魚…開玩笑的，我吃柚子','魚影越大，魚越稀有喔'][rnd(3)]);return}if(E3.where==='relax'){capyDo('pet',1.6);emote('hearts');rxSay(CAPY_PET[rnd(CAPY_PET.length)]);gainFr(1,'pet',3);return}
  if(CA.st==='sleep'){CA.st='idle';capyDo('jump',.7);capyBubble('啊！我醒著我醒著～');return}
  if(CA.st==='idle'||CA.st==='walk'){CA.st='idle';capyDo('jump',.55)}camCapy();capyBubble(CAPY_HI[rnd(CAPY_HI.length)]);capyOpenMenu()}
