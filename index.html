@@ -1296,7 +1296,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.04-1409';
+const APP_VER='2026.12.04-1812';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2966,7 +2966,7 @@ $('rxP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.min!=null)rxTimer(+b.dataset.min);saveLocal();rxPanel()});
 $('rxWord').onclick=()=>{const w=$('rxWord').dataset.w;if(w)say(w)};
 
-function applyIsl(){const use3=E3.ok&&!S.flat;$('i3').hidden=!use3;$('i2').hidden=use3;$('b3d').hidden=!E3.ok||!!placing;if(use3){if(E3.cv.parentElement!==$('i3'))$('i3').prepend(E3.cv);E3.dirty=true;e3kick()}}
+function applyIsl(){const use3=E3.ok&&!S.flat;$('i3').hidden=!use3;$('i2').hidden=use3;$('b3d').hidden=!E3.ok||!!placing;if(use3){const busy=(E3.where==='room'&&!$('room').hidden)||(E3.where==='relax'&&!$('rx').hidden)||(E3.where==='fish'&&!$('fx').hidden);if(busy)return;if(E3.where!=='home')E3.where='home';if(E3.cv.parentElement!==$('i3'))$('i3').prepend(E3.cv);E3.dirty=true;e3kick()}}
 $('vbar').addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(b){sfx('tap');camTo(b.dataset.cam)}});
 $('b2d').onclick=()=>{S.flat=true;saveLocal();renderIsland()};$('b3d').onclick=()=>{S.flat=false;saveLocal();renderIsland()};
 $('bRelax').onclick=()=>{sfx('tap');openRelax()};$('bFish').onclick=()=>{sfx('tap');openFishing()};
