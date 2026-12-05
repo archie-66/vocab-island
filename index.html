@@ -1337,7 +1337,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.05-1920';
+const APP_VER='2026.12.05-2303';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1590,7 +1590,7 @@ function renderIsland(){
  if(mo&&learned().length>=200)s+=`<g class="cloud" style="animation-duration:110s;animation-delay:-40s"><g transform="translate(0 ${Math.round(H*.42)})" class="bob"><circle cx="30" cy="16" r="15" fill="#ff8a80" stroke="#c75b3c" stroke-width="2"/><path d="M30 1v30M17 10q13 6 26 0" fill="none" stroke="#ffd54f" stroke-width="2.5"/><path d="M21 28l5 10h8l5-10" fill="none" stroke="#8d6040" stroke-width="1.5"/><rect x="25" y="37" width="10" height="8" rx="2" fill="#c49a6c"/></g></g>`;
  if(dusk||night)s+=`<rect x="${gx-12}" y="${gy-12}" width="${IW+24}" height="${IH+26}" rx="${RAD*T+12}" fill="${night?'#1b2a6b':'#ff9a5a'}" opacity="${night?.32:.14}" style="pointer-events:none;mix-blend-mode:multiply"/>`;
  document.documentElement.classList.toggle('night',night);document.documentElement.classList.toggle('dusk',dusk);
- E3.dirty=true;if(typeof applyIsl==='function')applyIsl();renderIsleBtn();
+ E3.soft=true;if(typeof applyIsl==='function')applyIsl();renderIsleBtn();
  const svg=$('isl');{const c=pal().css;['--grass','--grass2','--cliff','--tuft','--sand'].forEach((v,i)=>isl().at==='main'?svg.style.removeProperty(v):svg.style.setProperty(v,c[i]))}svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.setProperty('--W',(W+260)+'px');svg.classList.toggle('z2',S.zoom===2);svg.classList.toggle('nomo',!mo);svg.classList.toggle('placing',!!placing);svg.innerHTML=s;dropSet=new Set()}
 let walkT=0;
 function walkers(){clearInterval(walkT);walkT=setInterval(()=>{if(S.motion===false||view!=='home'||document.hidden)return;document.querySelectorAll('#isl .wk').forEach(g=>{if(Math.random()<.45){const dx=Math.round((Math.random()-.5)*44),dy=Math.round((Math.random()-.5)*26);g.style.transform=`translate(${dx}px,${dy}px)`}})},2800)}
@@ -1802,7 +1802,7 @@ function renderShop(){$('shopCapy').innerHTML=capy('happy');const hm=homeOf();
  const cat=S.scat||'all';$('shopTabs').innerHTML=SCAT.map(([k,n])=>`<button data-sc="${k}" aria-pressed="${cat===k}">${n}</button>`).join('');
  $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=RODK[k]!=null?(rodRank()>=RODK[k]?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);const isleK=(SHOP.find(x=>x[0]===k)||[])[5];return `<div class="pn item" data-it="${k}">${isleK?`<span class="ltd" style="background:${SEAP[isleK].css[3]}">${isleOf(isleK)[1]}特產</span>`:''}${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}${THUMB[k]&&ct!=='tool'?`<img class="ith" src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg>`}<b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${RODK[k]!=null?(own?(rodRank()===RODK[k]?'已經在用了':'已有更好的釣竿'):RODTXT[RODK[k]]):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
  {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${symOf(x[0])}"/></svg>${x[1]}</span>`).join('')}</div>`}
- if(E3.ok){const todo=SHOP.filter(it=>it[3]!=='tool'&&(cat==='all'||it[3]===cat)&&inSeason(it)&&!THUMB[it[0]]).map(it=>it[0]);if(todo.length)setTimeout(()=>{let n=0;for(const k of todo){if(view!=='shop'||n++>40)break;if(thumb(k)){const el=document.querySelector(`#shop [data-it="${k}"]>svg`);if(el){const im=document.createElement('img');im.className='ith';im.src=THUMB[k];im.alt='';el.replaceWith(im)}}}},80)}
+ if(E3.ok){const todo=SHOP.filter(it=>it[3]!=='tool'&&(cat==='all'||it[3]===cat)&&inSeason(it)&&!THUMB[it[0]]).map(it=>it[0]);if(todo.length)thumbQ(todo.slice(0,60),()=>view==='shop',k=>{const el=document.querySelector(`#shop [data-it="${k}"]>svg`);if(el){const im=document.createElement('img');im.className='ith';im.src=THUMB[k];im.alt='';el.replaceWith(im)}})}
  const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
  $('inv').innerHTML=inv.length?inv.map(([k,v])=>`${itemName(k)} ×${v}`).join('、')+`<div style="margin-top:10px"><button class="btn s y" id="goPlace">去裝飾小島</button></div>`:'背包是空的。買了裝飾之後，可以到島上擺放；在擺放模式點已經放好的裝飾，可以把它收回背包。';
  const gp=$('goPlace');if(gp)gp.onclick=()=>startPlace();
@@ -1851,7 +1851,7 @@ function edDraw(t,u){const gl=E3.gl;if(!E3.dyn.hlOk){const mk=c=>{const g=Geo();
  if(ED.drag&&ED.drag.p){gl.uniform1f(u.uA,.25);drawMesh(E3.dyn.shd,M4.model(ED.drag.p[0],.63,ED.drag.p[1],0,1))}
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(u.uA,1);
  if(ED.drag&&ED.drag.p&&ED.mesh){const k=Math.min(1,(performance.now()-ED.drag.t0)/180);drawMesh(ED.mesh,Mx(ED.drag.p[0],.6+.22*k+Math.sin(t*6)*.03,ED.drag.p[1],0,Math.sin(t*4)*.04,0,1,1,1))}}
-const THUMB={};
+const THUMB={};let TQ=0;function thumbQ(list,ok,done){const id=++TQ;let i=0;const step=()=>{if(id!==TQ||!ok())return;const t0=performance.now();while(i<list.length&&performance.now()-t0<12){const k=list[i++];if(!THUMB[k]&&thumb(k))done(k);else if(THUMB[k])done(k)}if(i<list.length)setTimeout(step,24)};setTimeout(step,60)}
 function thumb(k,NN,yaw){if(THUMB[k]&&!NN)return THUMB[k];if(!E3.ok||!E3.gl)return null;try{const gl=E3.gl,N=NN||144;
  if(E3.tN!==N&&E3.tfb){gl.deleteFramebuffer(E3.tfb);gl.deleteTexture(E3.ttx);gl.deleteRenderbuffer(E3.trb);E3.tfb=null}E3.tN=N;
  if(!E3.tfb){E3.tfb=gl.createFramebuffer();E3.ttx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,E3.ttx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
@@ -1865,7 +1865,7 @@ function thumb(k,NN,yaw){if(THUMB[k]&&!NN)return THUMB[k];if(!E3.ok||!E3.gl)retu
  for(let i=4;i<8;i++)gl.disableVertexAttribArray(i);drawMesh(m,M4.model(0,.6,0,0,1));const px=new Uint8Array(N*N*4);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,px);free(m);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),im=x.createImageData(N,N);for(let y=0;y<N;y++)im.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);
  for(let i=0;i<im.data.length;i+=4){const a=im.data[i+3];if(a>0&&a<255){const f=255/a;im.data[i]=Math.min(255,im.data[i]*f);im.data[i+1]=Math.min(255,im.data[i+1]*f);im.data[i+2]=Math.min(255,im.data[i+2]*f)}}
- x.putImageData(im,0,0);const url=cv.toDataURL();if(!NN)THUMB[k]=url;E3.dirty=true;e3kick();return url}catch(e){console.warn(e);try{E3.gl.bindFramebuffer(E3.gl.FRAMEBUFFER,null)}catch(_){}return null}}
+ x.putImageData(im,0,0);const url=cv.toDataURL();if(!NN)THUMB[k]=url;E3.soft=true;e3kick();return url}catch(e){console.warn(e);try{E3.gl.bindFramebuffer(E3.gl.FRAMEBUFFER,null)}catch(_){}return null}}
 const EDCAT=[['all','全部'],['plant','植物'],['land','景觀'],['furn','家具'],['fun','遊樂'],['season','季節'],['res','島民']];
 function catOf(k){if(RES.some(r=>r[1]===k))return'res';if(k==='homeicon'||LM.some(l=>l[1]===k))return'land';const it=SHOP.find(x=>x[0]===k);return it&&it[3]!=='tool'?it[3]:'land'}
 const EDI={tap:'<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2035,7 +2035,7 @@ function renderPlace(){const pb=$('pb'),i3=$('i3'),three=edActive();i3.classList
  pb.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{placing.k=b.dataset.pk;sfx('tap');pb.querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(three?`點島上空的格子，就能放下${itemName(placing.k)}`:'點虛線圓圈放下')});
  pb.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{placing.cat=b.dataset.ec;sfx('tap');renderPlace()});$('pDone').onclick=()=>{sfx('ok');endPlace()};if($('pShop'))$('pShop').onclick=()=>{endPlace();show('shop')};
  document.documentElement.style.setProperty('--pbh',(pb.offsetHeight+16)+'px');
- if(three){const todo=list.map(x=>x[0]).filter(k=>!THUMB[k]);if(todo.length)setTimeout(()=>{for(const k of todo){if(!placing)break;if(thumb(k)){const el=pb.querySelector(`[data-pk="${k}"] .edi`);if(el)el.innerHTML=`<img src="${THUMB[k]}" alt="">`}}},60)}}
+ if(three){const todo=list.map(x=>x[0]).filter(k=>!THUMB[k]);if(todo.length)thumbQ(todo,()=>!!placing,k=>{const el=pb.querySelector(`[data-pk="${k}"] .edi`);if(el)el.innerHTML=`<img src="${THUMB[k]}" alt="">`})}}
 function endPlace(){placing=null;ED.drag=null;ED.hl=null;renderPlace();renderIsland();if(E3.ok&&!S.flat)camTo('all')}
 
 /* ================= sheets ================= */
@@ -2845,10 +2845,11 @@ function shadowPass0(center,rad,L,t,drawFn){const gl=E3.gl;const N=1536;try{if(!
 function useShadow(u,sh){const gl=E3.gl;if(sh){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,E3.stx);gl.uniform1i(u.uSh,0);gl.uniformMatrix4fv(u.uLVP,false,sh.LVP);gl.uniform1f(u.uShT,1/sh.N);gl.uniform1f(u.uShOn,1)}else{gl.uniform1f(u.uShOn,0);gl.uniformMatrix4fv(u.uLVP,false,M4.model(0,0,0,0,1))}}
 function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;
  /* 沒在操作的時候改成每秒約 30 張，畫面一樣會動但比較省電，也不會拖慢其他畫面 */
- {const c=E3.cam,g=E3.tgt,settled=Math.abs(c.yaw-g.yaw)<.002&&Math.abs(c.dist-g.dist)<.01&&Math.abs(c.tx-g.tx)<.01&&Math.abs(c.tz-g.tz)<.01&&Math.abs(c.pitch-g.pitch)<.002;const idle=performance.now()-(E3.touched||0)>2500&&settled&&!E3.auto&&!E3.dirty&&!(typeof RD!=='undefined'&&(RD.drag||(E3.where==='room'&&RD.capy&&RD.capy.moving)))&&E3.where!=='fish';E3.idleNow=idle;if(idle&&E3.lastDraw&&now-E3.lastDraw<31){E3.raf=requestAnimationFrame(e3frame);return}E3.lastDraw=now}const vis=E3.where==='room'?!$('room').hidden:E3.where==='relax'?!$('rx').hidden:E3.where==='fish'?!$('fx').hidden:(view==='home'&&!S.flat&&!document.hidden&&$('ov').hidden);if(!vis)return;
+ {const c=E3.cam,g=E3.tgt,settled=Math.abs(c.yaw-g.yaw)<.002&&Math.abs(c.dist-g.dist)<.01&&Math.abs(c.tx-g.tx)<.01&&Math.abs(c.tz-g.tz)<.01&&Math.abs(c.pitch-g.pitch)<.002;const idle=performance.now()-(E3.touched||0)>2500&&settled&&!E3.auto&&!E3.dirty&&!(typeof RD!=='undefined'&&(RD.drag||(E3.where==='room'&&RD.capy&&RD.capy.moving)))&&E3.where!=='fish';E3.idleNow=idle;if(idle&&E3.lastDraw&&now-E3.lastDraw<31){E3.raf=requestAnimationFrame(e3frame);return}E3.lastDraw=now}const vis=E3.where==='room'?!$('room').hidden:E3.where==='relax'?!$('rx').hidden:E3.where==='fish'?!$('fx').hidden:(view==='home'&&!S.flat&&!document.hidden&&$('ov').hidden&&E3.onScr!==false);if(!vis)return;
  const gl=E3.gl,cv=E3.cv,pe=cv.parentElement,cw=Math.min(cv.clientWidth,pe&&pe.clientWidth||1e9),ch=Math.min(cv.clientHeight,pe&&pe.clientHeight||1e9),dpr0=Math.min(E3.where==='room'?Math.min(2.6,(E3.dprCap||2.1)+.5):(E3.dprCap||(cw*ch>500000?1.5:2)),devicePixelRatio||1),dpr=dpr0*Math.min(1,Math.sqrt(2.2e6/Math.max(1,cw*ch*dpr0*dpr0)),2048/Math.max(1,cw*dpr0,ch*dpr0)),W=Math.round(cw*dpr),H=Math.round(ch*dpr);if(!W||!H){E3.raf=requestAnimationFrame(e3frame);return}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
- const t=now/1000,dt=Math.min(.1,E3.lastT?t-E3.lastT:.016);E3.lastT=t;if(!E3.idleNow)E3.fa=(E3.fa||.016)*.96+dt*.04;const cap0=E3.dprCap||(cv.clientWidth*cv.clientHeight>500000?1.5:2);if(E3.fa>.03&&cap0>1&&t-(E3.adj||0)>3){E3.dprCap=Math.max(1,cap0-.25);E3.adj=t;E3.shEvery=4}else if(E3.fa>.06&&(E3.dprCap||2)<=1&&t-(E3.adj||0)>4&&!E3.noSh&&!E3.shForce){E3.noSh=true;E3.adj=t}const mo=S.motion!==false;
- if(E3.dirty&&E3.where!=='room'){free(E3.stat);E3.stat=upload(buildIslandGeo());E3.dirty=false;free(E3.edM);E3.edM=E3.edGeo?upload(E3.edGeo):null;if(!E3.sb)E3.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E3.spr),gl.STATIC_DRAW);E3.sn=E3.spr.length/8}
+ const t=now/1000,dt=Math.min(.1,E3.lastT?t-E3.lastT:.016);E3.lastT=t;if(!E3.idleNow)E3.fa=(E3.fa||.016)*.96+dt*.04;const cap0=E3.dprCap||(cv.clientWidth*cv.clientHeight>500000?1.5:2);if(E3.fa>.03&&cap0>1&&t-(E3.adj||0)>3){E3.dprCap=Math.max(1,cap0-.25);E3.adj=t;E3.shEvery=4}else if(E3.fa>.06&&(E3.dprCap||2)<=1&&t-(E3.adj||0)>4&&!E3.noSh&&!E3.shForce){E3.noSh=true;E3.adj=t}else if(!E3.idleNow&&E3.fa<.019&&E3.dprCap&&E3.dprCap<2&&t-(E3.adj||0)>8){E3.dprCap=Math.min(2,E3.dprCap+.25);E3.adj=t;if(E3.dprCap>=1.75)E3.shEvery=3}const mo=S.motion!==false;
+ if(E3.soft&&!E3.dirty&&E3.where!=='room'){E3.soft=false;if(islSig()!==E3.sig)E3.dirty=true}
+ if(E3.dirty&&E3.where!=='room'){E3.soft=false;E3.sig=islSig();free(E3.stat);E3.stat=upload(buildIslandGeo());E3.dirty=false;free(E3.edM);E3.edM=E3.edGeo?upload(E3.edGeo):null;if(!E3.sb)E3.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,E3.sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(E3.spr),gl.STATIC_DRAW);E3.sn=E3.spr.length/8}
  if(E3.auto&&mo)E3.tgt.yaw+=dt*.12;if(E3.where==='relax'&&mo&&!E3.auto&&performance.now()-(E3.touched||0)>6000)E3.tgt.yaw+=Math.sin(t*.07)*dt*.02;
  const c=E3.cam,g=E3.tgt,k=1-Math.exp(-dt*3.2);let dy=g.yaw-c.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.yaw+=dy*k;for(const p of['pitch','dist','tx','ty','tz'])c[p]+=(g[p]-c[p])*k;
  const eye=eyeOf(c);if(E3.shk>.002){const a=E3.shk;eye[0]+=(Math.random()-.5)*a;eye[1]+=(Math.random()-.5)*a;eye[2]+=(Math.random()-.5)*a;E3.shk*=Math.exp(-dt*8)}const P=M4.per(.95,W/H,.1,260),V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),VP=M4.mul(P,V);E3.VP=VP;E3.time=t;
@@ -2895,6 +2896,7 @@ function e3frame(now){E3.raf=0;if(!E3.ok||E3.lost)return;
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);
   gl.drawArrays(gl.POINTS,0,E3.sn);gl.disable(gl.BLEND);gl.depthMask(true)}
  E3.raf=requestAnimationFrame(e3frame)}
+try{new IntersectionObserver(es=>{for(const e of es){const on=e.isIntersecting;if(on!==E3.onScr){E3.onScr=on;if(on)e3kick()}}},{rootMargin:'40px'}).observe($('i3'))}catch(e){}
 function e3kick(){if(E3.ok&&!E3.raf){E3.lastT=0;E3.raf=requestAnimationFrame(e3frame)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)e3kick()});
 
@@ -3116,7 +3118,8 @@ $('rxP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.min!=null)rxTimer(+b.dataset.min);saveLocal();rxPanel()});
 $('rxWord').onclick=()=>{const w=$('rxWord').dataset.w;if(w)say(w)};
 
-function applyIsl(){const use3=E3.ok&&!S.flat;$('i3').hidden=!use3;$('i2').hidden=use3;$('b3d').hidden=!E3.ok||!!placing;if(use3){const busy=(E3.where==='room'&&!$('room').hidden)||(E3.where==='relax'&&!$('rx').hidden)||(E3.where==='fish'&&!$('fx').hidden);if(busy)return;if(E3.where!=='home')E3.where='home';if(E3.cv.parentElement!==$('i3'))$('i3').prepend(E3.cv);E3.dirty=true;e3kick()}}
+function islSig(){let j='';try{j=JSON.stringify(S,(k,v)=>k==='upd'||k==='muPos'||k==='muLastChart'||k==='auFav'||k==='ytFav'?undefined:v)}catch(e){j=Math.random()}return j+'|'+Math.floor(Date.now()/6e5)+'|'+curTod()+'|'+(typeof placing!=='undefined'&&placing?Math.random():0)+'|'+today()}
+function applyIsl(){const use3=E3.ok&&!S.flat;$('i3').hidden=!use3;$('i2').hidden=use3;$('b3d').hidden=!E3.ok||!!placing;if(use3){const busy=(E3.where==='room'&&!$('room').hidden)||(E3.where==='relax'&&!$('rx').hidden)||(E3.where==='fish'&&!$('fx').hidden);if(busy)return;if(E3.where!=='home')E3.where='home';if(E3.cv.parentElement!==$('i3'))$('i3').prepend(E3.cv);E3.soft=true;e3kick()}}
 $('vbar').addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(b){sfx('tap');camTo(b.dataset.cam)}});
 $('b2d').onclick=()=>{S.flat=true;saveLocal();renderIsland()};$('b3d').onclick=()=>{S.flat=false;saveLocal();renderIsland()};
 $('bRelax').onclick=()=>{sfx('tap');openRelax()};$('bFish').onclick=()=>{sfx('tap');openFishing()};
