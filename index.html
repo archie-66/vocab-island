@@ -1331,7 +1331,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.05-1135';
+const APP_VER='2026.12.05-1322';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2899,7 +2899,7 @@ async function itSearch(q){const key='it:'+q.toLowerCase();let cache={};try{cach
 const ytKey=x=>(x.ar+' | '+x.t).toLowerCase().replace(/[\/#?\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,200);
 async function ytResolve(x,free){const key=ytKey(x);let map={};try{map=JSON.parse(localStorage.getItem('vocab-ytmap')||'{}')}catch(e){}if(map[key])return map[key];
  const norm=s=>s.toLowerCase().replace(/[\s\-–_（）()\[\]【】「」'".,!?]/g,'');if(CHARTS){const tn=norm(x.t),an=norm(x.ar);for(const L of CHARTS.lists)for(const so of L.songs){const st=norm(so.t);if(st.includes(tn)&&(st.includes(an)||norm(so.ch).includes(an))){map[key]={id:so.id,t:so.t,ch:so.ch};localStorage.setItem('vocab-ytmap',JSON.stringify(map));return map[key]}}}
- let hit=null;try{if(FB&&FB.F){const sn=await FB.F.getDoc(FB.F.doc(FB.db,'ytmap',key));if(sn.exists())hit=sn.data()}}catch(e){}
+ let hit=null;try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FBC.projectId}/databases/(default)/documents/ytmap/${encodeURIComponent(key)}?key=${FBC.apiKey}`);if(r.ok){const f=(await r.json()).fields||{};if(f.id&&f.id.stringValue)hit={id:f.id.stringValue,t:(f.t&&f.t.stringValue)||x.t,ch:(f.ch&&f.ch.stringValue)||x.ar}}}catch(e){}
  if(!hit&&!free){const r=await ytSearch(`${x.ar} ${x.t}`);if(r&&r[0])hit={id:r[0].id,t:r[0].t,ch:r[0].ch};if(hit){try{if(FB&&FB.F&&USER)await FB.F.setDoc(FB.F.doc(FB.db,'ytmap',key),{id:hit.id,t:String(hit.t).slice(0,200),ch:String(hit.ch||'').slice(0,100),at:Date.now()})}catch(e){}}}
  if(hit){map[key]=hit;const ks=Object.keys(map);if(ks.length>500)delete map[ks[0]];try{localStorage.setItem('vocab-ytmap',JSON.stringify(map))}catch(e){}}return hit}
 async function itPlay(L,i){const x=L[i];toast(`找「${x.t}」⋯`);try{const h=await ytResolve(x);if(h){ytPlay([{id:h.id,t:h.t||x.t,ch:h.ch||x.ar}].concat(L.slice(i+1,i+6).map(y=>({res:y,t:y.t,ch:y.ar}))),0);return}}catch(e){}
