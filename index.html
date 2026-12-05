@@ -206,6 +206,12 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 #i3 .editbar{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px;z-index:3}#i3 .editbar .btn{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 #roomCv{flex:1;min-height:0;position:relative;overflow:hidden}#roomCv canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;touch-action:none}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}#roomCv .rf{touch-action:none;-webkit-user-select:none;user-select:none}#roomCv .rf.lift use{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));opacity:.9}#roomCv .rt.rhov{fill:#c8f0c0}
 .rcapy{animation:bob 2.6s ease-in-out infinite}
+#gd{position:fixed;inset:0;z-index:200}#gd .gdx{position:absolute;inset:0}#gd .gdh{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(30,22,16,.62);transition:all .35s cubic-bezier(.3,.8,.3,1);pointer-events:none}#gd .gdh.ring::after{content:'';position:absolute;inset:-6px;border-radius:22px;border:3px solid #ffd76a;animation:gdp 1.4s ease-in-out infinite}
+@keyframes gdp{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(1.04)}}
+#gd .gdc{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fffaf0;border-radius:22px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:top .35s,bottom .35s;user-select:none;-webkit-user-select:none}
+#gd .gdc .gdt{display:flex;gap:10px;align-items:center}#gd .gdc .gdt .cp{width:56px;flex:none}#gd .gdc h3{margin:0;font-size:17px;color:var(--ink)}#gd .gdc small{color:#b08a4a;font-weight:800}#gd .gdc p{margin:8px 0 10px;font-size:14px;line-height:1.55;color:#5b4a3a}
+#gd .gdd{display:flex;gap:4px;justify-content:center;margin-bottom:10px}#gd .gdd i{height:6px;border-radius:9px;background:#e8d9c2;display:block;transition:width .3s}#gd .gdd i.on{background:var(--green)}
+#gd .gdb{display:flex;gap:8px;justify-content:space-between}#gd .gdb .btn{flex:1}
 .rbtns{display:flex;gap:8px;justify-content:center;padding:8px 12px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
 #roomBar{margin:0 12px;background:var(--panel);border-radius:22px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.12)}.rinv{display:flex;gap:8px;overflow-x:auto;padding-top:8px}.rinv button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--line);background:#fff;border-radius:16px;padding:4px 8px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.rinv button[aria-pressed=true]{border-color:var(--green);background:var(--okbg)}
 .swatch{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:4px;vertical-align:-3px;border:1px solid rgba(0,0,0,.1)}
@@ -1331,7 +1337,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.05-1800';
+const APP_VER='2026.12.05-1920';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2082,7 +2088,7 @@ function settingsSheet(){setTimeout(()=>{if($('sRes'))$('sRes').onclick=()=>{sfx
  <div class="fld"><span>聽力題</span><div class="tg" id="sLi"><button data-li="1" aria-pressed="${!S.noListen}">開</button><button data-li="0" aria-pressed="${!!S.noListen}">關</button></div></div>
   <div class="fld"><span>動態效果（海浪、雲、蝴蝶、島民散步）</span><div class="tg"><button data-mo="1" aria-pressed="${S.motion!==false}">開</button><button data-mo="0" aria-pressed="${S.motion===false}">關</button></div></div>
  <div class="fld"><span>音效</span><div class="tg"><button data-mu="0" aria-pressed="${!S.mute}">開</button><button data-mu="1" aria-pressed="${S.mute}">關</button></div></div>
- <div class="fld"><span>進度備份</span><div class="tg"><button id="sBk">備份與還原</button><button id="sTour">再看一次新手教學</button></div></div>
+ <div class="fld"><span>進度備份</span><div class="tg"><button id="sBk">備份與還原</button><button id="sTour">使用說明</button></div></div>
  <div class="fld"><span>重新開始（會清掉所有進度）</span><div class="tg"><button id="sReset">重置小島</button></div></div>
  <div class="mut">${DB?'進度會自動同步到雲端。':'進度存在這台裝置的瀏覽器裡。'}</div><p class="mut" style="font-size:12px;margin:8px 0 0">字典資料：ECDICT（MIT 授權）・例句：Tatoeba.org（CC-BY 2.0 FR）・繁體轉換：OpenCC</p><div class="center" style="margin-top:12px"><button class="btn s" id="sOk">好了</button></div>`);
  const sh=$('sh');sh.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();settingsSheet()});
@@ -2090,7 +2096,7 @@ function settingsSheet(){setTimeout(()=>{if($('sRes'))$('sRes').onclick=()=>{sfx
  sh.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{S.motion=b.dataset.mo==='1';save();renderView();settingsSheet()});
  sh.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{S.mute=b.dataset.mu==='1';save();settingsSheet()});
  $('sReset').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='真的要全部清掉嗎？再按一次';return}const keep={island:S.island,name:S.name};S=Object.assign(DEF(),keep,{lastOpen:today()});save();closeSheet();renderView();toast('小島重新開始了')};
- $('sBk').onclick=backupSheet;$('sTour').onclick=()=>tour(0);
+ $('sBk').onclick=backupSheet;$('sTour').onclick=()=>{closeSheet();setTimeout(()=>guide(0),250)};
  $('sOk').onclick=()=>{S.island=$('sIs').value.trim().slice(0,12);S.name=$('sNm').value.trim().slice(0,12);save();closeSheet();renderView()}}
 $('bSet').onclick=()=>{settingsSheet();bindAcct();if($('sA2'))$('sA2').onclick=()=>a2hsAsk(true);if($('sUpd'))$('sUpd').onclick=()=>checkUpdate(true);if($('sLv'))$('sLv').onclick=()=>{closeSheet();placeTest()};if($('sAd'))$('sAd').onclick=e=>{const b=e.target.closest('[data-ad]');if(!b)return;S.adapt=b.dataset.ad;save();$('sAd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.ad==='auto'?'會依照你的答對率自動調整題型':'題目難度已調整')};if($('sLi'))$('sLi').onclick=e=>{const b=e.target.closest('[data-li]');if(!b)return;S.noListen=b.dataset.li==='0';save();$('sLi').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};if($('sSk'))$('sSk').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skipRank=+b.dataset.sk;if(S.dp&&S.dp.d===today()&&!S.dp.ids.some(id=>st(id).b))S.dp=null;save();$('sSk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 
@@ -2262,6 +2268,33 @@ function endMatch(){clearInterval(MG.tm);setTimeout(()=>track('match'),50);const
 
 /* ================= tour & backup ================= */
 const TOUR=[['這是你的小島','用手指拖曳可以轉動小島，兩指可以縮放。每背 30 個英文單字，小島就會擴張一次。'],['每天從這裡開始','按「開始今日學習」，柚柚會教你新單字，也會提醒你幫口渴的植物澆水，也就是複習。'],['每日任務和新字','每天會有 3 個任務和 10 個新字送到島上。三個任務都完成可以開寶箱！'],['柚柚在海邊等你','點島上的柚柚可以摸摸頭、餵牠吃柚子、讓牠考你單字，好感度高還能幫牠換裝。學累了就按「看海放鬆」。']];
+const GUIDE=[
+ [null,'home','歡迎來到 Vocaland！','我是柚柚 🍊 帶你 1 分鐘認識這座單字小島。之後想再看，可以到右上角「設定」→「使用說明」。'],
+ ['#islWrap','home','這是你的小島','用手指拖曳可以轉動小島，兩指可以放大縮小，點島上的東西也會有反應。每學會 30 個單字，小島就會長大一次。'],
+ ['#bStart','home','每天從這裡開始','按「開始今日學習」，我會教你新單字，再複習快忘記的字（島上口渴的植物，就是要複習的字）。答錯沒關係，我會換個方式再考你。'],
+ ['#quests','home','每日任務','每天有 3 個小任務，完成可以拿 10～50 柚子幣，三個都完成還能開寶箱。連續學 7 天有每週挑戰，獎勵更大！'],
+ ['#cCoin','home','柚子幣和連續天數','右上角是你的柚子幣、星星和連續學習天數。柚子幣可以在商店買裝飾、家具和釣竿。每連續 50 天還會拿到一座獎盃。'],
+ ['#bEdit','home','裝飾小島','在商店買的裝飾，從這裡擺到島上。長按可以移動，點一下可以轉方向或收回。'],
+ ['#bHome','home','我的小屋','進去可以擺家具、升級房子。柚柚會在裡面走來走去，點地板牠會走過去；想出來就點左邊牆上的門。'],
+ ['#islWrap','home','跟柚柚玩','點島上的柚柚可以摸摸頭、餵牠吃柚子、讓牠考你單字。好感度高了還能幫牠換衣服。'],
+ ['#bFish','home','釣魚和看海','學累了可以去釣魚，魚會收進圖鑑，也會出現在小屋的魚缸裡。旁邊的「看海放鬆」可以聽海浪、做深呼吸。'],
+ ['#bMusic','home','音樂','這裡可以聽每週更新的排行榜、搜尋想聽的歌、彈舒壓鋼琴，或是聽雨聲、海浪這些自然聲音。播放器可以拖到旁邊。'],
+ ['.nav [data-v=learn]','home','學習頁','可以換單字書、選練習方式（選擇題、聽音、拼字等），也能看到哪些字還不熟。'],
+ ['.nav [data-v=book]','home','字典','查任何英文單字，看中文、例句和發音，還能把喜歡的字加進自己的單字本。'],
+ ['.nav [data-v=shop]','home','商店','用柚子幣買小島裝飾、家具、房子外觀和柚柚的衣服。'],
+ ['#bSet','home','設定和雲端同步','建議用 Google 登入，換手機或電腦都能接著玩，進度也不怕不見。這裡也可以調整每日目標、音效，或再看一次這份說明。'],
+ [null,'home','準備好了！','每天花幾分鐘，小島就會越來越漂亮。我們開始吧 🌱']];
+function guideEnd(){const g=$('gd');if(g)g.remove();S.guide=2;S.tour=1;saveLocal();removeEventListener('resize',guidePlace)}
+let GI=0;function guidePlace(){const g=$('gd');if(!g)return;const st=GUIDE[GI],el=st[0]&&[...document.querySelectorAll(st[0])].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().width>0),h=g.querySelector('.gdh'),c=g.querySelector('.gdc');
+ if(el){const r=el.getBoundingClientRect(),pd=6,big=r.height>innerHeight*.45;h.classList.toggle('ring',!big);h.style.cssText=`left:${r.left-pd}px;top:${Math.max(4,r.top-pd)}px;width:${r.width+pd*2}px;height:${Math.min(r.height+pd*2,innerHeight-8)}px;opacity:1`;
+  const ch=c.offsetHeight||200,below=innerHeight-r.bottom,above=r.top;if(big){c.style.top='';c.style.bottom=`calc(16px + env(safe-area-inset-bottom))`}else if(below>=ch+20||below>above){c.style.bottom='';c.style.top=Math.min(innerHeight-ch-12,r.bottom+14)+'px'}else{c.style.top='';c.style.bottom=(innerHeight-r.top+14)+'px'}}
+ else{h.classList.remove('ring');h.style.cssText=`left:50%;top:50%;width:0;height:0;opacity:1`;c.style.bottom='';c.style.top=Math.max(20,(innerHeight-(c.offsetHeight||220))/2)+'px'}}
+function guide(i=0){i=Math.max(0,Math.min(GUIDE.length-1,i));GI=i;const st=GUIDE[i];if(st[1]&&view!==st[1])show(st[1]);closeSheet&&$('sh').classList.contains('on')&&closeSheet();
+ let g=$('gd');if(!g){g=document.createElement('div');g.id='gd';g.innerHTML='<div class="gdx"></div><div class="gdh"></div><div class="gdc"></div>';document.body.appendChild(g);addEventListener('resize',guidePlace);g.querySelector('.gdx').onclick=e=>e.stopPropagation()}
+ const last=i===GUIDE.length-1,c=g.querySelector('.gdc');c.innerHTML=`<div class="gdt"><div class="cp">${capy(i%3===1?'talk':'happy')}</div><div><small>${i+1} / ${GUIDE.length}</small><h3>${st[2]}</h3></div></div><p>${st[3]}</p><div class="gdd">${GUIDE.map((_,k)=>`<i class="${k<=i?'on':''}" style="width:${k===i?18:6}px"></i>`).join('')}</div><div class="gdb">${i?'<button class="btn s w" id="gPrev">上一步</button>':'<button class="btn s w" id="gSkip">略過</button>'}<button class="btn s" id="gNext">${last?'開始玩！':i?'下一步':'帶我看看'}</button></div>`;
+ if($('gPrev'))$('gPrev').onclick=()=>{sfx('tap');guide(i-1)};if($('gSkip'))$('gSkip').onclick=()=>{sfx('tap');guideEnd()};$('gNext').onclick=()=>{sfx(last?'win':'tap');last?guideEnd():guide(i+1)};
+ const el=st[0]&&[...document.querySelectorAll(st[0])].find(e=>e.offsetParent!==null);if(el){const r=el.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-120)el.scrollIntoView({block:r.height>innerHeight*.5?'start':'center',behavior:'instant'})}
+ requestAnimationFrame(()=>{guidePlace();setTimeout(guidePlace,120)})}
 function tour(i=0){const [t,d]=TOUR[i];openSheet(`<div class="res" style="padding-top:0"><div class="cp" style="width:110px">${capy(i%2?'talk':'happy')}</div><h3 style="margin:0">${t}</h3><p style="margin:0">${d}</p>
  <div style="display:flex;gap:6px;justify-content:center">${TOUR.map((_,k)=>`<i style="width:${k===i?22:8}px;height:8px;border-radius:9px;background:${k===i?'var(--green)':'var(--line)'};display:block"></i>`).join('')}</div>
  <div class="center"><button class="btn s w" id="tSkip">${i<TOUR.length-1?'略過':'關閉'}</button>${i<TOUR.length-1?'<button class="btn s" id="tNext">下一步</button>':'<button class="btn s" id="tEnd">開始玩！</button>'}</div></div>`);
@@ -2288,7 +2321,7 @@ function onboard(){ONB=true;setTimeout(()=>{if($('oIn'))$('oIn').onclick=()=>{si
  $('oBook').onclick=e=>{const b=e.target.closest('[data-ob]');if(!b)return;S.deck=b.dataset.ob;$('oBook').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('oGoal').onclick=e=>{const b=e.target.closest('[data-og]');if(!b)return;S.goal=+b.dataset.og;$('oGoal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  let oT=false;$('oTest').onclick=()=>{oT=!oT;$('oTest').textContent=oT?'✓ 上島後會先做程度測驗':'不確定程度？上島後先做 2 分鐘程度測驗';$('oTest').classList.toggle('on',oT)};
- $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();bookReady();closeOv();show('home');if(oT){S.tour=1;setTimeout(()=>placeTest(true),500)}else setTimeout(()=>tour(0),900);setTimeout(()=>a2hsAsk(),2000);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
+ $('oGo').onclick=()=>{ONB=false;S.island=$('oIs').value.trim().slice(0,12)||'單字小島';S.name=$('oNm').value.trim().slice(0,12);S.coins+=50;S.lastOpen=today();S.mail={d:today(),open:false};ensureQuests();save();bookReady();closeOv();show('home');if(oT){S.tour=1;setTimeout(()=>placeTest(true),500)}else setTimeout(()=>guide(0),900);setTimeout(()=>a2hsAsk(),2000);toast(`柚柚送你 50 ${leafI} 見面禮！`);sfx('coin')}}
 function daily(){if(!S.island)return;const t=today(),yd=dstr(now()-DAY);
  if(S.lastStudy&&S.lastStudy!==t&&S.lastStudy!==yd&&S.streak>0){const gap=Math.round((new Date(yd+'T12:00')-new Date(S.lastStudy+'T12:00'))/DAY);
   if(gap>0&&(S.freeze||0)>=gap){S.freeze-=gap;S.lastStudy=yd;setTimeout(()=>{toast(`連續護身符幫你保住了 ${S.streak} 天紀錄！`);leaves(10)},700)}
@@ -3726,7 +3759,7 @@ function repair(){let n=0;for(const T of [S.tiles,...Object.values(isl().st)])fo
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
 S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
-caps();cloud();setTimeout(authInit,S.acct?0:400);setTimeout(()=>pushBackup('每日自動備份',S),3000);
+caps();cloud();{let n=0;const gt=setInterval(()=>{if(S.guide||navigator.webdriver||++n>30){clearInterval(gt);return}if(!ONB&&view==='home'&&$('ov').hidden&&!$('sh').classList.contains('on')&&$('room').hidden&&!$('gd')){clearInterval(gt);guide(0)}},2000)}setTimeout(authInit,S.acct?0:400);setTimeout(()=>pushBackup('每日自動備份',S),3000);
 }
 </script>
 </body>
