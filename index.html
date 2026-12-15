@@ -1356,7 +1356,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.15-1352';
+const APP_VER='2026.12.15-1402';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -3453,7 +3453,7 @@ function reelIn(){const f=FI.target;if(!f){caught();return}const p=fishSpot();FI
  FI.catchAnim={t0:E3.time,x0:FI.hook.x,z0:FI.hook.z,x1:p.x+.15,z1:p.z+1.25,f:f.f,leap:null,held:null};sfx('reel');vib([20,30,20,30,20,30,20]);
  const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.target=null}
 function fishPay(f){const n=S.fday&&S.fday.d===today()?S.fday.n:0;return Math.max(1,Math.round(f[6]*(n<10?1:n<25?.5:.25)))}
-function caught(){fxTense(0);const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
+function caught(){fxTense(0);FI.bob=null;FI.hook=null;FI.cast=null;const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
  S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};const pay=fishPay(f),cut=pay<f[6];S.coins+=pay;S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
  if(f[2]>=3)leaves(22);
  const words=(FI.q?FI.q.words:[]),full=`<div class="fq-c${f[2]===4?' lgc':''}">${f[2]===4?'<div class="lgbadge">✦ 傳說 ✦</div>':''}<div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${f[2]===4?(()=>{let u='';try{u=thumb('fish:'+f[0])}catch(e){}return u?`<img src="${u}" alt="" style="width:230px;position:relative;z-index:1">`:fishSvg(f,210)})():fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="margin:2px 0;color:var(--ink);text-shadow:none">${f[1]}</h2>
@@ -3463,7 +3463,7 @@ function caught(){fxTense(0);const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(
  $('fxQ').hidden=false;$('fxQ').classList.add('catch','mini');
  $('fxQ').innerHTML=`<div class="fqm"><div class="fqm-f r${f[2]}">${fishSvg(f,70)}</div><div class="fqm-t"><b>釣到了${f[1]}！</b><span>${'★'.repeat(f[2])}・${len} 公分・+${pay} 柚子幣${isNewDex?'・<em>圖鑑新增</em>':rec?'・<em>最大紀錄</em>':''}</span></div></div>
  <div class="fqm-b"><button class="btn s w" id="fqInfo">詳細</button><button class="btn s w" id="fqShot">拍照模式</button><button class="btn s" id="fqAgain">繼續釣</button></div>`;
- $('fqAgain').onclick=()=>{$('fxQ').hidden=true;$('fxQ').classList.remove('catch','mini');$('fx').classList.remove('shot');FI.catchAnim=null;FI.phase='ready';fishCam();fishUI()};
+ $('fqAgain').onclick=()=>{$('fxQ').hidden=true;$('fxQ').classList.remove('catch','mini');$('fx').classList.remove('shot');FI.catchAnim=null;FI.bob=null;FI.hook=null;FI.cast=null;FI.target=null;FI.rodV=0;fxTense(0);FI.phase='ready';fishCam();fishUI()};
  $('fqInfo').onclick=()=>{openSheet(full+`<div class="center" style="margin-top:10px"><button class="btn w" id="fqDex2">看圖鑑</button></div>`);$('fqDex2').onclick=dexSheet};
  $('fqShot').onclick=()=>{$('fx').classList.add('shot');sfx('tap');const hp=E3.capyPos;if(hp)Object.assign(E3.tgt,{tx:hp[0],ty:1.0,tz:hp[2],yaw:.35,pitch:.14,dist:3.1});toast('拍照模式：可以拖曳轉角度，點右上角「回來」離開')};
  FI.phase='caught';fishUI();checkBadges()}
@@ -3674,7 +3674,12 @@ function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k),f=frOf(k),t=resT
  giftCheck(k)}
 function giftCheck(k){const f=frOf(k),h=hearts(f.p);f.g=f.g||{};for(const [item,need] of RGIFT[k])if(h>=need&&!f.g[item]){f.g[item]=1;S.inv[item]=(S.inv[item]||0)+1;save();const r=RES.find(x=>x[1]===k);setTimeout(()=>toast(`${r[2]}跟你變成好朋友了，送你一個${itemName(item)}！放進背包了`),600);sfx('win')}}
 
-function pickSpecies(){const night=curTod()==='night';const boost=RODS[rodRank()][2];const w={1:55,2:28,3:13*boost,4:4*boost};const at=isl().at,pool=FISH.filter(f=>(f[4]==='any'||(f[4]==='night')===night)&&(!FISLE[f[0]]||FISLE[f[0]]===at)),W=f=>w[f[2]]*(FISLE[f[0]]?2.5:1);let tot=pool.reduce((a,f)=>a+W(f),0),r=Math.random()*tot;for(const f of pool){r-=W(f);if(r<=0)return f}return pool[0]}
+/* 先抽稀有度，再在那個稀有度裡平均抽一種魚：白天、晚上的傳說機率一樣穩定，不會因為晚上傳說魚種類多就特別好釣 */
+const TIERW={1:52,2:36,3:11,4:.5};
+function tierOdds(boost,night){const T={1:TIERW[1],2:TIERW[2],3:TIERW[3]*boost,4:TIERW[4]*boost*(night?1.2:1)};const sum=T[1]+T[2]+T[3]+T[4];return [1,2,3,4].map(k=>T[k]/sum)}
+function pickSpecies(){const night=curTod()==='night';const boost=RODS[rodRank()][2];const at=isl().at,pool=FISH.filter(f=>(f[4]==='any'||(f[4]==='night')===night)&&(!FISLE[f[0]]||FISLE[f[0]]===at));
+ const P=tierOdds(boost,night);let r=Math.random(),tier=4;for(let k=0;k<4;k++){r-=P[k];if(r<=0){tier=k+1;break}}
+ let L=pool.filter(f=>f[2]===tier);if(!L.length)L=pool;const W=f=>FISLE[f[0]]?2.5:1;let tot=L.reduce((a,f)=>a+W(f),0),q=Math.random()*tot;for(const f of L){q-=W(f);if(q<=0)return f}return L[0]}
 function newFish(sp){const p=fishSpot();const f=pickSpecies();return{f,x:p.x+(Math.random()-.5)*5,z:p.z+2.2+Math.random()*4.5,h:Math.random()*6.28,sp:.35+Math.random()*.2,mode:'wander',turnT:0}}
 function fishUI(){const P=FI.phase,b=$('fxBtn');const lbl={ready:'拋竿',cast:'…',wait:'收竿',bite:'拉！',quiz:'',reel:'',caught:'',miss:'再拋一次'}[P]||'拋竿';b.textContent=lbl;b.classList.toggle('reelc',P==='wait');const hn=document.querySelector('#fx .fxHint');if(hn)hn.textContent=P==='wait'?'等浮標往下沉、按鈕變紅再按「拉！」・不想等可以先收竿':P==='bite'?'快按！':'點水面也可以拋竿・點柚柚會幫你加油';b.disabled=P==='cast'||P==='quiz'||P==='reel'||P==='caught';b.classList.toggle('hot',P==='bite');b.style.visibility=(P==='quiz'||P==='reel'||P==='caught')?'hidden':'';
  $('fxN').textContent=`今天釣到 ${(S.fday&&S.fday.d===today()?S.fday.n:0)} 條`;$('fxCoin').innerHTML=leafI+`<span class="en">${S.coins}</span>`}
