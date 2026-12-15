@@ -3175,7 +3175,8 @@ function buildCapyParts(){const B=hex3('#c9956a'),H=hex3('#d8a979'),M=hex3('#c48
  const o={body:upload(body),head:upload(head),eyes:upload(eyes),closed:upload(closed),yuzu:upload(yuzu),shadow:upload(sh),hats:{}};for(const k in hats)o.hats[k]=upload(hats[k]);return o}
 const CA={x:null,z:null,ry:-.6,tx:0,tz:0,st:'idle',s0:0,dur:0,next:0,blink:0,blinkEnd:0,hy:0,hp:0,hr:0,lastI:0,bubT:0,zz:0};
 const OUTFITS=[['none','柚子就好',1],['ribbon','粉紅蝴蝶結',2],['flower','小花圈',3],['straw','夏日草帽',4],['grad','學士帽',6]];
-const frLv=()=>Math.floor(Math.sqrt((S.fr||0)/6))+1;
+function fixFr(){if(S.fr&&typeof S.fr==='object'){S.rfr=Object.assign({},S.fr,S.rfr||{});S.fr=0}if(typeof S.fr!=='number'||!isFinite(S.fr)){S.fr=0;const o=OUTFITS.find(x=>x[0]===S.outfit);if(o)S.fr=(o[2]-1)**2*6}if(S.rfr&&typeof S.rfr!=='object')S.rfr={}}
+const frLv=()=>{fixFr();return Math.floor(Math.sqrt(S.fr/6))+1};
 function capyDo(st,dur){CA.st=st;CA.s0=E3.time||0;CA.dur=dur;CA.lastI=E3.time||0}
 function capyBubble(h,sec=3.6){const b=$('cbub');b.innerHTML=h;b.hidden=false;CA.bubT=(E3.time||0)+sec}
 function emote(kind){const p=E3.capyHead&&scr(...E3.capyHead);if(!p)return;const n=kind==='hearts'?4:1;for(let i=0;i<n;i++){const e=document.createElement('div');e.className='emo';e.innerHTML=kind==='hearts'?'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff7f9f" stroke="#fff" stroke-width="1.5"/></svg>':kind;
@@ -3612,7 +3613,7 @@ const AMB={main:[['rabbit','rabbit','兔子']],sum:[['crab','crab','螃蟹'],['c
 /* ================= 島民：好感度、聊天、委託、釣魚 ================= */
 const RPERS={cat:['喵','麻糬','溫柔又愛撒嬌'],frog:['呱','呱呱','急性子、最愛下雨天'],bear:['嗯～','可可','慢吞吞、很愛吃'],duck:['嘎','嘎嘎','愛漂亮、喜歡唱歌']};
 const RGIFT={cat:[['cherry',3],['statue',5]],frog:[['pond',3],['umbrella',5]],bear:[['campfire',3],['table',5]],duck:[['umbrella',3],['arch',5]]};
-function frOf(k){S.fr=S.fr||{};return S.fr[k]=S.fr[k]||{p:0,d:'',c:0}}
+function frOf(k){fixFr();S.rfr=S.rfr||{};return S.rfr[k]=S.rfr[k]||{p:0,d:'',c:0}}
 const hearts=p=>Math.min(5,Math.floor(p/10));
 function chatLine(k){const [sfx2]=RPERS[k],h=new Date().getHours(),m=new Date().getMonth()+1,L=learned(),isle=isl().at,nt=newToday(),st=S.streak||0,w=L.length?L[rnd(L.length)]:null;
  const P=[];
@@ -3627,7 +3628,7 @@ function chatLine(k){const [sfx2]=RPERS[k],h=new Date().getHours(),m=new Date().
  return P[rnd(P.length)]+' '+sfx2+'～'}
 const RTASK=[['new',[5,8,10],'學會 {n} 個新單字'],['water',[10,15,20],'複習 {n} 個單字'],['fish',[2,3,5],'釣到 {n} 條魚'],['ok',[15,20,30],'答對 {n} 題']];
 function resTask(k){const f=frOf(k);if(!f.t||f.t.d!==today()){const [type,ns,txt]=RTASK[(hash(k+today())%RTASK.length)],n=ns[hash(today()+k)%3];f.t={d:today(),type,n,txt:txt.replace('{n}',n),p:0,done:false}}return f.t}
-function resTrack(type,n){if(!S.fr)return;for(const k in S.fr){const t=S.fr[k].t;if(t&&t.d===today()&&!t.done&&t.type===type)t.p=Math.min(t.n,t.p+n)}}
+function resTrack(type,n){fixFr();if(!S.rfr)return;for(const k in S.rfr){const t=S.rfr[k].t;if(t&&t.d===today()&&!t.done&&t.type===type)t.p=Math.min(t.n,t.p+n)}}
 function resTalk(k){track('chat');const r=RES.find(x=>x[1]===k),f=frOf(k),t=resTask(k),L=learned(),cnt=S.rq[today()]||0,R0=E3.res&&E3.res.find(x=>x.k===k);
  const first=f.d!==today();if(first){f.d=today();f.c=0;f.p+=2;save()}
  const hv=hearts(f.p),img=THUMB[k]||thumb(k);
@@ -3766,7 +3767,7 @@ function voyage(to){const I=isl(),from=I.at,dst=isleOf(to),C=crew(),who=C[rnd(C.
  o.innerHTML=`<svg viewBox="${X0} ${Y0.toFixed(0)} ${VW} ${VH.toFixed(0)}" preserveAspectRatio="xMidYMax slice">${sv}</svg><div class="vcap"><b>${who.nm}正在坐船前往${dst[1]}…</b><span>${V.txt}・${dst[3]}</span><div class="vpb"><i></i></div></div>`;
  o.className='';o.hidden=false;document.body.style.overflow='hidden';sfx('pop');
  setTimeout(()=>{goIsle(to);o.classList.add('out');setTimeout(()=>{o.hidden=true;document.body.style.overflow='';toast(`抵達${dst[1]}了！`);sfx('win')},600)},3400)}
-function repair(){let n=0;for(const T of [S.tiles,...Object.values(isl().st)])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
+function repair(){let n=0;try{fixFr()}catch(e){}for(const T of [S.tiles,...Object.values(isl().st)])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
 S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
