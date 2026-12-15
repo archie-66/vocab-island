@@ -1267,10 +1267,10 @@ function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);const 
  const fa=furnOf(R),fb=furnOf(O);if(Object.keys(fb).length){R.room=R.room||{items:[],inv:{}};R.room.inv=R.room.inv||{};for(const [k,n] of Object.entries(fb)){const d=n-(fa[k]||0);if(d>0)R.room.inv[k]=(R.room.inv[k]||0)+d}}
  R.coins=Math.max(+A.coins||0,+B.coins||0)}R.best=Math.max(+A.best||0,+B.best||0);
  if((O.lastStudy||'')>(R.lastStudy||'')||((O.lastStudy||'')===(R.lastStudy||'')&&(O.streak||0)>(R.streak||0))){R.streak=O.streak;R.lastStudy=O.lastStudy}
- for(const k of ['days','newDays','ext','tot','dex','unl','badges','msc','trophyAt']){const a=R[k]||{},b=O[k]||{};if(typeof a!=='object'||typeof b!=='object')continue;for(const [kk,v] of Object.entries(b)){const x=a[kk];if(x==null)a[kk]=clone(v);else if(typeof v==='number'&&typeof x==='number')a[kk]=Math.max(x,v);else if(k==='dex'&&typeof v==='object'){a[kk]={n:Math.max(x.n||0,v.n||0),max:Math.max(x.max||0,v.max||0)}}}R[k]=a}
+ for(const k of ['days','newDays','ext','tot','dex','unl','badges','msc','trophyAt']){const a=R[k]||{},b=O[k]||{};if(typeof a!=='object'||typeof b!=='object')continue;for(const [kk,v] of Object.entries(b)){const x=a[kk];if(x==null)a[kk]=clone(v);else if(typeof v==='number'&&typeof x==='number')a[kk]=Math.max(x,v);else if(k==='dex'&&typeof v==='object'){a[kk]={n:Math.max(x.n||0,v.n||0),max:Math.max(x.max||0,v.max||0)}}}if(R[k]!==undefined||Object.keys(a).length)R[k]=a}
  if(O.home&&R.home&&(O.home.lv||0)>(R.home.lv||0))R.home=clone(O.home);if(O.home&&!R.home)R.home=clone(O.home);
  {const RI=R.isl=R.isl||{at:'main',bm:0,seen:0},OI=O.isl||{};RI.bm=Math.max(RI.bm||0,OI.bm||0);RI.seen=Math.max(RI.seen||0,OI.seen||0);RI.b=Object.assign({},OI.b||{},RI.b||{})}
- const cid=new Set((R.custom||[]).map(c=>c.id||c.w));R.custom=(R.custom||[]).concat((O.custom||[]).filter(c=>!cid.has(c.id||c.w)));R.lex=Object.assign({},O.lex||{},R.lex||{});R.ytFav=(R.ytFav||[]).concat((O.ytFav||[]).filter(x=>!(R.ytFav||[]).some(y=>y.id===x.id)));R.auFav=(R.auFav||[]).concat((O.auFav||[]).filter(x=>!(R.auFav||[]).some(y=>y.id===x.id)));
+ const cid=new Set((R.custom||[]).map(c=>c.id||c.w));R.custom=(R.custom||[]).concat((O.custom||[]).filter(c=>!cid.has(c.id||c.w)));R.lex=Object.assign({},O.lex||{},R.lex||{});if(R.ytFav||O.ytFav)R.ytFav=(R.ytFav||[]).concat((O.ytFav||[]).filter(x=>!(R.ytFav||[]).some(y=>y.id===x.id)));if(R.auFav||O.auFav)R.auFav=(R.auFav||[]).concat((O.auFav||[]).filter(x=>!(R.auFav||[]).some(y=>y.id===x.id)));
  if((O.freeze||0)>(R.freeze||0))R.freeze=O.freeze;if(RODS.findIndex(r=>r[0]===O.rod)>RODS.findIndex(r=>r[0]===R.rod))R.rod=O.rod;
  for(const [k,v] of Object.entries(O))if(R[k]===undefined)R[k]=clone(v);if(EO){for(const k of ECOK){if(EO[k]===undefined)delete R[k];else R[k]=clone(EO[k])}R.ecoT=EO.ecoT}else R.ecoT=now();R.upd=Math.max(A.upd||0,B.upd||0);return R}
 function sameData(a,b){const strip=o=>{const c=clone(o);for(const k of['upd','syncUid','acct','muPos','ytPos','muTab','lastOpen','zoom','flat'])delete c[k];return JSON.stringify(c)};try{return strip(a)===strip(b)}catch(e){return false}}
@@ -1286,7 +1286,7 @@ async function rescueSheet(){let cloudS=null;if(USER&&FB){try{const snap=await F
  <p class="mut" style="font-size:12px;margin-top:10px">如果裝飾是在別台裝置（或 iPad 主畫面的小島 App）擺的，請在那裡打開網站並登入同一個 Google 帳號，會自動合併上來。</p><div class="center" style="margin-top:8px"><button class="btn s w" id="rsOk">關閉</button></div>`);
  $('rsOk').onclick=closeSheet;document.querySelectorAll('#sh [data-rs]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.rs];const M=mergeStates(S,r.st);applyMerged(M,'救援');save();closeSheet();toast('合併好了！'+stSum(S));sfx('win')})}
 const learnedOf=st=>{try{return Object.values(st.words||{}).filter(o=>o&&o.b>0).length}catch(e){return 0}};
-function applyCloud(obj,merged){CW.skipUntil=Date.now()+2000;if(!merged)pushBackup('套用雲端前',S);if(ONB){ONB=false;closeOv()}const keepFlat=S.flat,su=S.syncUid,ac=S.acct;S=Object.assign(DEF(),obj);S.syncUid=su||obj.syncUid;S.acct=ac||obj.acct;if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;ECOH=ecoHash(S);saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();toast(merged?'已和雲端資料合併':'已載入雲端進度')}
+function applyCloud(obj,merged){CW.skipUntil=Date.now()+2000;if(!merged)pushBackup('套用雲端前',S);if(ONB){ONB=false;closeOv()}const keepFlat=S.flat,su=S.syncUid,ac=S.acct;S=Object.assign(DEF(),obj);S.syncUid=su||obj.syncUid;S.acct=ac||obj.acct;if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;ECOH=ecoHash(S);saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();if(!merged)toast('已載入雲端進度')}
 async function cloudPull(user,first){const {F,db}=FB,ref=F.doc(db,'users',user.uid);let snap;try{snap=await F.getDoc(ref)}catch(e){$('sync').textContent='雲端暫時連不上，進度先存在這台裝置';return}
  if(!snap.exists()){S.syncUid=user.uid;DB={set:d=>F.setDoc(ref,Object.assign(d,{name:user.displayName||''})),get:async()=>null};flush();return}
  const d=snap.data();let cloudS=null;try{cloudS=JSON.parse(d.state)}catch(e){}
@@ -1345,7 +1345,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.05-2321';
+const APP_VER='2026.12.15-1331';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
