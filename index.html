@@ -983,7 +983,7 @@ const IV=[0,1,3,7,16,35,80],DAY=864e5,MIN=6e4;
 const ROOTS=[['bene','好的',['benevolent','benefit','beneficial']],['voc / voke','聲音、叫喊',['advocate','provoke','evoke']],['spect','看',['perspective','inspect','spectator']],['dict','說',['contradict','predict','dictionary']],['cred','相信',['credible','incredible','credit']],['duc / duce','引導',['deduce','induce','introduce']],['vers / vert','轉',['versatile','adverse','reverse']],['sequ','跟隨',['subsequent','sequence','consequence']],['tain','拿住',['retain','contain','obtain']],['cede','走',['concede','precedent','recede']],['flu / flux','流動',['fluctuate','fluid','influx']],['luc / lumin','光',['lucid','illuminate','luminous']],['nov','新的',['novel','innovative','renovate']],['gen','產生',['generate','gene','generation']],['port','搬運',['transport','export','portable']],['struct','建造',['structure','construct','destruction']],['mono','單一',['monotonous','monologue','monopoly']],['chron','時間',['chronic','chronological','synchronize']]];
 const QDEF={new:[n=>`學會 ${n} 個新單字`,'#5ec26a'],ok:[n=>`答對 ${n} 題`,'#5bbcf5'],water:[n=>`複習 ${n} 個單字`,'#5bbcf5'],match:[()=>'玩一次配對遊戲','#ff9db1'],flash:[n=>`翻 ${n} 張卡片`,'#ffa94d'],combo:[n=>`一次連續答對 ${n} 題`,'#ffa94d'],chat:[()=>'跟一位島民聊天','#b39ddb'],quick:[()=>'完成一次 3 分鐘快速複習','#4db6ac'],fish:[n=>`釣到 ${n} 條魚`,'#5bbcf5']};
 const LM=[[50,'lighthouse','燈塔'],[120,'museum','單字博物館']];
-const SHOP=[['charm','連續護身符',60,'tool'],['rod_b','銅釣竿',120,'tool'],['rod_s','銀釣竿',380,'tool'],['rod','金釣竿',900,'tool'],['palm','椰子樹',25,'plant'],['lamp','路燈',30,'land'],['bed','花圃',35,'plant'],['bench','長椅',40,'furn'],['mail','郵筒',50,'land'],['tent','帳篷',80,'fun'],['fountain','噴水池',120,'land'],['mill','風車',160,'land']];
+const SHOP=[['charm','連續護身符',60,'tool'],['rod_b','銅釣竿',200,'tool'],['rod_s','銀釣竿',800,'tool'],['rod','金釣竿',2000,'tool'],['palm','椰子樹',25,'plant'],['lamp','路燈',30,'land'],['bed','花圃',35,'plant'],['bench','長椅',40,'furn'],['mail','郵筒',50,'land'],['tent','帳篷',80,'fun'],['fountain','噴水池',120,'land'],['mill','風車',160,'land']];
 const RES=[[10,'cat','麻糬'],[30,'frog','呱呱'],[60,'bear','可可'],[100,'duck','嘎嘎']];
 const RLINES=['每背 30 個字，島就會變大一點喔！','聽說每天複習一點點，比考前狂背有用多了喔～','今天的風好舒服，適合背單字！','你知道嗎？太久沒複習的字，會被排進今天的複習裡。','要不要我考你一題？答對送你柚子幣！'];
 const PRAISE=['太棒了！','答對了！','好厲害！','完美！','記得超牢！','就是這樣！'];
@@ -1356,7 +1356,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.15-1348';
+const APP_VER='2026.12.15-1352';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -3593,7 +3593,7 @@ SHOP.push(['surfboard','衝浪板',90,'isle',null,'sum'],['sandcastle','大沙�
  ['igloo','雪屋',250,'isle',null,'win'],['sled','雪橇',100,'isle',null,'win'],['icesculpt','冰雕天鵝',180,'isle',null,'win']);
 SCAT.push(['isle','島嶼特產']);
 const SYMALT={surfboard:'chair',sandcastle:'tent',tiki:'stall',kaki:'maple',cartaut:'stall',maplelamp:'lamp',igloo:'snowman',sled:'bench',icesculpt:'statue'};
-const RODS=[['wood','木釣竿',1],['bronze','銅釣竿',1.25],['silver','銀釣竿',1.5],['gold','金釣竿',1.85]],RODK={rod_b:1,rod_s:2,rod:3},RODTXT=['','稀有魚稍微常上鉤','稀有魚明顯更常上鉤','稀有魚最常上鉤'];
+const RODS=[['wood','木釣竿',1],['bronze','銅釣竿',1.6],['silver','銀釣竿',3],['gold','金釣竿',3.7]],RODK={rod_b:1,rod_s:2,rod:3},RODTXT=['','稀有魚稍微常上鉤','稀有魚明顯更常上鉤','稀有魚最常上鉤'];
 function rodRank(){const i=RODS.findIndex(r=>r[0]===S.rod);return i<0?0:i}
 function symOf(k){return SYMALT[k]||k}
 
