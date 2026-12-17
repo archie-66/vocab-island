@@ -206,6 +206,18 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 #i3 .editbar{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px;z-index:3}#i3 .editbar .btn{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 #roomCv{flex:1;min-height:0;position:relative;overflow:hidden}#roomCv canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;touch-action:none}#roomCv svg{display:block;margin:0 auto}#roomCv .rf,#roomCv .rt,#roomCv .rfree,#roomCv .rcapy{cursor:pointer}#roomCv .rf.ed use{filter:drop-shadow(0 0 3px #fff)}#roomCv .rf{touch-action:none;-webkit-user-select:none;user-select:none}#roomCv .rf.lift use{filter:drop-shadow(0 10px 6px rgba(0,0,0,.3));opacity:.9}#roomCv .rt.rhov{fill:#c8f0c0}
 .rcapy{animation:bob 2.6s ease-in-out infinite}
+.flx{position:fixed;inset:0;z-index:190;display:flex;align-items:flex-start;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 12px 0;background:rgba(40,28,18,.25);animation:flxbg .3s ease-out}
+.flx-c{position:relative;width:100%;max-width:400px;background:#fffaf0;border-radius:24px;padding:14px 16px 12px;box-shadow:0 14px 36px rgba(0,0,0,.3);overflow:hidden;animation:flxin .6s cubic-bezier(.3,1.6,.5,1) both;user-select:none;-webkit-user-select:none}
+.flx-s .flx-c{background:linear-gradient(160deg,#fff6dc,#ffe3ef)}.flx-e .flx-c{background:linear-gradient(160deg,#fff1dc,#ffd9c2);animation:flxin .6s cubic-bezier(.3,1.6,.5,1) both,flxshake .5s .7s 2}.flx-g .flx-c{background:linear-gradient(160deg,#eef2ff,#f6efff)}
+.flx-top{display:flex;align-items:center;gap:10px}.flx-cap{position:relative;width:70px;flex:none;animation:bob 1.6s ease-in-out infinite}.flx-mega{position:absolute;right:-10px;top:4px;font-size:24px;animation:flxmega .6s ease-in-out infinite alternate}
+.flx-icons{display:flex;gap:6px;flex:1;justify-content:flex-end}.flx-i{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.06);animation:flxpop .5s cubic-bezier(.3,1.8,.5,1) both}.flx-i:nth-child(2){animation-delay:.1s}.flx-i:nth-child(3){animation-delay:.2s}.flx-i img,.flx-i svg{width:50px;height:50px;object-fit:contain}
+.flx-c h3{margin:8px 0 2px;font-size:19px;color:var(--ink)}.flx-e h3{color:#d0641c}.flx-c p{margin:4px 0 12px;font-size:14px;line-height:1.55;color:#5b4a3a}.flx-c p b{color:#c2410c;font-size:16px}.flx-b{display:flex;gap:8px}.flx-b .btn{flex:1}
+.flx-conf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:flxconf 2.4s ease-in infinite;opacity:.9}.flx-g .flx-conf{display:none}
+.flx-conf i:nth-child(5n){background:#ff8fb1}.flx-conf i:nth-child(5n+1){background:#ffd36e}.flx-conf i:nth-child(5n+2){background:#7fd38f}.flx-conf i:nth-child(5n+3){background:#8fd3ff}.flx-conf i:nth-child(5n+4){background:#c9a8ff}
+.flx-conf i:nth-child(1){left:3%;animation-delay:0.00s}.flx-conf i:nth-child(2){left:10%;animation-delay:0.17s}.flx-conf i:nth-child(3){left:17%;animation-delay:0.34s}.flx-conf i:nth-child(4){left:24%;animation-delay:0.51s}.flx-conf i:nth-child(5){left:31%;animation-delay:0.68s}.flx-conf i:nth-child(6){left:38%;animation-delay:0.85s}.flx-conf i:nth-child(7){left:45%;animation-delay:1.02s}.flx-conf i:nth-child(8){left:52%;animation-delay:1.19s}.flx-conf i:nth-child(9){left:59%;animation-delay:1.36s}.flx-conf i:nth-child(10){left:66%;animation-delay:1.53s}.flx-conf i:nth-child(11){left:73%;animation-delay:1.70s}.flx-conf i:nth-child(12){left:80%;animation-delay:1.87s}.flx-conf i:nth-child(13){left:87%;animation-delay:0.04s}.flx-conf i:nth-child(14){left:94%;animation-delay:0.21s}
+.flx.out{animation:flxout .35s ease-in both}@keyframes flxbg{from{background:rgba(40,28,18,0)}}@keyframes flxin{from{transform:translateY(-120%) scale(.8);opacity:0}}@keyframes flxout{to{opacity:0;transform:translateY(-30px)}}
+@keyframes flxshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}@keyframes flxmega{to{transform:rotate(-18deg) scale(1.15)}}@keyframes flxpop{from{transform:scale(0)}}@keyframes flxconf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(260px) rotate(540deg);opacity:0}}
+.nxs small{display:block;font-size:11px;color:#b08a4a;font-weight:800}
 #gd{position:fixed;inset:0;z-index:200}#gd .gdx{position:absolute;inset:0}#gd .gdh{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(30,22,16,.62);transition:all .35s cubic-bezier(.3,.8,.3,1);pointer-events:none}#gd .gdh.ring::after{content:'';position:absolute;inset:-6px;border-radius:22px;border:3px solid #ffd76a;animation:gdp 1.4s ease-in-out infinite}
 @keyframes gdp{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(1.04)}}
 #gd .gdc{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fffaf0;border-radius:22px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:top .35s,bottom .35s;user-select:none;-webkit-user-select:none}
@@ -1091,8 +1103,8 @@ const SHOP2=[['bush','圓圓樹叢',20,'plant'],['cherry','櫻花樹',45,'plant'
  ['fence','小籬笆',15,'land'],['sign','木頭告示牌',20,'land'],['rock','大石頭',15,'land'],['arch','花拱門',110,'land'],['pond','荷花池',100,'land'],['well','許願井',130,'land'],['telescope','望遠鏡',150,'land'],['statue','柚柚金像',260,'land'],
  ['campfire','營火',70,'fun'],['swing','鞦韆',120,'fun'],['hoop','籃球架',140,'fun'],['slide','溜滑梯',150,'fun'],['stall','水果攤',180,'fun'],
  ['xmas','聖誕樹',200,'season',[12,1]],['snowman','雪人',60,'season',[12,1,2]],['pumpkin','南瓜燈',50,'season',[10]]];
-const SCAT=[['all','全部'],['tool','道具'],['plant','植物'],['furn','家具'],['land','景觀'],['fun','遊樂'],['season','季節限定']];
-const inSeason=it=>!it[4]||it[4].includes(new Date().getMonth()+1);
+const SCAT=[['all','全部'],['tool','道具'],['plant','植物'],['furn','家具'],['land','景觀'],['fun','遊樂'],['season','⚡ 限時快閃']];
+const inSeason=it=>!it[4]||!!curWin(it);
 /* 小屋面板 */
 function homeSVG(h,big){const lv=h.lv||1,roof=ROOFS[h.roof]||ROOFS[0],wall=WALLS[h.wall]||WALLS[0],door=DOORS[h.door]||DOORS[0],win='#ffe7a3',fl=['#ff8fab','#ffd54f','#c3a8e8'];
  const fr=(x,y)=>fl.map((c,i)=>`<circle cx="${x+i*5}" cy="${y}" r="2.4" fill="${c}"/>`).join('');let s='';
@@ -1121,9 +1133,34 @@ SHOP.push(...SHOP2);
 const SEASON2=[['lanternr','新年紅燈籠',80,'season',[1,2]],['heart','愛心拱門',120,'season',[2]],['tulip','鬱金香花圃',40,'season',[3,4]],['kite','風箏',60,'season',[3,4]],['eggs','彩蛋籃',50,'season',[4]],['carnation','康乃馨盆栽',45,'season',[5]],
  ['dragon','龍舟',220,'season',[6]],['watermelon','大西瓜',35,'season',[6,7,8]],['icecream','冰淇淋車',180,'season',[7,8]],['rabbitlamp','中秋兔子燈',90,'season',[9]],['pomelo','中秋柚子堆',40,'season',[9]],['scarecrow','稻草人',70,'season',[10,11]],['leafpile','落葉堆',30,'season',[11]],['gift','聖誕禮物堆',70,'season',[12]]];
 const MONTHN=['','一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
-function seasonLeft(it){if(!it[4])return '';const d=new Date(),m=d.getMonth()+1;let k=0,mm=m;while(it[4].includes(mm%12||12)&&k<12){mm++;k++}const end=new Date(d.getFullYear(),m-1+k,0);const days=Math.ceil((end-d)/864e5)+1;return days<=7?`只剩 ${days} 天`:`${end.getMonth()+1}/${end.getDate()} 前限定`}
-function nextSeason(){const m=new Date().getMonth()+1,n=m%12+1;return SHOP.filter(it=>it[4]&&it[4].includes(n)&&!it[4].includes(m))}
-function seasonNews(){const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1);if(S.seasonSeen===key)return;const now=SHOP.filter(it=>it[4]&&inSeason(it));S.seasonSeen=key;saveLocal();if(now.length)setTimeout(()=>toast(`${MONTHN[d.getMonth()+1]}限定上架：${now.map(x=>x[1]).join('、')}！`),2600)}
+/* 限時快閃：每個季節商品在它的月份裡只賣 5 天，同一個月的商品錯開輪流上架 */
+const FW_LEN=5;
+function monthWins(y,m){const L=SHOP.filter(it=>it[4]&&it[4].includes(m)),n=L.length,D=new Date(y,m,0).getDate(),seg=D/Math.max(1,n),out={};
+ L.forEach((it,i)=>{const st=1+Math.floor(i*seg+Math.max(0,(seg-FW_LEN)/2)),en=Math.min(D,st+FW_LEN-1);out[it[0]]={s:new Date(y,m-1,st,0,0,0),e:new Date(y,m-1,en,23,59,59),key:`${it[0]}:${y}-${m}-${st}`}});return out}
+function curWin(it,d=new Date()){if(!it[4])return null;const w=monthWins(d.getFullYear(),d.getMonth()+1)[it[0]];return w&&d>=w.s&&d<=w.e?w:null}
+function nextWins(days=21){const d=new Date(),out=[];for(let k=0;k<2;k++){const dd=new Date(d.getFullYear(),d.getMonth()+k,1),W=monthWins(dd.getFullYear(),dd.getMonth()+1);for(const [key,w] of Object.entries(W))if(w.s>d&&w.s-d<days*864e5)out.push([SHOP.find(x=>x[0]===key),w])}return out.sort((a,b)=>a[1].s-b[1].s)}
+function leftTxt(ms){const h=Math.ceil(ms/36e5);return h<=24?`只剩 ${h} 小時`:`剩 ${Math.ceil(ms/864e5)} 天`}
+function seasonLeft(it){const w=curWin(it);return w?'⏳ '+leftTxt(w.e-new Date()):''}
+function nextSeason(){return nextWins().map(x=>x[0])}
+const FLASHQ=[];let flashOn=false;
+const FLINE={xmas:'聖誕樹亮燈啦，閃閃發光等你帶回家！',snowman:'雪人剛堆好，趁它還沒融化快來！',gift:'聖誕老公公偷偷放了一堆禮物在商店…',pumpkin:'南瓜燈點亮了，不給糖就搗蛋！',lanternr:'新年紅燈籠掛起來，好運跟著來！',heart:'愛心拱門出現了，浪漫指數爆表 💕',tulip:'鬱金香開花了，整片春天都在這裡',kite:'風很剛好，風箏要飛上天囉！',eggs:'彩蛋籃藏好了，裡面會是什麼呢？',carnation:'康乃馨到貨，送給最愛的人吧',dragon:'咚咚咚！龍舟準備出發！',watermelon:'冰涼大西瓜到貨，一口消暑！',icecream:'叮叮叮～冰淇淋車開過來了！',rabbitlamp:'中秋兔子燈蹦蹦跳跳上架了',pomelo:'中秋柚子堆疊好了，柚柚最愛！',scarecrow:'稻草人站崗中，麻雀快逃！',leafpile:'落葉堆好了，跳進去會沙沙響！'};
+const FEND={xmas:'聖誕樹的燈快熄了',snowman:'雪人開始流汗了…快融化了',gift:'禮物要被收回北極了',pumpkin:'南瓜燈的蠟燭快燒完了',icecream:'冰淇淋車要開走了',dragon:'龍舟要划走了',watermelon:'西瓜快被吃光了',kite:'風箏的線快斷了'};
+function flashCheck(){try{if(navigator.webdriver&&!window.__flashTest)return;const now=new Date(),F=S.flash=S.flash||{seen:{},warn:{},gone:{}};const starts=[],ends=[],gones=[];
+ for(let k=-1;k<=0;k++){const dd=new Date(now.getFullYear(),now.getMonth()+k,1),W=monthWins(dd.getFullYear(),dd.getMonth()+1);for(const [key,w] of Object.entries(W)){const it=SHOP.find(x=>x[0]===key);if(!it)continue;const own=Object.values(S.tiles||{}).some(v=>v.k===key)||(S.inv||{})[key];
+  if(now>=w.s&&now<=w.e){if(!F.seen[w.key]){F.seen[w.key]=1;starts.push(it)}else if(w.e-now<864e5&&!F.warn[w.key]&&!own){F.warn[w.key]=1;ends.push([it,w])}}
+  else if(now>w.e&&now-w.e<3*864e5&&F.seen[w.key]&&!F.gone[w.key]){F.gone[w.key]=1;if(!own)gones.push(it)}}}
+ const keep=Object.keys(F.seen).filter(x=>{const m=x.split(':')[1]||'';const [yy,mm]=m.split('-').map(Number);return (now.getFullYear()*12+now.getMonth()+1)-(yy*12+mm)<=2});for(const o of ['seen','warn','gone'])for(const x of Object.keys(F[o]))if(!keep.includes(x))delete F[o][x];
+ if(starts.length||ends.length||gones.length)saveLocal();
+ if(starts.length)FLASHQ.push({t:'start',L:starts});for(const e of ends)FLASHQ.push({t:'end',L:[e[0]],w:e[1]});if(gones.length)FLASHQ.push({t:'gone',L:gones});flashNext()}catch(e){}}
+function flashNext(){if(flashOn||!FLASHQ.length)return;if(!$('ov').hidden||$('sh').classList.contains('on')||!$('room').hidden||!$('fx').hidden||$('gd')||ONB){setTimeout(flashNext,4000);return}
+ const N=FLASHQ.shift();flashOn=true;const it=N.L[0],k=it[0],ic=x=>`<span class="flx-i">${THUMB[x[0]]?`<img src="${THUMB[x[0]]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${symOf(x[0])}"/></svg>`}</span>`;
+ const T={start:['🎉 叮咚！限時快閃上架','flx-s',N.L.length>1?`${N.L.map(x=>x[1]).join('、')}同時開賣！每樣只賣 ${FW_LEN} 天喔`:`${FLINE[k]||'限定商品來了！'}<br><b>${it[1]}</b> 只賣 ${FW_LEN} 天・${it[2]} 柚子幣`,'衝去商店'],
+  end:['⏰ 最後倒數！','flx-e',`${FEND[k]||it[1]+'快要下架了'}！<br><b>${it[1]}</b> ${N.w?leftTxt(N.w.e-new Date()):'快沒了'}，錯過要等明年`,'馬上去買'],
+  gone:['👋 下架囉','flx-g',`${N.L.map(x=>x[1]).join('、')} 已經回倉庫休息了，明年再見！<br><small>想知道下一個快閃是什麼？到商店看看「即將開賣」</small>`,'看看下一檔']}[N.t];
+ const d=document.createElement('div');d.className='flx '+T[1];d.innerHTML=`<div class="flx-c"><div class="flx-conf">${'<i></i>'.repeat(14)}</div><div class="flx-top"><div class="flx-cap">${capy(N.t==='gone'?'sleep':N.t==='end'?'talk':'happy')}<span class="flx-mega">${N.t==='gone'?'💤':'📣'}</span></div><div class="flx-icons">${N.L.slice(0,3).map(ic).join('')}</div></div><h3>${T[0]}</h3><p>${T[2]}</p><div class="flx-b"><button class="btn s w" data-fx="x">晚點再說</button><button class="btn s" data-fx="go">${T[3]}</button></div></div>`;
+ document.body.appendChild(d);sfx(N.t==='gone'?'tap':'win');vib(N.t==='end'?[40,60,40]:30);
+ const close=()=>{d.classList.add('out');setTimeout(()=>{d.remove();flashOn=false;setTimeout(flashNext,600)},350)};d.querySelector('[data-fx=x]').onclick=close;d.querySelector('[data-fx=go]').onclick=()=>{close();S.scat='season';show('shop');setTimeout(()=>{const t=$('shopTabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})},250)};d.onclick=e=>{if(e.target===d)close()}}
+setInterval(flashCheck,60000);
 function buildItem3(g,tf,kind){const R=COL.red,Y=COL.yel,W=COL.white,G=hex3('#6cc56a'),G2=hex3('#58b85a'),B=hex3('#8d5f3a');
  switch(kind){
  case 'lanternr':for(const sx of[-.42,.42])cyl(g,tf,sx,0,0,.035,.035,1,B,0,8);box(g,tf,0,1,0,.95,.04,.04,B);for(const x of[-.22,0,.22]){cyl(g,tf,x,.86,0,.012,.012,.14,Y,0,6);ell(g,tf,x,.72,0,.11,.13,.11,hex3('#e53935'),-1,8,12);cyl(g,tf,x,.57,0,.05,.05,.03,Y,0,8);cyl(g,tf,x,.84,0,.05,.05,.03,Y,0,8)}break;
@@ -1356,7 +1393,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.15-1406';
+const APP_VER='2026.12.17-1135';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1820,7 +1857,7 @@ function renderShop(){$('shopCapy').innerHTML=capy('happy');const hm=homeOf();
  $('shopExp').innerHTML=expHTML();bindExp();$('shopHome').innerHTML=`<div class="hcard"><div>${homeSVG(hm.lv?hm:Object.assign({},hm,{lv:1}))}</div><div style="flex:1"><b>${hm.lv?`我的小屋・${HOME_LV[hm.lv][0]}`:'蓋一間自己的小屋'}</b><div class="mut">${hm.lv<5?`下一級：${HOME_LV[hm.lv+1][0]}（學會 ${HOME_LV[hm.lv+1][2]} 字＋${HOME_LV[hm.lv+1][1]} 柚子幣）`:'已經是最高級了！可以換屋頂和牆壁顏色'}</div></div><button class="btn s" id="goHome">${hm.lv?'看看小屋':'開始蓋'}</button></div>`;$('goHome').onclick=homeSheet;
  const cat=S.scat||'all';$('shopTabs').innerHTML=SCAT.map(([k,n])=>`<button data-sc="${k}" aria-pressed="${cat===k}">${n}</button>`).join('');
  $('shop').innerHTML=SHOP.filter(it=>(cat==='all'||it[3]===cat)&&inSeason(it)).map(([k,n,p,ct,sea])=>{const own=RODK[k]!=null?(rodRank()>=RODK[k]?1:0):k==='charm'?(S.freeze||0):Object.values(S.tiles).filter(v=>v.k===k&&v.t==='d').length+(S.inv[k]||0);const isleK=(SHOP.find(x=>x[0]===k)||[])[5];return `<div class="pn item" data-it="${k}">${isleK?`<span class="ltd" style="background:${SEAP[isleK].css[3]}">${isleOf(isleK)[1]}特產</span>`:''}${sea?`<span class="ltd">${seasonLeft(SHOP.find(x=>x[0]===k))}</span>`:''}${THUMB[k]&&ct!=='tool'?`<img class="ith" src="${THUMB[k]}" alt="">`:`<svg viewBox="0 0 40 48"><use href="#s-${symOf(k)}"/></svg>`}<b>${n}</b><span class="price">${leafI}${p}</span><span class="mut">${RODK[k]!=null?(own?(rodRank()===RODK[k]?'已經在用了':'已有更好的釣竿'):RODTXT[RODK[k]]):k==='charm'?`忘記學的那天自動保住連續紀錄・帶著 ${own}/2`:`已有 ${own}`}</span><button class="btn s ${S.coins>=p?'':'w'}" data-buy="${k}" ${S.coins>=p?'':'disabled'}>購買</button></div>`}).join('');
- {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length)el.innerHTML=`<b>下個月預告</b><div class="mut">${MONTHN[new Date().getMonth()%12+2>12?1:new Date().getMonth()+2]}會上架：${nx.map(x=>x[1]).join('、')}。限定商品過季就買不到，但已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${nx.map(x=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${symOf(x[0])}"/></svg>${x[1]}</span>`).join('')}</div>`}
+ {const nx=nextSeason(),el=$('seasonNext');el.hidden=!(cat==='all'||cat==='season')||!nx.length;if(nx.length){const NW=nextWins();el.innerHTML=`<b>⚡ 即將開賣</b><div class="mut">限定商品每樣只賣 ${FW_LEN} 天，開賣和快下架時柚柚會通知你。已經買的會一直留在你的島上。</div><div class="tg" style="margin-top:8px">${NW.map(([x,w])=>`<span class="nxs"><svg viewBox="0 0 40 48" width="34" height="40"><use href="#s-${symOf(x[0])}"/></svg>${x[1]}<small>${w.s.getMonth()+1}/${w.s.getDate()} 開賣</small></span>`).join('')}</div>`}}
  if(E3.ok){const todo=SHOP.filter(it=>it[3]!=='tool'&&(cat==='all'||it[3]===cat)&&inSeason(it)&&!THUMB[it[0]]).map(it=>it[0]);if(todo.length)thumbQ(todo.slice(0,60),()=>view==='shop',k=>{const el=document.querySelector(`#shop [data-it="${k}"]>svg`);if(el){const im=document.createElement('img');im.className='ith';im.src=THUMB[k];im.alt='';el.replaceWith(im)}})}
  const inv=Object.entries(S.inv).filter(([k,v])=>v>0);
  $('inv').innerHTML=inv.length?inv.map(([k,v])=>`${itemName(k)} ×${v}`).join('、')+`<div style="margin-top:10px"><button class="btn s y" id="goPlace">去裝飾小島</button></div>`:'背包是空的。買了裝飾之後，可以到島上擺放；在擺放模式點已經放好的裝飾，可以把它收回背包。';
@@ -3802,7 +3839,7 @@ function voyage(to){const I=isl(),from=I.at,dst=isleOf(to),C=crew(),who=C[rnd(C.
 function repair(){let n=0;try{fixFr()}catch(e){}for(const T of [S.tiles,...Object.values(isl().st)])for(const [k,v] of Object.entries(T))if(v.t==='w'){delete T[k];n++}S.unl=S.unl||{};for(const v of Object.values(S.tiles))if(v.k)S.unl[v.k]=1;for(const v of Object.values(S.tiles))if(v.lm)delete v.lm;isl();landmarks();if(n)saveLocal()}
 repair();ensureQuests();try{e3init()}catch(e){console.warn(e)}camTo('all',true);
 show('home');walkers();
-S.lex=S.lex||{};if(!S.island)onboard();else{daily();seasonNews();setTimeout(()=>a2hsAsk(),1500)}bookReady();
+S.lex=S.lex||{};if(!S.island)onboard();else{daily();setTimeout(flashCheck,3500);setTimeout(()=>a2hsAsk(),1500)}bookReady();
 caps();cloud();{let n=0;const gt=setInterval(()=>{if(S.guide||navigator.webdriver||++n>30){clearInterval(gt);return}if(!ONB&&view==='home'&&$('ov').hidden&&!$('sh').classList.contains('on')&&$('room').hidden&&!$('gd')){clearInterval(gt);guide(0)}},2000)}setTimeout(authInit,S.acct?0:400);setTimeout(()=>pushBackup('每日自動備份',S),3000);
 }
 </script>
