@@ -1004,7 +1004,7 @@ const RLINES=['每背 30 個字，島就會變大一點喔！','聽說每天複�
 const PRAISE=['太棒了！','答對了！','好厲害！','完美！','記得超牢！','就是這樣！'];
 
 /* ================= 我的小屋 + 新裝飾 ================= */
-const HOME_LV=[null,['小帳篷',100,5,'在島上搭起第一個家'],['小木屋',1000,30,'有煙囪和小窗戶的木頭房子'],['紅頂小屋',3000,100,'花台、門燈、門前小路'],['雙層洋房',6500,250,'兩層樓加陽台，晚上窗戶亮晶晶'],['海景別墅',12000,500,'塔樓、旗子和小花園，島上最氣派']];
+const HOME_LV=[null,['小帳篷',150,5,'在島上搭起第一個家'],['小木屋',1500,30,'有煙囪和小窗戶的木頭房子'],['紅頂小屋',4000,100,'花台、門燈、門前小路'],['雙層洋房',8500,250,'兩層樓加陽台，晚上窗戶亮晶晶'],['海景別墅',15000,500,'塔樓、旗子和小花園，島上最氣派']];
 const ROOFS=['#ff8a65','#5bbcf5','#8bc34a','#ba8fe6','#ffb74d','#ef6f8a'],WALLS=['#fff6e2','#ffe3c2','#e8f4ff','#f3e8ff','#e6f5df'],DOORS=['#a5734b','#5b8fd1','#d4574b','#5a9e5a'];
 function homeOf(){S.home=S.home||{lv:0,roof:0,wall:0,door:0};return S.home}
 function homeKey(){return Object.keys(S.tiles).find(k=>S.tiles[k].t==='h')}
@@ -1398,7 +1398,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.17-1649';
+const APP_VER='2026.12.17-1655';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
