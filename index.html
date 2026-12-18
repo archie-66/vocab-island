@@ -313,7 +313,7 @@ body.editing{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-t
 .fxQ{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--panel);color:var(--ink);border-radius:26px;padding:14px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px;max-height:78vh;overflow:auto}
 .fq-h b{display:block;margin-bottom:6px}.fq-t{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}.fq-t i{display:block;height:100%;background:#ff8a65;border-radius:99px;width:100%}
 .fq-p{text-align:center}.dragsrc{opacity:.45;transform:scale(.92)}.bdrag{position:fixed;left:0;top:0;z-index:300;width:72px;height:72px;border-radius:20px;background:rgba(255,250,240,.92);box-shadow:0 10px 24px rgba(0,0,0,.28);display:grid;place-items:center;pointer-events:none;transition:transform .03s}.bdrag img,.bdrag svg{width:58px;height:58px;object-fit:contain}#muPop{position:fixed;z-index:120;min-width:250px;background:#fffaf0;border-radius:18px;padding:10px 12px;box-shadow:0 10px 26px rgba(0,0,0,.25);animation:flxin .4s cubic-bezier(.3,1.6,.5,1) both;color:#4a3a2c}#muPop b{display:block;font-size:15px}#muPop small{display:block;color:#a08a70;margin:2px 0 8px}#muPop div{display:flex;gap:6px}#muPop button{flex:1;white-space:nowrap;border:0;border-radius:12px;padding:9px 8px;background:#f3e6cf;color:#5b4a3a;font:800 12px/1 inherit}#muPop.out{transition:opacity .3s;opacity:0}#bMusic.paused{position:relative}#bMusic.paused::after{content:'⏸';position:absolute;right:-2px;bottom:-2px;font-size:11px;background:#ffd36e;border-radius:99px;padding:1px 3px;line-height:1}#muIc{cursor:pointer;border:0;padding:0;font:inherit;color:inherit}
-.fq-skipl{display:block;margin:10px auto 0;padding:8px 14px;border:0;border-radius:99px;background:rgba(0,0,0,.06);color:#6b5a48;font:800 13px/1 inherit}.fq-rt{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:99px;background:#ffe6cf;color:#c2410c;font-size:12px;font-weight:800}.spk.big{width:64px;height:64px;margin:0 auto 4px;display:grid;place-items:center}.spk.big svg{width:30px;height:30px}.fq-new{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.chestres.rare .big-ic{filter:drop-shadow(0 0 14px rgba(255,200,60,.9));animation:flxpop .6s cubic-bezier(.3,1.8,.5,1) both}.fq-skipl{display:block;margin:10px auto 0;padding:8px 14px;border:0;border-radius:99px;background:rgba(0,0,0,.06);color:#6b5a48;font:800 13px/1 inherit}.fq-rt{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:99px;background:#ffe6cf;color:#c2410c;font-size:12px;font-weight:800}.spk.big{width:64px;height:64px;margin:0 auto 4px;display:grid;place-items:center}.spk.big svg{width:30px;height:30px}.fq-new{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable],[contenteditable] *,.selok,.selok *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .muBar.free{transform:none!important;bottom:auto!important}.muBar.drag{transition:none;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:grabbing}.muBar{touch-action:none;cursor:grab}
 .muBar{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:6px;background:rgba(255,253,245,.95);color:#4a3a2a;border-radius:999px;padding:6px 6px 6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:min(92vw,380px);font-size:14px;transition:opacity .2s,transform .2s}
@@ -1381,6 +1381,17 @@ function acUnlock(){try{const ac=acGet();if(ac.state!=='running')ac.resume();if(
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 function sfx(k){if(S.mute)return;try{const ac=acGet();if(ac.state!=='running'){const t0=performance.now();ac.resume().then(()=>{if(performance.now()-t0<350)sfxPlay(k)}).catch(()=>{});return}sfxPlay(k)}catch(e){}}
 function sfxPlay(k){try{const AC0=AC,AC={currentTime:AC0.currentTime+Math.max(.012,(AC0.baseLatency||0)*.5),sampleRate:AC0.sampleRate,createBuffer:(...a)=>AC0.createBuffer(...a),createBufferSource:()=>AC0.createBufferSource(),createBiquadFilter:()=>AC0.createBiquadFilter(),createGain:()=>AC0.createGain(),createOscillator:()=>AC0.createOscillator(),destination:AC0.destination};
+ const T0=AC.currentTime,O=(type,f0,f1,t0,dur,vol)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+.02)},NZ=(t0,dur,ft,f0,f1,vol,pw=2)=>{const len=AC.sampleRate*dur|0,bf=AC.createBuffer(1,len,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,pw);const sr=AC.createBufferSource();sr.buffer=bf;const f=AC.createBiquadFilter();f.type=ft;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+dur);const g=AC.createGain();g.gain.value=vol;sr.connect(f).connect(g).connect(AC.destination);sr.start(t0)};
+ /* 釣魚音效：拋竿咻＋釣線嘶嘶、收竿捲線喀喀、魚咬鈴鐺、上鉤咚、釣到依稀有度不同的小樂句、魚跑掉 */
+ if(k==='cast'){NZ(T0,.35,'bandpass',600,3200,.32,1.5);for(let i=0;i<10;i++)O('square',2600+i*90,0,T0+.12+i*.028,.018,.025);return}
+ if(k==='reelback'){for(let i=0;i<16;i++)O('square',1100+((i%2)*240),0,T0+i*.045,.02,.05);NZ(T0+.55,.25,'lowpass',1400,400,.18);return}
+ if(k==='bite'){[1568,2093].forEach((f,i)=>{O('sine',f,0,T0+i*.13,.35,.13);O('sine',f*2.01,0,T0+i*.13,.2,.03)});return}
+ if(k==='hook'){O('sine',140,60,T0,.22,.35);NZ(T0,.18,'lowpass',900,200,.25);return}
+ if(k==='catch1'){[784,988,1175].forEach((f,i)=>O('triangle',f,0,T0+i*.09,.22,.12));return}
+ if(k==='catch2'){[659,784,988,1319].forEach((f,i)=>O('triangle',f,0,T0+i*.085,.25,.12));return}
+ if(k==='catch3'){[523,659,784,1047,1319,1568].forEach((f,i)=>{O('triangle',f,0,T0+i*.075,.3,.11);O('sine',f*2,0,T0+i*.075,.18,.03)});O('sine',2093,0,T0+.5,.6,.06);return}
+ if(k==='catch4'){const ch=[[523,659,784],[587,740,880],[659,831,988],[784,988,1175,1568]];ch.forEach((c,i)=>c.forEach(f=>O('triangle',f,0,T0+i*.18,i===3?1.2:.3,.07)));for(let i=0;i<8;i++)O('sine',2093+i*220,0,T0+.75+i*.05,.25,.035);NZ(T0+.72,1,'highpass',3000,9000,.06,1);return}
+ if(k==='escape'){O('sine',520,180,T0,.38,.14);O('sine',390,130,T0+.12,.4,.1);NZ(T0,.3,'lowpass',1500,300,.15);return}
  if(k==='splash'||k==='swish'){const n=AC.currentTime,len=AC.sampleRate*.5|0,bf=AC.createBuffer(1,len,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,k==='splash'?2:3);const sr=AC.createBufferSource();sr.buffer=bf;const f=AC.createBiquadFilter();f.type=k==='splash'?'lowpass':'bandpass';f.frequency.setValueAtTime(k==='splash'?1800:900,n);f.frequency.exponentialRampToValueAtTime(k==='splash'?300:2600,n+.4);const g=AC.createGain();g.gain.value=k==='splash'?.35:.18;sr.connect(f).connect(g).connect(AC.destination);sr.start(n);return}
  if(k==='reel'){const n=AC.currentTime;for(let i=0;i<14;i++){const o=AC.createOscillator(),g=AC.createGain(),q=n+i*.075;o.type='square';o.frequency.value=1500+i*30;g.gain.setValueAtTime(.05,q);g.gain.exponentialRampToValueAtTime(.0001,q+.025);o.connect(g).connect(AC.destination);o.start(q);o.stop(q+.03)}return}
  if(k==='plop'){const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(700,n);o.frequency.exponentialRampToValueAtTime(180,n+.12);g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.18);return}
@@ -1398,7 +1409,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.18-1800';
+const APP_VER='2026.12.18-1813';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -1552,7 +1563,8 @@ const ALL=()=>BASE.concat(BANK.map(b=>S.bx&&S.bx[b.id]?Object.assign({},b,S.bx[b
 const byId=id=>ALL().find(w=>w.id===id)||BKIDX[id];
 const st=id=>S.words[id]||{b:0};
 const learned=()=>ALL().filter(w=>st(w.id).b>0);
-const hardList=()=>ALL().filter(w=>(st(w.id).l||0)>=1).sort((a,b)=>(st(b.id).l||0)-(st(a.id).l||0));
+/* 常錯字：答錯過、而且之後還沒有連續答對 2 次的字（連續答對 2 次就會離開清單） */
+const hardList=()=>ALL().filter(w=>{const o=st(w.id);return (o.l||0)>=1&&(o.hk||0)<2}).sort((a,b)=>(st(b.id).l||0)-(st(a.id).l||0));
 const isDue=id=>{const s=st(id);return s.b>0&&s.due<=now()};
 const dueList=()=>ALL().filter(w=>isDue(w.id)).sort((a,b)=>st(a.id).due-st(b.id).due);
 const mastered=()=>ALL().filter(w=>st(w.id).b>=4);
@@ -1713,10 +1725,20 @@ function renderQuests(){ensureQuests();const Q=S.quests,all=Q.list.every(q=>q.do
  $('quests').innerHTML=wkH+`<div style="display:flex;justify-content:space-between;align-items:center"><b>每日任務</b><span class="mut">每完成一項隨機 10～50 柚子幣</span></div>`+Q.list.map(q=>`<div class="qrow ${q.done?'done':''}"><span class="qc">${q.done?'✓':''}</span><div><div class="qt2">${QDEF[q.k][0](q.g)}</div><div class="qbar"><i style="width:${q.p/q.g*100}%;background:${QDEF[q.k][1]}"></i></div></div><span class="mut en">${q.done&&q.c?'+'+q.c:q.p+'/'+q.g}</span></div>`).join('')+
  `<div class="chest ${all&&!Q.chest?'on':''}"><svg><use href="#s-chest"/></svg><div style="flex:1">${Q.chest?'今天的寶箱打開過了，明天還有新任務！':all?'<b>三個任務都完成了！</b>':'完成三個任務就能打開寶箱'}</div>${all&&!Q.chest?'<button class="btn s y" id="openChest">打開寶箱</button>':''}</div>`;
  if($('openChest'))$('openChest').onclick=openChest;if($('wkClaim'))$('wkClaim').onclick=weekClaim}
-function openChest(){const Q=S.quests;if(Q.chest)return;Q.chest=true;S.tot=S.tot||{};S.tot.chest=(S.tot.chest||0)+1;let h;
- if(Math.random()<.4){const pool=SHOP.filter(x=>x[0]!=='charm'&&RODK[x[0]]==null&&x[2]<=120),it=pool[rnd(pool.length)];S.inv[it[0]]=(S.inv[it[0]]||0)+1;h=`<svg class="big-ic" viewBox="0 0 40 48"><use href="#s-${symOf(it[0])}"/></svg><h3>寶箱裡是「${it[1]}」！</h3><div class="mut">已經放進背包，到商店的背包就能擺到島上。</div>`}
- else{const c=30+rnd(31);S.coins+=c;h=`<svg class="big-ic" viewBox="0 0 24 24"><use href="#s-coin"/></svg><h3>寶箱裡有 ${c} 柚子幣！</h3>`}
- checkBadges();save();sfx('plant');leaves(26);renderView();openSheet(`<div class="res" style="padding-top:4px">${h}<button class="btn" id="chOk">太好了</button></div>`);$('chOk').onclick=closeSheet}
+/* 每日寶箱：一份主獎（依機率）＋一點零錢。獎品：柚子幣、裝飾、家具、保護卡、魚餌、神秘海圖、大獎 */
+const CHESTP=[['coin',36],['deco',22],['furn',12],['freeze',8],['bait',9],['map',6],['jack',4],['rare',3]];
+function openChest(){const Q=S.quests;if(Q.chest)return;Q.chest=true;S.tot=S.tot||{};S.tot.chest=(S.tot.chest||0)+1;
+ let tot=CHESTP.reduce((a,b)=>a+b[1],0),r=Math.random()*tot,k='coin';for(const [kk,w] of CHESTP){r-=w;if(r<=0){k=kk;break}}
+ const ico=x=>`<svg class="big-ic" viewBox="0 0 40 48"><use href="#s-${symOf(x)}"/></svg>`,coinI='<svg class="big-ic" viewBox="0 0 24 24"><use href="#s-coin"/></svg>';let h='',tag='',rare=false;
+ if(k==='coin'){const c=40+rnd(81);S.coins+=c;h=`${coinI}<h3>寶箱裡有 ${c} 柚子幣！</h3>`}
+ else if(k==='deco'||k==='rare'){const pool=SHOP.filter(x=>x[0]!=='charm'&&x[3]!=='season'&&x[3]!=='tool'&&RODK[x[0]]==null&&(k==='rare'?x[2]>150&&x[2]<=900:x[2]<=150));const it=pool[rnd(pool.length)];S.inv[it[0]]=(S.inv[it[0]]||0)+1;rare=k==='rare';tag=rare?'稀有':'';h=`${ico(it[0])}<h3>寶箱裡是「${it[1]}」！</h3><div class="mut">已經放進背包，到「裝飾小島」就能拖出去擺。</div>`}
+ else if(k==='furn'){const it=FURN[rnd(FURN.length)],R0=roomOf();R0.inv=R0.inv||{};R0.inv[it[0]]=(R0.inv[it[0]]||0)+1;h=`<div class="big-ic" style="font-size:54px;line-height:1">🛋️</div><h3>寶箱裡是家具「${it[1]}」！</h3><div class="mut">已經放進小屋的家具箱，進小屋按「擺家具」就能擺。</div>`}
+ else if(k==='freeze'){S.freeze=(S.freeze||0)+1;h=`<div class="big-ic" style="font-size:54px;line-height:1">🛡️</div><h3>連續天數保護卡 ×1</h3><div class="mut">哪天忘記學習，它會自動幫你保住連續天數。現在有 ${S.freeze} 張。</div>`}
+ else if(k==='bait'){S.bait=(S.bait||0)+5;h=`<div class="big-ic" style="font-size:54px;line-height:1">🪱</div><h3>黃金魚餌 ×5</h3><div class="mut">接下來釣的 5 隻魚，稀有魚和傳說魚的機率會變高！</div>`}
+ else if(k==='map'){S.fpity=Math.min(PITY_HARD-2,(S.fpity||0)+15);rare=true;tag='稀有';h=`<div class="big-ic" style="font-size:54px;line-height:1">🗺️</div><h3>神秘海圖！</h3><div class="mut">上面畫著傳說魚出沒的地方——離保底又近了 15 隻。</div>`}
+ else if(k==='jack'){const c=300+rnd(201);S.coins+=c;rare=true;tag='大獎';h=`${coinI}<h3>🎉 大獎！${c} 柚子幣！</h3>`}
+ const bonus=k==='coin'||k==='jack'?0:10+rnd(21);if(bonus)S.coins+=bonus;
+ checkBadges();save();sfx(rare?'win':'plant');leaves(rare?50:26);renderView();openSheet(`<div class="res chestres${rare?' rare':''}" style="padding-top:4px">${tag?`<div class="lgbadge">✦ ${tag} ✦</div>`:''}${h}${bonus?`<div class="mut" style="margin-top:4px">另外還有 ${bonus} 柚子幣零錢</div>`:''}<button class="btn" id="chOk">太好了</button><div class="mut" style="font-size:12px;margin-top:8px">寶箱可能開出：柚子幣、裝飾、家具、保護卡、黃金魚餌、神秘海圖、大獎</div></div>`);$('chOk').onclick=closeSheet}
 function mailSheet(){const t=today();if(!S.mail||S.mail.d!==t)S.mail={d:t,open:false};const res=RES.filter(r=>Object.values(S.tiles).some(v=>v.t==='r'&&v.k===r[1]));const from=res.length?res[hash(t)%res.length]:null;const R0=ROOTS[hash(t+'r')%ROOTS.length];
  const first=!S.mail.open;if(first){S.mail.open=true;S.coins+=10;save();renderTop();$('mailDot').hidden=true;sfx('coin')}
  openSheet(`<div class="letter"><div class="stamp">${from?`<svg width="40" height="48" viewBox="0 0 40 48"><use href="#s-${from[1]}"/></svg>`:`<div style="width:46px">${capy('happy')}</div>`}</div>
@@ -2209,7 +2231,7 @@ function qTypes(w,b){let t=[];const c=clozeOf(w);if(b<=1)t.push('mc','mc');if(b<
 function startSession(kind,ids){
  if(placing)endPlace();
  let due=kind==='more'||kind==='ids'?[]:dueList().slice(0,40);let early=new Set();
- if(kind==='quick'||kind==='hard'||kind==='spell'){const base=kind==='hard'?hardList().slice(0,10):kind==='spell'?shuf(learned()).slice(0,10):dueList().slice(0,8);let extra=[];if(kind==='quick'&&base.length<8)extra=shuf(learned().filter(w=>!isDue(w.id))).slice(0,8-base.length);if(kind==='hard'&&base.length&&base.length<5){const ids=new Set(base.map(w=>w.id));extra=learned().filter(w=>!ids.has(w.id)).sort((a,b)=>(st(a.id).b||0)-(st(b.id).b||0)||(st(b.id).l||0)-(st(a.id).l||0)).slice(0,5-base.length)}due=base.concat(extra);due.forEach(w=>{if(!isDue(w.id))early.add(w.id)});if(kind==='hard'&&!hardList().length){toast('還沒有答錯過的字，太強了！');return}if(due.length<3){toast(kind==='hard'?'錯題太少了，先多學幾個字再來特訓':'先學幾個字再來快速複習喔');return}}
+ if(kind==='quick'||kind==='hard'||kind==='spell'){const base=kind==='hard'?hardList().slice(0,10):kind==='spell'?shuf(learned()).slice(0,10):dueList().slice(0,8);let extra=[];if(kind==='quick'&&base.length<8)extra=shuf(learned().filter(w=>!isDue(w.id))).slice(0,8-base.length);if(kind==='hard'&&base.length&&base.length<5){const ids=new Set(base.map(w=>w.id));extra=learned().filter(w=>!ids.has(w.id)).sort((a,b)=>(st(a.id).b||0)-(st(b.id).b||0)||(st(b.id).l||0)-(st(a.id).l||0)).slice(0,5-base.length)}due=base.concat(extra);due.forEach(w=>{if(!isDue(w.id))early.add(w.id)});if(kind==='hard'&&!hardList().length){toast('還沒有答錯過的字，太強了！');return}if(due.length<(kind==='hard'?1:3)){toast('先學幾個字再來快速複習喔');return}}
  const nn=kind==='review'||kind==='quick'||kind==='hard'||kind==='spell'?0:kind==='more'?5:Math.min(newLeft(),20);
  const fresh=ids?ids.map(byId).filter(w=>w&&!st(w.id).b):newPool().slice(0,nn);
  if(!due.length&&!fresh.length){toast('目前沒有要學的字');return}
@@ -2264,7 +2286,7 @@ function judge(ok,btn,inp){const it=SS.q[SS.i],w=it.w;SS.lock=true;SS.ans++;S.re
  prog();$('nx').onclick=next;$('nx').focus({preventScroll:true})}
 function commitWord(id,isNew){if(!SS||SS.cf.includes(id)||SS.cr.includes(id))return;const t=now();
  if(isNew){const o=S.words[id]||{},wrong=SS.wrong.has(id);S.words[id]=Object.assign(o,{b:1,due:t+(wrong?4*36e5:DAY),n:(o.n||0)+1,l:o.l||0,at:t});SS.cf.push(id);SS.coins+=5;S.coins+=5;S.newDays[today()]=newToday()+1;track('new',1)}
- else{const o=S.words[id];if(!o)return;o.n=(o.n||0)+1;SS.cr.push(id);
+ else{const o=S.words[id];if(!o)return;o.n=(o.n||0)+1;SS.cr.push(id);if(SS.wrong.has(id))o.hk=0;else o.hk=(o.hk||0)+1;
   if(SS.wrong.has(id)){o.b=Math.max(1,o.b-(SS.early.has(id)?1:2));o.l=(o.l||0)+1;o.due=t+DAY}else if(SS.early.has(id)){SS.coins+=1;S.coins+=1}else{const was=o.b;o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;SS.coins+=3;S.coins+=3;SS.watered++;track('water',1);if(was<4&&o.b>=4)SS.grown.push(id)}}
  save();renderTop&&renderTop()}
 function next(){SS.lock=false;const it=SS.q[SS.i],w=it&&it.w;SS.i++;
@@ -2328,7 +2350,7 @@ function renderFlash(){
  $('fc').onclick=e=>{if(e.target.closest('[data-say]'))return;flip()};$('fc').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
  $('fx').onclick=()=>{save();closeOv()};
  $('rate').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const k=r.dataset.r,o=S.words[w.id]||{},t=now();const isNew=!o.b;
-  if(k==='again'){o.b=1;o.due=t+10*MIN;o.l=(o.l||0)+(isNew?0:1)}else if(k==='hard'){o.b=Math.max(1,o.b||1);o.due=t+iv.hard*DAY}else if(k==='good'){o.b=Math.min(6,(o.b||0)+1);o.due=t+iv.good*DAY}else{o.b=Math.min(6,(o.b||0)+2);o.due=t+iv.easy*DAY}
+  if(k==='again'){o.b=1;o.due=t+10*MIN;o.l=(o.l||0)+(isNew?0:1);o.hk=0}else o.hk=(o.hk||0)+1;if(k==='again'){}else if(k==='hard'){o.b=Math.max(1,o.b||1);o.due=t+iv.hard*DAY}else if(k==='good'){o.b=Math.min(6,(o.b||0)+1);o.due=t+iv.good*DAY}else{o.b=Math.min(6,(o.b||0)+2);o.due=t+iv.easy*DAY}
   o.n=(o.n||0)+1;S.words[w.id]=o;S.days[today()]=(S.days[today()]||0)+1;
   if(isNew){o.at=t;S.newDays[today()]=newToday()+1}
   FC.n++;S.coins+=2;track('flash');if(isNew)track('new');if(k==='again')FC.cards.splice(Math.min(FC.cards.length,FC.i+4),0,w);FC.i++;sfx(k==='again'?'no':'ok');
@@ -3553,7 +3575,7 @@ function initFishMeshes(){const gl=E3.gl,nv=hex3('#0d2a46');
  const sb=Geo();ell(sb,ID,0,0,.05,.4,.001,.95,nv,0,6,20);E3.fshB=upload(sb);
  const stl=Geo();const T=(a,b,c)=>{const i0=vtx(stl,a,[0,1,0],nv,0),i1=vtx(stl,b,[0,1,0],nv,0),i2=vtx(stl,c,[0,1,0],nv,0);stl.i.push(i0,i1,i2)};T([0,0,-.05],[-.34,0,-.58],[0,0,-.36]);T([0,0,-.05],[0,0,-.36],[.34,0,-.58]);E3.fshT=upload(stl);
  const bo=Geo();ell(bo,ID,0,.05,0,.075,.065,.075,hex3('#ff5a4e'),0,8,14);cyl(bo,ID,0,.0,0,.078,.078,.022,COL.white,0,16);ell(bo,ID,0,-.02,0,.07,.06,.07,COL.white,0,8,14);cyl(bo,ID,0,.1,0,.01,.008,.09,hex3('#333'),0,12);ell(bo,ID,0,.195,0,.016,.016,.016,hex3('#ffd54f'),-1,6,8);E3.bob=upload(bo);
- const rg=Geo();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,b=(i+1)/32*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.88,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.88,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);
+ const rg=Geo();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,b=(i+1)/32*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.88,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.88,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);{const gg=Geo(),GC=[1,.78,.25];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,b=(i+1)/40*Math.PI*2,P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(gg,P(.8,a),[0,1,0],GC.map(v=>v*.3),-2),i1=vtx(gg,P(1,a),[0,1,0],GC,-2),i2=vtx(gg,P(1,b),[0,1,0],GC,-2),i3=vtx(gg,P(.8,b),[0,1,0],GC.map(v=>v*.3),-2);gg.i.push(i0,i1,i2,i0,i2,i3)}E3.ringG=upload(gg);const gb=Geo();ell(gb,ID,0,0,.05,.4,.001,.95,[1,.82,.35],-2,6,20);E3.fshG=upload(gb)}
  const fm=Geo();ell(fm,ID,0,0,0,1,.001,1,COL.white,0,6,20);E3.foam=upload(fm);
  const rod=Geo();cyl(rod,ID,0,0,0,.024,.009,1.4,hex3('#a27a52'),0,12);cyl(rod,ID,0,0,0,.03,.028,.32,hex3('#5b6fa8'),0,12);ell(rod,ID,.04,.2,0,.035,.045,.03,hex3('#c9ccd6'),0,8,10);for(const y of[.6,.95,1.25])ell(rod,ID,0,y,.02,.012,.012,.008,hex3('#e0e0e0'),0,6,8);E3.rod=upload(rod);
  const gold=Geo();cyl(gold,ID,0,0,0,.024,.009,1.4,hex3('#f2c14e'),0,12);cyl(gold,ID,0,0,0,.03,.028,.32,hex3('#b04a4a'),0,12);ell(gold,ID,.04,.2,0,.035,.045,.03,hex3('#fff2b0'),0,8,10);E3.rodG=upload(gold);
@@ -3570,19 +3592,19 @@ function fxTense(on){$('fx').classList.toggle('tense',!!on)}
 function fishBang(){const q=E3.capyHead&&scr(E3.capyHead[0],E3.capyHead[1]+.25,E3.capyHead[2]);if(!q)return;const e=document.createElement('div');e.className='emo';e.innerHTML='<b class="bang">！</b>';e.style.left=q[0]+'px';e.style.top=q[1]+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
 
 /* ---------- 動作 ---------- */
-function castAt(tx,tz){FI.phase='cast';FI.cast={x1:tx,z1:tz,t0:E3.time,fly:null};FI.rodV-=2;fishUI()}
+function castAt(tx,tz){sfx('cast');FI.phase='cast';FI.cast={x1:tx,z1:tz,t0:E3.time,fly:null};FI.rodV-=2;fishUI()}
 function fishAction(){const P=FI.phase;
  if(P==='ready'||P==='miss'){const p=fishSpot();castAt(p.x+(Math.random()-.5)*2.4,p.z+3.4+Math.random()*2.2);return}
- if(P==='wait'){sfx('swish');FI.rodV+=3;if(FI.target&&FI.target.mode==='nibble'){fxSay('太早收竿，魚嚇跑了～');fishFlee();FI.phase='ready';fishUI();return}if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.5);if(FI.target){FI.target.mode='wander';FI.target=null}FI.bob=null;FI.hook=null;FI.phase='ready';fxTense(0);fxSay('收竿了，想換個地方再拋就按「拋竿」',2);fishUI();return}
- if(P==='bite'){sfx('ok');vib([30,20,60]);FI.phase='quiz';FI.target.mode='hooked';FI.hook={x:FI.bob.x,z:FI.bob.z};E3.shk=.1;FI.rodV+=4;splashAt(FI.bob.x,FI.bob.z,.8);fishUI();startFishQuiz()}}
+ if(P==='wait'){sfx('reelback');FI.rodV+=3;if(FI.target&&FI.target.mode==='nibble'){fxSay('太早收竿，魚嚇跑了～');fishFlee();FI.phase='ready';fishUI();return}if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.5);if(FI.target){FI.target.mode='wander';FI.target=null}FI.bob=null;FI.hook=null;FI.phase='ready';fxTense(0);fxSay('收竿了，想換個地方再拋就按「拋竿」',2);fishUI();return}
+ if(P==='bite'){sfx('hook');vib([30,20,60]);FI.phase='quiz';FI.target.mode='hooked';FI.hook={x:FI.bob.x,z:FI.bob.z};E3.shk=.1;FI.rodV+=4;splashAt(FI.bob.x,FI.bob.z,.8);fishUI();startFishQuiz()}}
 function fishFlee(){const f=FI.target;if(f){f.mode='flee';f.h=Math.atan2(f.x-(FI.bob?FI.bob.x:f.x),f.z-(FI.bob?FI.bob.z+1:f.z+1));f.v=3;if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.6)}FI.target=null;FI.bob=null;FI.hook=null;FI.phase='miss';fxTense(0);fishUI()}
 function fishTug(){const f=FI.target;if(!f||!FI.hook)return;const p=fishSpot();const fr=1/(FI.q?FI.q.need:2)*.7;FI.hook.x+=(p.x-FI.hook.x)*fr;FI.hook.z+=(p.z+1.3-FI.hook.z)*fr;FI.rodV+=5;E3.shk=.08;vib(40);sfx('splash');splashAt(FI.hook.x,FI.hook.z,1)}
 function legendFX(f){const fx=$('fx');let d=document.createElement('div');d.className='lgfx';d.innerHTML=`<div class="lgray"></div><div class="lgtx"><small>✦ LEGENDARY ✦</small><b>傳說魚上鉤了！</b><span>${esc(f[1])}</span></div>`;fx.appendChild(d);sfx('win');setTimeout(()=>sfx('coin'),350);setTimeout(()=>sfx('win'),800);vib([60,40,60,40,160]);E3.shk=.12;setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3400)}
-function reelIn(){const f=FI.target;if(!f){caught();return}const p=fishSpot();FI.phase='reel';fishUI();fxTense(1);
+function reelIn(){const f=FI.target;if(!f){caught();return}sfx('reel');const p=fishSpot();FI.phase='reel';fishUI();fxTense(1);
  FI.catchAnim={t0:E3.time,x0:FI.hook.x,z0:FI.hook.z,x1:p.x+.15,z1:p.z+1.25,f:f.f,leap:null,held:null};sfx('reel');vib([20,30,20,30,20,30,20]);
  const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.target=null}
 function fishPay(f){const n=S.fday&&S.fday.d===today()?S.fday.n:0;return Math.max(1,Math.round(f[6]*(n<10?1:n<25?.5:.25)))}
-function caught(){fxTense(0);try{const cf=FI.catchAnim&&FI.catchAnim.f||FI.target&&FI.target.f;if(cf){if(cf[2]===4)S.fpity=0;else{S.fpity=(S.fpity||0)+1;if(S.fpity===PITY_SOFT)setTimeout(()=>toast('🌊 深海好像有大傢伙在游動…傳說魚出現的機率變高了！'),2500)}}}catch(e){}FI.bob=null;FI.hook=null;FI.cast=null;const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
+function caught(){fxTense(0);try{const cf0=FI.catchAnim&&FI.catchAnim.f;if(cf0)sfx('catch'+Math.min(4,Math.max(1,cf0[2])))}catch(e){}if(S.bait>0){S.bait--;if(!S.bait)setTimeout(()=>toast('黃金魚餌用完了'),2600)}try{const cf=FI.catchAnim&&FI.catchAnim.f||FI.target&&FI.target.f;if(cf){if(cf[2]===4)S.fpity=0;else{S.fpity=(S.fpity||0)+1;if(S.fpity===PITY_SOFT)setTimeout(()=>toast('🌊 深海好像有大傢伙在游動…傳說魚出現的機率變高了！'),2500)}}}catch(e){}FI.bob=null;FI.hook=null;FI.cast=null;const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
  S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};const pay=fishPay(f),cut=pay<f[6];S.coins+=pay;S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
  if(f[2]>=3)leaves(22);
  const words=(FI.q?FI.q.words:[]),full=`<div class="fq-c${f[2]===4?' lgc':''}">${f[2]===4?'<div class="lgbadge">✦ 傳說 ✦</div>':''}<div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${f[2]===4?(()=>{let u='';try{u=thumb('fish:'+f[0])}catch(e){}return u?`<img src="${u}" alt="" style="width:230px;position:relative;z-index:1">`:fishSvg(f,210)})():fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="margin:2px 0;color:var(--ink);text-shadow:none">${f[1]}</h2>
@@ -3628,7 +3650,7 @@ function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return
  for(let i=FI.fishes.length-1;i>=0;i--)if(FI.fishes[i].mode==='flee'&&FI.fishes[i].a<=0){FI.fishes.splice(i,1);FI.fishes.push(newFish())}
  if(P==='wait'&&FI.target&&FI.target.mode==='nibble'&&t>FI.nextNib){const f=FI.target;
   if(FI.nib>0){FI.nib--;FI.bv-=1.1;FI.rodV+=1.6;f.poke=t;ripple(FI.bob.x,FI.bob.z,.45);sfx('tap');vib(12);FI.nextNib=t+.85+Math.random()*1}
-  else{FI.phase='bite';f.poke=t;FI.bv-=2.2;FI.rodV+=3;FI.hook={x:FI.bob.x,z:FI.bob.z};FI.biteEnd=t+(f.f[2]>=3?.9:1.15);sfx('splash');vib([50,30,50]);E3.shk=.09;splashAt(FI.bob.x,FI.bob.z,.9);fishBang();fxTense(1);fxSay('<b style="font-size:20px">咬鉤了！快按「拉！」</b>',1);fishUI()}}
+  else{FI.phase='bite';f.poke=t;FI.bv-=2.2;FI.rodV+=3;FI.hook={x:FI.bob.x,z:FI.bob.z};FI.biteEnd=t+(f.f[2]>=3?.9:1.15);sfx('splash');sfx('bite');vib([50,30,50]);E3.shk=.09;splashAt(FI.bob.x,FI.bob.z,.9);fishBang();fxTense(1);fxSay('<b style="font-size:20px">咬鉤了！快按「拉！」</b>',1);fishUI()}}
  if(P==='bite'&&t>FI.biteEnd){fxSay('太慢了，魚把餌吃掉溜走了～');fishFlee()}
  if(P==='wait'&&FI.target&&FI.target.mode==='notice'&&t-FI.t0>14&&!FI.hinted){FI.hinted=1;fxSay('魚好像沒興趣，可以再等等，或按「收竿」換個地方',3)}if(P==='wait'&&FI.target&&FI.target.mode==='notice'&&t-FI.t0>40){fxSay('這裡好像沒魚，換個地方拋竿吧');FI.bob=null;FI.target.mode='wander';FI.target=null;FI.phase='ready';fishUI()}
  /* catch: reel → leap → hold */
@@ -3647,7 +3669,14 @@ function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return
  FI.foams=FI.foams.filter(s=>t-s.t0<1.4);for(const s of FI.foams){const k=(t-s.t0)/1.4;gl.uniform1f(u.uA,(1-k)*(1-k)*.5);const r=(.25+k*.55)*s.s;drawMesh(E3.foam,Mx(s.x,waterY(s.x,s.z,t)+.025,s.z,0,0,0,r,1,r))}
  /* fish shadows (soft, 3 layers) */
  for(const f of FI.fishes){const s=FSZ[f.f[3]][0],y=waterY(f.x,f.z,t)+.015,fx=f.x+Math.sin(f.h)*(f.pk||0),fz2=f.z+Math.cos(f.h)*(f.pk||0),wag=Math.sin(f.ph)*(.22+Math.min(.5,(f.v||0)*.8)+(f.mode==='hooked'?.4:0)),bw=Math.sin(f.ph-1)*.06;
-  for(const [k,a] of [[1.16,.08],[1,.1],[.84,.1]]){gl.uniform1f(u.uA,a*f.a);const M=Mx(fx,y,fz2,f.h+bw,0,0,s*k,1,s*k);drawMesh(E3.fshB,M);drawMesh(E3.fshT,M4.mul(M,Mx(0,0,-.8,wag,0,0,1,1,1)))}}
+  for(const [k,a] of [[1.16,.08],[1,.1],[.84,.1]]){gl.uniform1f(u.uA,a*f.a);const M=Mx(fx,y,fz2,f.h+bw,0,0,s*k,1,s*k);drawMesh(E3.fshB,M);drawMesh(E3.fshT,M4.mul(M,Mx(0,0,-.8,wag,0,0,1,1,1)))}
+   if(f.f[2]>=3&&f.mode!=='hooked'){const LG=f.f[2]===4,pu=.5+.5*Math.sin(t*(LG?3.2:2.4)+f.x);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+    if(LG){for(const [k,a] of [[2.3,.22],[1.6,.38]]){gl.uniform1f(u.uA,a*(.6+.4*pu)*f.a);drawMesh(E3.fshG,Mx(fx,y+.01,fz2,f.h+bw,0,0,s*k,1,s*k))}
+     for(let r=0;r<3;r++){const ph=((t*.5+r/3+f.x*.1)%1),rr=s*(.9+ph*1.9);gl.uniform1f(u.uA,(1-ph)*.75*f.a);drawMesh(E3.ringG,Mx(fx,y+.02,fz2,0,0,0,rr,1,rr))}}
+    else{gl.uniform1f(u.uA,(.08+.08*pu)*f.a);drawMesh(E3.fshG,Mx(fx,y+.01,fz2,f.h+bw,0,0,s*1.5,1,s*1.5))}
+    gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    if(t>(f.spk||0)){f.spk=t+(LG?.07:.35);const an=Math.random()*6.28,rd=s*(.4+Math.random()*1.2),C=LG?[[1,.86,.35],[1,.95,.7],[.75,.9,1],[1,.7,.85]][(Math.random()*4)|0]:[.7,.88,1];FI.drops.push({x:fx+Math.cos(an)*rd,y:y+.03,z:fz2+Math.sin(an)*rd,vx:0,vy:(LG?.55:.35)+Math.random()*.4,vz:0,s:LG?.05:.035,c:C,g:0})}}}
  FI.splashes=FI.splashes.filter(sp=>t-sp.t0<1.1);for(const sp of FI.splashes){const k=(t-sp.t0)/1.1,e=1-Math.pow(1-k,2);gl.uniform1f(u.uA,(1-k)*.75);const r=(.18+e*.95)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r,1,r));if(sp.s>.6){gl.uniform1f(u.uA,(1-k)*.4);const r2=(.1+e*.6)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r2,1,r2))}}
  gl.uniform1f(u.uA,1);gl.disable(gl.BLEND);gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);
  /* bobber + line */
@@ -3807,13 +3836,13 @@ function giftCheck(k){const f=frOf(k),h=hearts(f.p);f.g=f.g||{};for(const [item,
 const TIERW={1:52,2:36,3:11,4:.5};
 /* 保底：連續釣 50 隻都沒有傳說魚，之後每多釣一隻傳說機率就往上加；第 100 隻一定是傳說魚 */
 const PITY_SOFT=50,PITY_HARD=100;function pityMul(){const n=S.fpity||0;return n<PITY_SOFT?1:1+(n-PITY_SOFT+1)*.35}
-function tierOdds(boost,night){if((S.fpity||0)>=PITY_HARD-1)return[0,0,0,1];const T={1:TIERW[1],2:TIERW[2],3:TIERW[3]*boost*(night?1.12:1),4:TIERW[4]*boost*(night?1.6:1)*pityMul()};const sum=T[1]+T[2]+T[3]+T[4];return [1,2,3,4].map(k=>T[k]/sum)}
+function tierOdds(boost,night){if((S.fpity||0)>=PITY_HARD-1)return[0,0,0,1];const bt=(S.bait||0)>0?1:0,T={1:TIERW[1],2:TIERW[2],3:TIERW[3]*boost*(night?1.12:1)*(bt?1.8:1),4:TIERW[4]*boost*(night?1.6:1)*pityMul()*(bt?2.5:1)};const sum=T[1]+T[2]+T[3]+T[4];return [1,2,3,4].map(k=>T[k]/sum)}
 function pickSpecies(){const night=curTod()==='night';const boost=RODS[rodRank()][2];const at=isl().at,pool=FISH.filter(f=>(f[4]==='any'||(f[4]==='night')===night)&&(!FISLE[f[0]]||FISLE[f[0]]===at));
  const P=tierOdds(boost,night);let r=Math.random(),tier=4;for(let k=0;k<4;k++){r-=P[k];if(r<=0){tier=k+1;break}}
  let L=pool.filter(f=>f[2]===tier);if(!L.length)L=pool;const W=f=>FISLE[f[0]]?2.5:1;let tot=L.reduce((a,f)=>a+W(f),0),q=Math.random()*tot;for(const f of L){q-=W(f);if(q<=0)return f}return L[0]}
 function newFish(sp){const p=fishSpot();const f=pickSpecies();return{f,x:p.x+(Math.random()-.5)*5,z:p.z+2.2+Math.random()*4.5,h:Math.random()*6.28,sp:.35+Math.random()*.2,mode:'wander',turnT:0}}
 function fishUI(){const P=FI.phase,b=$('fxBtn');const lbl={ready:'拋竿',cast:'…',wait:'收竿',bite:'拉！',quiz:'',reel:'',caught:'',miss:'再拋一次'}[P]||'拋竿';b.textContent=lbl;b.classList.toggle('reelc',P==='wait');const hn=document.querySelector('#fx .fxHint');if(hn)hn.textContent=P==='wait'?'等浮標往下沉、按鈕變紅再按「拉！」・不想等可以先收竿':P==='bite'?'快按！':'點水面也可以拋竿・點柚柚會幫你加油';b.disabled=P==='cast'||P==='quiz'||P==='reel'||P==='caught';b.classList.toggle('hot',P==='bite');b.style.visibility=(P==='quiz'||P==='reel'||P==='caught')?'hidden':'';
- $('fxN').textContent=`今天釣到 ${(S.fday&&S.fday.d===today()?S.fday.n:0)} 條`;$('fxCoin').innerHTML=leafI+`<span class="en">${S.coins}</span>`}
+ $('fxN').textContent=`今天釣到 ${(S.fday&&S.fday.d===today()?S.fday.n:0)} 條${S.bait>0?`・🪱×${S.bait}`:''}`;$('fxCoin').innerHTML=leafI+`<span class="en">${S.coins}</span>`}
 function fxSay(h,sec=2.6){const e=$('fxMsg');e.innerHTML=h;e.classList.add('on');clearTimeout(fxSay.t);fxSay.t=setTimeout(()=>e.classList.remove('on'),sec*1000)}
 function openFishing(){if(!E3.ok){toast('這台裝置不支援 3D，沒辦法釣魚');return}if(!$('ov').hidden)closeOv();$('cmenu').hidden=true;$('cbub').hidden=true;
  $('fx').hidden=false;document.body.style.overflow='hidden';$('fxCv').appendChild(E3.cv);E3.where='fish';E3.dirty=true;E3.tod=null;
@@ -3849,13 +3878,13 @@ function askFishQ(pick){const Q=FI.q,w=pick.w,ob=st(w.id).b||0,rr=Math.random(),
  clearTimeout(FI.qt);FI.qt=setTimeout(()=>fishAnswer(pick,false,null),T*1000);
  $('fxQ').querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{clearTimeout(FI.qt);$('fxQ').querySelectorAll('[data-fo]').forEach(x=>{x.disabled=true;if(x.dataset.fo===w.id)x.classList.add('ok')});const ok=b.dataset.fo===w.id;if(!ok)b.classList.add('no');fishAnswer(pick,ok,(performance.now()-t0)/1000)})}
 function fishAnswer(pick,ok,sec){const w=pick.w,t=now(),o=S.words[w.id]||{};S.days[today()]=(S.days[today()]||0)+1;
- if(ok){sfx('ok');vib(25);track('ok');
+ if(ok){sfx('ok');vib(25);track('ok');if(o.l)o.hk=(o.hk||0)+1;
   if(pick.isNew&&!o.b){S.words[w.id]=Object.assign(o,{b:1,due:t+DAY,n:1,l:0,at:t});S.newDays[today()]=newToday()+1;track('new');landmarks();E3.dirty=true}
   else if(o.b&&o.due<=t){o.b=Math.min(6,o.b+1);o.due=t+IV[o.b]*DAY;o.n=(o.n||0)+1;track('water')}else if(o.b){o.n=(o.n||0)+1;o.fk=(o.fk||0)+1}
   FI.q.done++;if(FI.q.done<FI.q.need){fishTug();setTimeout(nextFishQ,700);return}
   setTimeout(()=>{$('fxQ').hidden=true;reelIn()},650)}
- else{sfx('no');vib([30,40,30]);FI.rodV-=4;if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.8);fxTense(0);{const F=fqState();if(!F.retry.some(x=>x.id===w.id))F.retry.push({id:w.id,at:F.n+3})}if(o.b){o.l=(o.l||0)+1;if(o.due<=t){o.b=Math.max(1,o.b-1);o.due=t+DAY}else{if(o.b>2)o.b--;o.due=Math.min(o.due||t,t+4*36e5)}}
-  $('fxQ').innerHTML=`<div class="fq-p"><b style="font-size:20px">魚溜走了…</b><div style="margin-top:6px">正確答案：<b class="en" style="font-size:20px">${esc(w.w)}</b>　${esc(w.zh)}</div>${tipHTML(w)}</div><button class="btn" id="fqOk">再釣一次</button>`;say(w.w);
+ else{sfx('no');vib([30,40,30]);FI.rodV-=4;if(FI.bob)splashAt(FI.bob.x,FI.bob.z,.8);fxTense(0);{const F=fqState();if(!F.retry.some(x=>x.id===w.id))F.retry.push({id:w.id,at:F.n+3})}if(o.b){o.l=(o.l||0)+1;o.hk=0;if(o.due<=t){o.b=Math.max(1,o.b-1);o.due=t+DAY}else{if(o.b>2)o.b--;o.due=Math.min(o.due||t,t+4*36e5)}}
+  $('fxQ').innerHTML=`<div class="fq-p">${(sfx('escape'),'')}<b style="font-size:20px">魚溜走了…</b><div style="margin-top:6px">正確答案：<b class="en" style="font-size:20px">${esc(w.w)}</b>　${esc(w.zh)}</div>${tipHTML(w)}</div><button class="btn" id="fqOk">再釣一次</button>`;say(w.w);
   $('fqOk').onclick=()=>{$('fxQ').hidden=true;fishFlee();fishUI()}}
  save()}
 function dexSheet(){S.dex=S.dex||{};const got=FISH.filter(f=>S.dex[f[0]]).length;
