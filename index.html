@@ -1398,7 +1398,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.18-1749';
+const APP_VER='2026.12.18-1800';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -3582,7 +3582,7 @@ function reelIn(){const f=FI.target;if(!f){caught();return}const p=fishSpot();FI
  FI.catchAnim={t0:E3.time,x0:FI.hook.x,z0:FI.hook.z,x1:p.x+.15,z1:p.z+1.25,f:f.f,leap:null,held:null};sfx('reel');vib([20,30,20,30,20,30,20]);
  const i=FI.fishes.indexOf(f);if(i>=0)FI.fishes.splice(i,1);FI.target=null}
 function fishPay(f){const n=S.fday&&S.fday.d===today()?S.fday.n:0;return Math.max(1,Math.round(f[6]*(n<10?1:n<25?.5:.25)))}
-function caught(){fxTense(0);FI.bob=null;FI.hook=null;FI.cast=null;const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
+function caught(){fxTense(0);try{const cf=FI.catchAnim&&FI.catchAnim.f||FI.target&&FI.target.f;if(cf){if(cf[2]===4)S.fpity=0;else{S.fpity=(S.fpity||0)+1;if(S.fpity===PITY_SOFT)setTimeout(()=>toast('🌊 深海好像有大傢伙在游動…傳說魚出現的機率變高了！'),2500)}}}catch(e){}FI.bob=null;FI.hook=null;FI.cast=null;const f=FI.catchAnim.f,sz=FSZ[f[3]],len=Math.round(sz[1]+Math.random()*(sz[2]-sz[1]));S.dex=S.dex||{};const d=S.dex[f[0]]||{n:0,max:0},isNewDex=!d.n,rec=len>d.max&&d.n>0;d.n++;d.max=Math.max(d.max,len);S.dex[f[0]]=d;
  S.fday=S.fday&&S.fday.d===today()?S.fday:{d:today(),n:0};const pay=fishPay(f),cut=pay<f[6];S.coins+=pay;S.fday.n++;S.tot=S.tot||{};S.tot.fish=(S.tot.fish||0)+1;track('fish');save();FI.fishes.push(newFish());
  if(f[2]>=3)leaves(22);
  const words=(FI.q?FI.q.words:[]),full=`<div class="fq-c${f[2]===4?' lgc':''}">${f[2]===4?'<div class="lgbadge">✦ 傳說 ✦</div>':''}<div class="fq-fish r${f[2]}"><i></i><i></i><i></i>${f[2]===4?(()=>{let u='';try{u=thumb('fish:'+f[0])}catch(e){}return u?`<img src="${u}" alt="" style="width:230px;position:relative;z-index:1">`:fishSvg(f,210)})():fishSvg(f,170)}</div><div class="stars">${'★'.repeat(f[2])}<span>${'★'.repeat(4-f[2])}</span></div><h2 style="margin:2px 0;color:var(--ink);text-shadow:none">${f[1]}</h2>
@@ -3805,7 +3805,9 @@ function giftCheck(k){const f=frOf(k),h=hearts(f.p);f.g=f.g||{};for(const [item,
 
 /* 先抽稀有度，再在那個稀有度裡平均抽一種魚：白天、晚上的傳說機率一樣穩定，不會因為晚上傳說魚種類多就特別好釣 */
 const TIERW={1:52,2:36,3:11,4:.5};
-function tierOdds(boost,night){const T={1:TIERW[1],2:TIERW[2],3:TIERW[3]*boost*(night?1.12:1),4:TIERW[4]*boost*(night?1.6:1)};const sum=T[1]+T[2]+T[3]+T[4];return [1,2,3,4].map(k=>T[k]/sum)}
+/* 保底：連續釣 50 隻都沒有傳說魚，之後每多釣一隻傳說機率就往上加；第 100 隻一定是傳說魚 */
+const PITY_SOFT=50,PITY_HARD=100;function pityMul(){const n=S.fpity||0;return n<PITY_SOFT?1:1+(n-PITY_SOFT+1)*.35}
+function tierOdds(boost,night){if((S.fpity||0)>=PITY_HARD-1)return[0,0,0,1];const T={1:TIERW[1],2:TIERW[2],3:TIERW[3]*boost*(night?1.12:1),4:TIERW[4]*boost*(night?1.6:1)*pityMul()};const sum=T[1]+T[2]+T[3]+T[4];return [1,2,3,4].map(k=>T[k]/sum)}
 function pickSpecies(){const night=curTod()==='night';const boost=RODS[rodRank()][2];const at=isl().at,pool=FISH.filter(f=>(f[4]==='any'||(f[4]==='night')===night)&&(!FISLE[f[0]]||FISLE[f[0]]===at));
  const P=tierOdds(boost,night);let r=Math.random(),tier=4;for(let k=0;k<4;k++){r-=P[k];if(r<=0){tier=k+1;break}}
  let L=pool.filter(f=>f[2]===tier);if(!L.length)L=pool;const W=f=>FISLE[f[0]]?2.5:1;let tot=L.reduce((a,f)=>a+W(f),0),q=Math.random()*tot;for(const f of L){q-=W(f);if(q<=0)return f}return L[0]}
