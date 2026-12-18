@@ -1292,7 +1292,7 @@ function fixHome(st){/* 小屋只能有一間：多的拿掉，沒擺在島上�
 try{if(fixHome(S))saveLocal()}catch(e){}
 function save(){try{lexSweep()}catch(e){}fixHome(S);ecoBump();S.upd=now();saveLocal();if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 async function flush(){if(!DB)return;if(saving){again=true;return}saving=true;
- try{ecoBump();let W=S;if(DB.get){let C=null;try{C=await DB.get()}catch(e){}if(C&&!sameData(C,S)){W=mergeStates(S,C,true);if(!sameData(W,S)){if(SS||FC||MG||placing||!$('room').hidden){saving=false;clearTimeout(saveT);saveT=setTimeout(flush,4000);return}applyMerged(W,'同步');W=S}}}W.ecoBase=W.ecoT;if(W===S)saveLocal();const st=JSON.stringify(W);if(st.length>950000)throw new Error('too big');await DB.set({state:st,upd:W.upd||now()});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
+ try{ecoBump();let W=S;if(DB.get){let C=null;try{C=await DB.get()}catch(e){}if(C&&!sameData(C,S)){W=mergeStates(S,C,true);if(!sameData(W,S)){if(SS||FC||MG||placing||!$('room').hidden){saving=false;clearTimeout(saveT);saveT=setTimeout(flush,4000);return}applyMerged(W,'同步');W=S}}}W.ecoBase=W.ecoT;W.ecoBaseC=+W.coins||0;if(W===S)saveLocal();const st=JSON.stringify(W);if(st.length>950000)throw new Error('too big');await DB.set({state:st,upd:W.upd||now()});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
  saving=false;if(again){again=false;flush()}}
 
 /* ================= Google 登入＋雲端同步（Firebase） ================= */
@@ -1318,7 +1318,7 @@ function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);const 
  R.words=R.words||{};for(const [id,o] of Object.entries(O.words||{})){const r=R.words[id];if(!r||(o.b||0)>(r.b||0)||((o.b||0)===(r.b||0)&&(o.n||0)>(r.n||0)))R.words[id]=clone(o)}
  if(!EO){const ia=itemsOf(R),ib=itemsOf(O);R.inv=R.inv||{};for(const [k,n] of Object.entries(ib)){const d=n-(ia[k]||0);if(d>0)R.inv[k]=(R.inv[k]||0)+d}
  const fa=furnOf(R),fb=furnOf(O);if(Object.keys(fb).length){R.room=R.room||{items:[],inv:{}};R.room.inv=R.room.inv||{};for(const [k,n] of Object.entries(fb)){const d=n-(fa[k]||0);if(d>0)R.room.inv[k]=(R.room.inv[k]||0)+d}}
- R.coins=Math.max(+A.coins||0,+B.coins||0)}R.best=Math.max(+A.best||0,+B.best||0);
+ if(lin&&A.ecoBaseC!=null){/* 兩邊都改過：以上次同步時的柚子幣為基準，把兩邊各自賺的、花的都算進去，不會因為合併又把花掉的錢補回來 */R.coins=Math.max(0,Math.round((+A.coins||0)+(+B.coins||0)-A.ecoBaseC))}else if(lin){R.coins=+((ta>=tb?A:B).coins)||0}else R.coins=Math.max(+A.coins||0,+B.coins||0)}R.best=Math.max(+A.best||0,+B.best||0);
  if((O.lastStudy||'')>(R.lastStudy||'')||((O.lastStudy||'')===(R.lastStudy||'')&&(O.streak||0)>(R.streak||0))){R.streak=O.streak;R.lastStudy=O.lastStudy}
  for(const k of ['days','newDays','ext','tot','dex','unl','badges','msc','trophyAt']){const a=R[k]||{},b=O[k]||{};if(typeof a!=='object'||typeof b!=='object')continue;for(const [kk,v] of Object.entries(b)){const x=a[kk];if(x==null)a[kk]=clone(v);else if(typeof v==='number'&&typeof x==='number')a[kk]=Math.max(x,v);else if(k==='dex'&&typeof v==='object'){a[kk]={n:Math.max(x.n||0,v.n||0),max:Math.max(x.max||0,v.max||0)}}}if(R[k]!==undefined||Object.keys(a).length)R[k]=a}
  if(O.home&&R.home&&(O.home.lv||0)>(R.home.lv||0))R.home=clone(O.home);if(O.home&&!R.home)R.home=clone(O.home);
@@ -1398,7 +1398,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.17-1714';
+const APP_VER='2026.12.18-1749';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
