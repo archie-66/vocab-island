@@ -1452,7 +1452,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.18-1841';
+const APP_VER='2026.12.22-0904';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -3687,11 +3687,25 @@ function buildFishMesh(f){const g=Geo(),[fam,o={}]=FSHAPE[f[0]]||['fish',{H:15}]
  return g}
 
 /* ---------- 網格、粒子 ---------- */
+function rareGlow(gl,u,f,x,y,z,s,t){const LG=f.f[2]===4,A=f.a||1,pu=.5+.5*Math.sin(t*(LG?2.2:1.8)+f.x*3);gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
+ const NT=(TOD[curTod()]||{}).night>.5,GB=NT?1.6:1;if(LG){gl.blendFunc(gl.DST_COLOR,gl.ZERO);if(!NT)drawMesh(E3.lgTint,Mx(x,y+.035,z,0,0,0,s*3,1,s*3));
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.uniform1f(u.uA,(.3+.14*pu)*A*GB);drawMesh(E3.lgGlow,Mx(x,y+.04,z,0,0,0,s*2.3,1,s*2.3));
+  gl.uniform1f(u.uA,(.13+.08*pu)*A*GB);drawMesh(E3.lgRay,Mx(x,y+.042,z,t*.25,0,0,s*1.9,1,s*1.9));gl.uniform1f(u.uA,(.09+.06*(1-pu))*A);drawMesh(E3.lgRay,Mx(x,y+.043,z,-t*.18+.26,0,0,s*1.45,1,s*1.45));
+  for(let r=0;r<2;r++){const ph=(t*.32+r*.5+f.x*.07)%1,rr=s*(1+ph*2.6);gl.uniform1f(u.uA,Math.pow(1-ph,1.5)*Math.min(1,ph*6)*.4*A);drawMesh(E3.lgRing,Mx(x,y+.045,z,0,0,0,rr,1,rr))}
+  if(t>(f.spk||0)){f.spk=t+.13;const an=Math.random()*6.28,rd=s*(.5+Math.random()*1.8),C=[[1,.9,.55],[1,1,.92],[1,.78,.86],[.8,.92,1]][(Math.random()*4)|0];FI.drops.push({x:x+Math.cos(an)*rd,y:y+.06+Math.random()*.12,z:z+Math.sin(an)*rd,vx:0,vy:.12,vz:0,s:.06+Math.random()*.05,c:C,g:0,k:1+Math.random()*.99})}
+  if(t>(f.bub||0)){f.bub=t+.5;const an=Math.random()*6.28;FI.drops.push({x:x+Math.cos(an)*s*.5,y:y+.03,z:z+Math.sin(an)*s*.5,vx:0,vy:.3,vz:0,s:.025,c:[1,.95,.75],g:0})}}
+ else{gl.blendFunc(gl.DST_COLOR,gl.ZERO);if(!NT)drawMesh(E3.rrTint,Mx(x,y+.035,z,0,0,0,s*2,1,s*2));gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.uniform1f(u.uA,(.22+.12*pu)*A*GB);drawMesh(E3.rrGlow,Mx(x,y+.04,z,0,0,0,s*1.7,1,s*1.7));
+  if(t>(f.spk||0)){f.spk=t+.55+Math.random()*.4;const an=Math.random()*6.28,rd=s*(.4+Math.random()*1.1);FI.drops.push({x:x+Math.cos(an)*rd,y:y+.06,z:z+Math.sin(an)*rd,vx:0,vy:.08,vz:0,s:.045,c:[.75,.9,1],g:0,k:1+Math.random()*.99})}}
+ gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.uA,1)}
 function initFishMeshes(){const gl=E3.gl,nv=hex3('#0d2a46');
  const sb=Geo();ell(sb,ID,0,0,.05,.4,.001,.95,nv,0,6,20);E3.fshB=upload(sb);
  const stl=Geo();const T=(a,b,c)=>{const i0=vtx(stl,a,[0,1,0],nv,0),i1=vtx(stl,b,[0,1,0],nv,0),i2=vtx(stl,c,[0,1,0],nv,0);stl.i.push(i0,i1,i2)};T([0,0,-.05],[-.34,0,-.58],[0,0,-.36]);T([0,0,-.05],[0,0,-.36],[.34,0,-.58]);E3.fshT=upload(stl);
  const bo=Geo();ell(bo,ID,0,.05,0,.075,.065,.075,hex3('#ff5a4e'),0,8,14);cyl(bo,ID,0,.0,0,.078,.078,.022,COL.white,0,16);ell(bo,ID,0,-.02,0,.07,.06,.07,COL.white,0,8,14);cyl(bo,ID,0,.1,0,.01,.008,.09,hex3('#333'),0,12);ell(bo,ID,0,.195,0,.016,.016,.016,hex3('#ffd54f'),-1,6,8);E3.bob=upload(bo);
- const rg=Geo();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,b=(i+1)/32*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.88,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.88,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);{const gg=Geo(),GC=[1,.78,.25];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,b=(i+1)/40*Math.PI*2,P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(gg,P(.8,a),[0,1,0],GC.map(v=>v*.3),-2),i1=vtx(gg,P(1,a),[0,1,0],GC,-2),i2=vtx(gg,P(1,b),[0,1,0],GC,-2),i3=vtx(gg,P(.8,b),[0,1,0],GC.map(v=>v*.3),-2);gg.i.push(i0,i1,i2,i0,i2,i3)}E3.ringG=upload(gg);const gb=Geo();ell(gb,ID,0,0,.05,.4,.001,.95,[1,.82,.35],-2,6,20);E3.fshG=upload(gb)}
+ const rg=Geo();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,b=(i+1)/32*Math.PI*2;const P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(rg,P(.88,a),[0,1,0],COL.white,0),i1=vtx(rg,P(1,a),[0,1,0],COL.white,0),i2=vtx(rg,P(1,b),[0,1,0],COL.white,0),i3=vtx(rg,P(.88,b),[0,1,0],COL.white,0);rg.i.push(i0,i1,i2,i0,i2,i3)}E3.ring=upload(rg);{const gg=Geo(),GC=[1,.78,.25];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,b=(i+1)/40*Math.PI*2,P=(r,an)=>[Math.cos(an)*r,0,Math.sin(an)*r];const i0=vtx(gg,P(.8,a),[0,1,0],GC.map(v=>v*.3),-2),i1=vtx(gg,P(1,a),[0,1,0],GC,-2),i2=vtx(gg,P(1,b),[0,1,0],GC,-2),i3=vtx(gg,P(.8,b),[0,1,0],GC.map(v=>v*.3),-2);gg.i.push(i0,i1,i2,i0,i2,i3)}E3.ringG=upload(gg);const gb=Geo();ell(gb,ID,0,0,.05,.4,.001,.95,[1,.82,.35],-2,6,20);E3.fshG=upload(gb);
+  const disc=(cc,ce,fall)=>{const g=Geo(),K=40,RS=[0,.12,.25,.4,.55,.7,.85,1],col=r=>{const w=fall(r);return ce.map((e,i)=>e+(cc[i]-e)*w)};for(let a=0;a<RS.length-1;a++)for(let k=0;k<K;k++){const r0=RS[a],r1=RS[a+1],t0=k/K*6.2832,t1=(k+1)/K*6.2832,P=(r,t)=>[Math.cos(t)*r,0,Math.sin(t)*r],i0=vtx(g,P(r0,t0),[0,1,0],col(r0),-2),i1=vtx(g,P(r1,t0),[0,1,0],col(r1),-2),i2=vtx(g,P(r1,t1),[0,1,0],col(r1),-2),i3=vtx(g,P(r0,t1),[0,1,0],col(r0),-2);g.i.push(i0,i1,i2,i0,i2,i3)}return upload(g)},sm=r=>{const q=1-r*r;return q*q};
+  E3.lgTint=disc([1,.86,.58],[1,1,1],sm);E3.lgGlow=disc([1,.78,.36],[0,0,0],r=>Math.pow(1-r,2.2));E3.rrGlow=disc([.34,.62,.9],[0,0,0],r=>Math.pow(1-r,2));E3.rrTint=disc([.92,.97,1],[1,1,1],sm);
+  E3.lgRing=disc([1,.84,.5],[0,0,0],r=>Math.max(0,1-Math.abs(r-.9)/.1));
+  {const g=Geo(),n=12;for(let k=0;k<n;k++){const a=k/n*6.2832,w=k%2?.035:.06,L=k%2?.65:1,c0=[1,.86,.5].map(v=>v*(k%2?.6:1)),i0=vtx(g,[Math.cos(a-w)*.16,0,Math.sin(a-w)*.16],[0,1,0],c0,-2),i1=vtx(g,[Math.cos(a)*L,0,Math.sin(a)*L],[0,1,0],[0,0,0],-2),i2=vtx(g,[Math.cos(a+w)*.16,0,Math.sin(a+w)*.16],[0,1,0],c0,-2),i3=vtx(g,[0,0,0],[0,1,0],[0,0,0],-2);g.i.push(i0,i1,i2,i3,i0,i2)}E3.lgRay=upload(g)}}
  const fm=Geo();ell(fm,ID,0,0,0,1,.001,1,COL.white,0,6,20);E3.foam=upload(fm);
  const rod=Geo();cyl(rod,ID,0,0,0,.024,.009,1.4,hex3('#a27a52'),0,12);cyl(rod,ID,0,0,0,.03,.028,.32,hex3('#5b6fa8'),0,12);ell(rod,ID,.04,.2,0,.035,.045,.03,hex3('#c9ccd6'),0,8,10);for(const y of[.6,.95,1.25])ell(rod,ID,0,y,.02,.012,.012,.008,hex3('#e0e0e0'),0,6,8);E3.rod=upload(rod);
  const gold=Geo();cyl(gold,ID,0,0,0,.024,.009,1.4,hex3('#f2c14e'),0,12);cyl(gold,ID,0,0,0,.03,.028,.32,hex3('#b04a4a'),0,12);ell(gold,ID,.04,.2,0,.035,.045,.03,hex3('#fff2b0'),0,8,10);E3.rodG=upload(gold);
@@ -3786,13 +3800,8 @@ function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return
  /* fish shadows (soft, 3 layers) */
  for(const f of FI.fishes){const s=FSZ[f.f[3]][0],y=waterY(f.x,f.z,t)+.015,fx=f.x+Math.sin(f.h)*(f.pk||0),fz2=f.z+Math.cos(f.h)*(f.pk||0),wag=Math.sin(f.ph)*(.22+Math.min(.5,(f.v||0)*.8)+(f.mode==='hooked'?.4:0)),bw=Math.sin(f.ph-1)*.06;
   for(const [k,a] of [[1.16,.08],[1,.1],[.84,.1]]){gl.uniform1f(u.uA,a*f.a);const M=Mx(fx,y,fz2,f.h+bw,0,0,s*k,1,s*k);drawMesh(E3.fshB,M);drawMesh(E3.fshT,M4.mul(M,Mx(0,0,-.8,wag,0,0,1,1,1)))}
-   if(f.f[2]>=3&&f.mode!=='hooked'){const LG=f.f[2]===4,pu=.5+.5*Math.sin(t*(LG?3.2:2.4)+f.x);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-    if(LG){for(const [k,a] of [[2.3,.22],[1.6,.38]]){gl.uniform1f(u.uA,a*(.6+.4*pu)*f.a);drawMesh(E3.fshG,Mx(fx,y+.01,fz2,f.h+bw,0,0,s*k,1,s*k))}
-     for(let r=0;r<3;r++){const ph=((t*.5+r/3+f.x*.1)%1),rr=s*(.9+ph*1.9);gl.uniform1f(u.uA,(1-ph)*.75*f.a);drawMesh(E3.ringG,Mx(fx,y+.02,fz2,0,0,0,rr,1,rr))}}
-    else{gl.uniform1f(u.uA,(.08+.08*pu)*f.a);drawMesh(E3.fshG,Mx(fx,y+.01,fz2,f.h+bw,0,0,s*1.5,1,s*1.5))}
-    gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    if(t>(f.spk||0)){f.spk=t+(LG?.07:.35);const an=Math.random()*6.28,rd=s*(.4+Math.random()*1.2),C=LG?[[1,.86,.35],[1,.95,.7],[.75,.9,1],[1,.7,.85]][(Math.random()*4)|0]:[.7,.88,1];FI.drops.push({x:fx+Math.cos(an)*rd,y:y+.03,z:fz2+Math.sin(an)*rd,vx:0,vy:(LG?.55:.35)+Math.random()*.4,vz:0,s:LG?.05:.035,c:C,g:0})}}}
+   if(f.f[2]>=3&&f.mode!=='hooked')rareGlow(gl,u,f,fx,y,fz2,s,t)}
+ gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(u.uA,1);
  FI.splashes=FI.splashes.filter(sp=>t-sp.t0<1.1);for(const sp of FI.splashes){const k=(t-sp.t0)/1.1,e=1-Math.pow(1-k,2);gl.uniform1f(u.uA,(1-k)*.75);const r=(.18+e*.95)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r,1,r));if(sp.s>.6){gl.uniform1f(u.uA,(1-k)*.4);const r2=(.1+e*.6)*sp.s;drawMesh(E3.ring,Mx(sp.x,waterY(sp.x,sp.z,t)+.03,sp.z,0,0,0,r2,1,r2))}}
  gl.uniform1f(u.uA,1);gl.disable(gl.BLEND);gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);
  /* bobber + line */
@@ -3808,7 +3817,7 @@ function fishFrame(t,dt,mo){const gl=E3.gl,u=E3.pm.u;if(E3.where!=='fish')return
  if(fishPos){const f=C.f,s=(.6+FSZ[f[3]][0]*.38)*(f[2]===4?1.75:f[2]===3?1.18:1);drawMesh(fishMesh(f),Mx(fishPos[0],fishPos[1],fishPos[2],fishPos[3],fishPos[4],fishPos[5],s,s,s))}
  /* droplets (point sprites) */
  const D=FI.drops;for(let i=D.length-1;i>=0;i--){const d=D[i];d.vy-=(d.g??7)*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;if(d.g===0){d.life=(d.life||0)+dt;if(d.life>.9)D.splice(i,1)}else if(d.y<waterY(d.x,d.z,t)-.02&&d.vy<0)D.splice(i,1)}
- if(D.length){const A=E3.dropArr;for(let i=0;i<D.length;i++){const d=D[i],o=i*8,fade=d.g===0?1-(d.life||0)/.9:1;A[o]=d.x;A[o+1]=d.y;A[o+2]=d.z;A[o+3]=d.c[0]*fade;A[o+4]=d.c[1]*fade;A[o+5]=d.c[2]*fade;A[o+6]=d.s*2.2;A[o+7]=0}
+ if(D.length){const A=E3.dropArr;for(let i=0;i<D.length;i++){const d=D[i],o=i*8,fade=d.g===0?1-(d.life||0)/.9:1,cf=d.k?1:fade,sf=d.k?Math.sin(Math.PI*Math.min(1,(d.life||0)/.9)):1;A[o]=d.x;A[o+1]=d.y;A[o+2]=d.z;A[o+3]=d.c[0]*cf;A[o+4]=d.c[1]*cf;A[o+5]=d.c[2]*cf;A[o+6]=d.s*2.2*sf;A[o+7]=d.k||0}
   gl.useProgram(E3.pp.p);const pu=E3.pp.u;gl.uniformMatrix4fv(pu.uVP,false,E3.VP);gl.uniform1f(pu.uT,t);gl.uniform1f(pu.uS,E3.cv.height*.5/Math.tan(.475));gl.uniform1f(pu.uNight,0);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindBuffer(gl.ARRAY_BUFFER,E3.dropBuf);gl.bufferData(gl.ARRAY_BUFFER,A.subarray(0,D.length*8),gl.DYNAMIC_DRAW);gl.disableVertexAttribArray(3);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);
