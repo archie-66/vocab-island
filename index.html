@@ -650,6 +650,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 .smdot{width:30px;height:30px;border-radius:50%;border:3px solid;flex:none}
 .smtx{flex:1;display:flex;flex-direction:column;min-width:0}.smtx b{font-size:15px}.smtx em{font-style:normal;font-size:11px;color:#fff;background:#ff8a5c;border-radius:99px;padding:1px 8px;margin-left:4px}.smtx small{font-size:12px;color:#8a7a6a}
 .smst{font-weight:900;color:#2f8fb0;display:flex;align-items:center;gap:3px;font-size:13px}.smst .ico{width:16px;height:16px}
+#sh .center .btn{flex-direction:row;gap:6px}#sh .center .btn .ico{margin:0}
 </style>
 </head>
 <body>
@@ -1781,7 +1782,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.30-1516';
+const APP_VER='2026.12.30-1549';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
