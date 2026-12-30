@@ -132,7 +132,7 @@ html.night .isname,html.night h2{color:#fff8dc}
 .cal i.td{outline:2px solid var(--orange)}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
-.nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:26px;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.15);width:100%;max-width:520px}
+.nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:26px;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.15);width:100%;max-width:400px}
 .nav button{border:0;background:transparent;border-radius:20px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer;min-height:52px}
 .nav button svg{width:26px;height:26px}
 .nav button[aria-current]{background:var(--yellow);color:#5b4636}
@@ -549,7 +549,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 .pop{animation:pp .28s}
 @keyframes pp{from{transform:scale(.7);opacity:0}}
 .sync{font-size:12px;color:#fff;opacity:.9;text-align:center;margin-top:10px}
-@media(min-width:900px){.wrap{max-width:920px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.shop{grid-template-columns:repeat(4,minmax(0,1fr))}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas .agrp{grid-column:1/-1}.nav div{max-width:560px}.ovw{max-width:720px}}
+@media(min-width:900px){.wrap{max-width:920px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.shop{grid-template-columns:repeat(4,minmax(0,1fr))}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas .agrp{grid-column:1/-1}.nav div{max-width:420px}.ovw{max-width:720px}}
 @media(max-width:420px){.word{font-size:36px}.opt{font-size:16px;min-height:64px}.stats b{font-size:19px}.mode{min-height:120px}}
 @media(prefers-reduced-motion:reduce){#sea,.wv,.foam,.foam2,.boat,.sway,.cloud,.bird,.bf1,.bf2,.bf3,.wing,.tw,.ff,.blink,.talk .cp,.drop,.bob,.wiggle,.leafb,.shake,.pop{animation:none!important}.wk{transition:none}.fci,#sh,.prog i{transition:none}.leafb{display:none}}
 </style>
@@ -1639,7 +1639,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.30-0842';
+const APP_VER='2026.12.30-1117';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
