@@ -618,7 +618,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 @media(min-width:900px){.wrap{max-width:920px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.shop{grid-template-columns:repeat(4,minmax(0,1fr))}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas .agrp{grid-column:1/-1}.nav div{max-width:420px}.ovw{max-width:720px}}
 @media(max-width:420px){.word{font-size:36px}.opt{font-size:16px;min-height:64px}.stats b{font-size:19px}.mode{min-height:120px}}
 @media(prefers-reduced-motion:reduce){#sea,.wv,.foam,.foam2,.boat,.sway,.cloud,.bird,.bf1,.bf2,.bf3,.wing,.tw,.ff,.blink,.talk .cp,.drop,.bob,.wiggle,.leafb,.shake,.pop{animation:none!important}.wk{transition:none}.fci,#sh,.prog i{transition:none}.leafb{display:none}}
-.qrow.go{cursor:pointer;border-radius:14px;transition:background .15s}.qrow.go:active{background:rgba(255,155,84,.12)}.qgo{font-size:22px;font-weight:900;color:#ffb07a;margin-left:4px;line-height:1}
+.qrow.go{cursor:pointer;border-radius:14px;transition:background .15s;grid-template-columns:auto minmax(0,1fr) auto auto;padding:6px 6px 6px 0}.qrow.go:active{background:rgba(255,155,84,.12)}.qgo{font-size:22px;font-weight:900;color:#ffb07a;margin-left:4px;line-height:1}
 .fq-hint{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;padding:8px 14px;border:2px dashed #ffc36b;border-radius:99px;background:#fff8e6;color:#b86b00;font:800 13px/1.2 inherit;cursor:pointer}.fq-hint .ico{width:18px;height:18px}.fq-hint span{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:99px;background:#ffb300;color:#fff}.fq-hint:disabled{opacity:.55;cursor:default}.fq-hint.used{opacity:1;border-style:solid;background:#fff1cc}
 .opt.gone{opacity:.18;transform:scale(.94);transition:.25s;pointer-events:none}
 
@@ -651,6 +651,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 .smtx{flex:1;display:flex;flex-direction:column;min-width:0}.smtx b{font-size:15px}.smtx em{font-style:normal;font-size:11px;color:#fff;background:#ff8a5c;border-radius:99px;padding:1px 8px;margin-left:4px}.smtx small{font-size:12px;color:#8a7a6a}
 .smst{font-weight:900;color:#2f8fb0;display:flex;align-items:center;gap:3px;font-size:13px}.smst .ico{width:16px;height:16px}
 #sh .center .btn{flex-direction:row;gap:6px}#sh .center .btn .ico{margin:0}
+@media (max-width:440px){.hcard{flex-wrap:wrap}.hcard>div:nth-child(2){flex:1 1 0;min-width:150px}.hcard>.btn{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -1782,7 +1783,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.30-1549';
+const APP_VER='2026.12.30-1558';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -4530,11 +4531,11 @@ function nextFishQ(){const Q=FI.q;let pick=fishWord(),guard=0;while(Q.words.some
 function askFishQ(pick){const Q=FI.q,w=pick.w,ob=st(w.id).b||0,rr=Math.random(),noL=Date.now()-(FI.noLisT||0)<15*6e4,mode=pick.isNew?'e2z':ob>=2&&rr<.28&&!noL?'lis':rr<.62?'e2z':'z2e',en2zh=mode!=='z2e';const opts=shuf([w].concat(distract(w,en2zh?'zh':'w')));
  $('fxQ').innerHTML=`<div class="fq-h"><b>${Q.need>1?`${['','','大魚','稀有魚','傳說魚'][Q.f[2]]}！答對 ${Q.need} 題才拉得上來（${Q.done+1}/${Q.need}）`:'快！答對就能拉上來'}</b><div class="fq-t"><i id="fqT"></i></div></div>
  <div class="fq-p">${pick.retry?'<div class="fq-rt">'+IC('repeat')+' 剛剛答錯的字，再挑戰一次！</div>':''}${mode==='lis'?`<button class="spk big" id="fqLis" aria-label="再聽一次">${spkI}</button><div class="mut">聽發音，選出意思</div>`:en2zh?`<span class="en" style="font-size:30px;font-weight:900">${esc(w.w)}</span><div class="mut">是什麼意思？</div>`:`<b style="font-size:24px">${esc(w.zh)}</b><div class="mut">英文是哪一個？</div>`}</div>
- <div class="opts">${opts.map(o=>`<button class="opt ${en2zh?'':'en'}" data-fo="${esc(o.id)}">${esc(en2zh?o.zh:o.w)}</button>`).join('')}</div><button class="fq-hint" id="fqHint" ${S.coins<FHINT?'disabled':''}>${IC('spark')} 提示：刪掉兩個錯的、多 5 秒 <span>${leafI}${FHINT}</span></button>${mode==='lis'?'<button class="fq-skipl" id="fqSkipL">'+IC('mute')+' 現在不方便聽，換一題</button>':''}`;
+ <div class="opts">${opts.map(o=>`<button class="opt ${en2zh?'':'en'}" data-fo="${esc(o.id)}">${esc(en2zh?o.zh:o.w)}</button>`).join('')}</div><button class="fq-hint" id="fqHint" ${S.coins<FHINT?'disabled':''}>${IC('spark')} 提示・刪 2 個錯的 +5 秒 <span>${leafI}${FHINT}</span></button>${mode==='lis'?'<button class="fq-skipl" id="fqSkipL">'+IC('mute')+' 現在不方便聽，換一題</button>':''}`;
  if(mode==='lis'){say(w.w);$('fqLis').onclick=()=>say(w.w);$('fqSkipL').onclick=()=>{clearTimeout(FI.qt);sfx('tap');FI.noLisT=Date.now();toast('好，接下來 15 分鐘先不出聽力題');try{speechSynthesis.cancel()}catch(e){}nextFishQ()}}
  const T=pick.isNew?12:mode==='lis'?11:9,t0=performance.now();const bar=$('fqT');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition=`width ${T}s linear`;bar.style.width='0%';
  clearTimeout(FI.qt);FI.qt=setTimeout(()=>fishAnswer(pick,false,null),T*1000);
- $('fqHint').onclick=()=>{if(pick.hint)return;if(S.coins<FHINT){sfx('no');return toast(`柚子幣不夠，提示要 ${FHINT}`)}S.coins-=FHINT;pick.hint=1;save();sfx('coin');const wr=shuf([...$('fxQ').querySelectorAll('[data-fo]')].filter(x=>x.dataset.fo!==w.id)).slice(0,2);wr.forEach(x=>{x.disabled=true;x.classList.add('gone')});const el=(performance.now()-t0)/1000,rem=Math.max(1,T-el)+5;clearTimeout(FI.qt);FI.qt=setTimeout(()=>fishAnswer(pick,false,null),rem*1000);bar.style.transition='none';bar.style.width=Math.min(100,rem/(T+5)*100)+'%';void bar.offsetWidth;bar.style.transition=`width ${rem}s linear`;bar.style.width='0%';const hb=$('fqHint');hb.disabled=true;hb.classList.add('used');hb.innerHTML=IC('spark')+' 已使用提示（這題答對不會加快複習間隔）';try{fishUI()}catch(e){}};
+ $('fqHint').onclick=()=>{if(pick.hint)return;if(S.coins<FHINT){sfx('no');return toast(`柚子幣不夠，提示要 ${FHINT}`)}S.coins-=FHINT;pick.hint=1;save();sfx('coin');const wr=shuf([...$('fxQ').querySelectorAll('[data-fo]')].filter(x=>x.dataset.fo!==w.id)).slice(0,2);wr.forEach(x=>{x.disabled=true;x.classList.add('gone')});const el=(performance.now()-t0)/1000,rem=Math.max(1,T-el)+5;clearTimeout(FI.qt);FI.qt=setTimeout(()=>fishAnswer(pick,false,null),rem*1000);bar.style.transition='none';bar.style.width=Math.min(100,rem/(T+5)*100)+'%';void bar.offsetWidth;bar.style.transition=`width ${rem}s linear`;bar.style.width='0%';const hb=$('fqHint');hb.disabled=true;hb.classList.add('used');hb.innerHTML=IC('spark')+' 已用提示・答對不會拉長複習間隔';try{fishUI()}catch(e){}};
  $('fxQ').querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{clearTimeout(FI.qt);$('fxQ').querySelectorAll('[data-fo]').forEach(x=>{x.disabled=true;if(x.dataset.fo===w.id)x.classList.add('ok')});const ok=b.dataset.fo===w.id;if(!ok)b.classList.add('no');fishAnswer(pick,ok,(performance.now()-t0)/1000)})}
 function fishAnswer(pick,ok,sec){const w=pick.w,t=now(),o=S.words[w.id]||{};S.days[today()]=(S.days[today()]||0)+1;
  if(ok){sfx('ok');vib(25);track('ok');if(o.l)o.hk=(o.hk||0)+1;
