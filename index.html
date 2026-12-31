@@ -1923,7 +1923,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.31-1240';
+const APP_VER='2026.12.31-1246';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2860,7 +2860,7 @@ function addSheet(){
   S.custom.push({id:'c'+now().toString(36)+n,w,zh:m.slice(1).join('，').trim().slice(0,40),pos:'',ex:'',exZh:'',tip:''});n++}
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 /* 禮物碼：程式裡只放雜湊值，看不到原本的碼；每個存檔每組碼只能領一次 */
-const GIFTS={'fd8a19aa984c38e9514f69641ec2b23e37d25ec572b5c00b48af82f1526c92af':20000,'b4c05925b8eef1213beecd192b5ba2db54b2fe96eaad2a404d7805e766fdc41e':20000};let giftBusy=false;
+const GIFTS={'cc552ff1f2e9090317ed55ba69216b9a85aeff4bc6529f35ae060aaba71e1e6d':20000,'fd8a19aa984c38e9514f69641ec2b23e37d25ec572b5c00b48af82f1526c92af':20000,'b4c05925b8eef1213beecd192b5ba2db54b2fe96eaad2a404d7805e766fdc41e':20000};let giftBusy=false;
 async function redeemGift(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return toast('先輸入禮物碼');if(giftBusy)return;giftBusy=true;
  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vocaland:'+c)),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),n=Object.prototype.hasOwnProperty.call(GIFTS,h)?GIFTS[h]:0,k=h.slice(0,12);
   if(!n)return toast('這組禮物碼不對，再檢查一下');if(S.gifts&&S.gifts[k])return toast('這組禮物碼已經領過了');
