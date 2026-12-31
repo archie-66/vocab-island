@@ -1,0 +1,34 @@
+name: 小島自動檢查
+# 每次更新、還有每週一，自動打開網站走過每個畫面，並模擬存檔對帳。沒過的話 GitHub 會通知。
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'scripts/check/**', '.github/workflows/check.yml']
+  schedule:
+    - cron: '23 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 存檔對帳（一台裝置）
+        run: node scripts/check/savecheck.js index.html 400 '{"nd":1,"zero":1}'
+      - name: 存檔對帳（好幾台裝置）
+        run: node scripts/check/savecheck.js index.html 300 '{}'
+      - name: 走過每個畫面
+        run: |
+          sudo apt-get install -y fonts-noto-cjk
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/check/sitecheck.py
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: 截圖, path: check-out }
