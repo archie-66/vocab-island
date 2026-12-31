@@ -1746,7 +1746,7 @@ let S=DEF();
 try{const l=JSON.parse(localStorage.getItem('vocab-island'));if(l&&l.v)S=Object.assign(DEF(),l)}catch(e){}
 let DB=null,saveT=0,saving=false,again=false;
 const saveLocal=()=>{try{localStorage.setItem('vocab-island',JSON.stringify(S))}catch(e){}};
-const ECOK=['tiles','inv','room','home','coins','isl','rod','ext','freeze','cook','buff','vh','rooms','fbag','flock','rods','bait'];const ecoHash=st=>{try{return JSON.stringify(ECOK.map(k=>st[k]===undefined?null:st[k]))}catch(e){return ''}};let ECOH=ecoHash(S);if(S.syncUid&&!('ecoBase' in S)){S.ecoBase=0;S.ecoT=0}
+const ECOK=['tiles','inv','room','home','coins','isl','rod','ext','freeze','cook','buff','vh','rooms','fbag','flock','rods','bait','gifts'];const ecoHash=st=>{try{return JSON.stringify(ECOK.map(k=>st[k]===undefined?null:st[k]))}catch(e){return ''}};let ECOH=ecoHash(S);if(S.syncUid&&!('ecoBase' in S)){S.ecoBase=0;S.ecoT=0}
 function ecoBump(){const h=ecoHash(S);if(h!==ECOH){ECOH=h;S.ecoT=now()}}
 function fixHome(st){/* 小屋只能有一間：多的拿掉，沒擺在島上就放回背包讓你擺 */try{const I=st.isl||{},cur=I.at||'main',sets=[[cur,st.tiles||{}]].concat(Object.entries(I.st||{}).filter(([k])=>k!==cur));let keep=null,n=0;
  const all=[];for(const [isle,T] of sets)for(const [k,v] of Object.entries(T))if(v&&v.t==='h')all.push([isle,T,k]);
@@ -1755,7 +1755,7 @@ function fixHome(st){/* 小屋只能有一間：多的拿掉，沒擺在島上�
 try{if(fixHome(S))saveLocal()}catch(e){}
 function save(){try{lexSweep()}catch(e){}fixHome(S);ecoBump();S.upd=now();saveLocal();if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 async function flush(){if(!DB)return;if(saving){again=true;return}saving=true;
- try{ecoBump();let W=S;if(DB.get){let C=null;try{C=await DB.get()}catch(e){}if(C&&!sameData(C,S)){W=mergeStates(S,C,true);if(!sameData(W,S)){if(SS||FC||MG||placing||!$('room').hidden){saving=false;clearTimeout(saveT);saveT=setTimeout(flush,4000);return}applyMerged(W,'同步');W=S}}}W.ecoBase=W.ecoT;W.ecoBaseC=+W.coins||0;if(W===S)saveLocal();const st=JSON.stringify(W);if(st.length>950000)throw new Error('too big');await DB.set({state:st,upd:W.upd||now()});$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置'}
+ try{ecoBump();let W=S;if(DB.get){const C=await DB.get();if(C)ecoSettle(S,C);if(C&&!sameData(C,S)){W=mergeStates(S,C,true);if(!sameData(W,S)){if(SS||FC||MG||placing||!$('room').hidden){saving=false;clearTimeout(saveT);saveT=setTimeout(flush,4000);return}applyMerged(W,'同步');W=S}}}/* 先記「正在上傳」，確定成功後才記成「已同步」；中途關掉也不會誤以為雲端是新的 */const pt=W.ecoT||0,pc=+W.coins||0,P=Object.assign({},W,{ecoBase:pt,ecoBaseC:pc});delete P.ecoPend;const st=JSON.stringify(P);if(st.length>950000)throw new Error('too big');S.ecoPend={t:pt,c:pc};saveLocal();await DB.set({state:st,upd:W.upd||now()});S.ecoBase=pt;S.ecoBaseC=pc;delete S.ecoPend;saveLocal();$('sync').textContent='已同步到雲端，換裝置也能接著學'}catch(e){$('sync').textContent='雲端同步暫時失敗，進度先存在這台裝置';clearTimeout(saveT);saveT=setTimeout(flush,20000)}
  saving=false;if(again){again=false;flush()}}
 
 /* ================= Google 登入＋雲端同步（Firebase） ================= */
@@ -1771,9 +1771,14 @@ function itemsOf(st){const c={},add=(k,n=1)=>{if(k)c[k]=(c[k]||0)+n};const tl=o=
 function furnOf(st){const c={},R=st.room||{};for(const it of R.items||[])if(it&&it.k)c[it.k]=(c[it.k]||0)+1;for(const [k,n] of Object.entries(R.inv||{}))c[k]=(c[k]||0)+(+n||0);return c}
 function priceOf(k){const a=(typeof SHOP!=='undefined'&&SHOP.find(x=>x[0]===k))||(typeof FURN!=='undefined'&&FURN.find(x=>x[0]===k));return a?(+a[2]||50):50}
 function scoreOf(st){if(!st)return 0;let v=learnedOf(st)*30+(+st.coins||0)+((st.home&&st.home.lv)||0)*200;for(const [k,n] of Object.entries(itemsOf(st)))v+=priceOf(k)*n;for(const [k,n] of Object.entries(furnOf(st)))v+=priceOf(k)*n;return v}
+function ecoSettle(A,B){/* 上次上傳其實有成功、只是沒收到回覆 → 補記；兩邊內容一樣 → 對齊時間 */
+ if(A.ecoPend&&A.ecoPend.t===(B.ecoT||0)){A.ecoBase=A.ecoPend.t;A.ecoBaseC=A.ecoPend.c;delete A.ecoPend}
+ if(ecoHash(A)===ecoHash(B)){A.ecoT=A.ecoBase=B.ecoT||0;A.ecoBaseC=+B.coins||0}}
+const ecoStale=(A,B)=>A.ecoBase!=null&&(B.ecoT||0)<A.ecoBase;/* 雲端比「上次同步」還舊：代表那次沒真的傳上去 */
 function ecoOwner(A,B){/* A=這台裝置，B=雲端。回傳誰的「小島擺設／背包／柚子幣」比較新；兩邊都改過就回傳 null */
  if(ecoHash(A)===ecoHash(B))return A;const tb=B.ecoT||0,ta=A.ecoT||0;
  const hasB=A.ecoBase!==undefined&&A.ecoBase!==null;
+ if(ecoStale(A,B))return null;                    /* 雲端是舊的 → 合併，不能拿舊的蓋掉新的 */
  if(hasB&&(A.ecoT||0)===A.ecoBase)return B;   /* 這台裝置上次同步後沒改過擺設 → 用雲端較新的 */
  if(hasB&&A.ecoBase===tb&&ta>=tb)return A;      /* 雲端上次同步後沒被別台改過 → 用這台剛改的 */
  return null}                                    /* 兩邊都改過 → 合併、什麼都不丟 */
@@ -1781,15 +1786,17 @@ function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);const 
  R.words=R.words||{};for(const [id,o] of Object.entries(O.words||{})){const r=R.words[id];if(!r||(o.b||0)>(r.b||0)||((o.b||0)===(r.b||0)&&(o.n||0)>(r.n||0)))R.words[id]=clone(o)}
  if(!EO){const ia=itemsOf(R),ib=itemsOf(O);R.inv=R.inv||{};for(const [k,n] of Object.entries(ib)){const d=n-(ia[k]||0);if(d>0)R.inv[k]=(R.inv[k]||0)+d}
  const fa=furnOf(R),fb=furnOf(O);if(Object.keys(fb).length){R.room=R.room||{items:[],inv:{}};R.room.inv=R.room.inv||{};for(const [k,n] of Object.entries(fb)){const d=n-(fa[k]||0);if(d>0)R.room.inv[k]=(R.room.inv[k]||0)+d}}
- if(lin&&A.ecoBaseC!=null){/* 兩邊都改過：以上次同步時的柚子幣為基準，把兩邊各自賺的、花的都算進去，不會因為合併又把花掉的錢補回來 */R.coins=Math.max(0,Math.round((+A.coins||0)+(+B.coins||0)-A.ecoBaseC))}else if(lin){R.coins=+((ta>=tb?A:B).coins)||0}else R.coins=Math.max(+A.coins||0,+B.coins||0)}R.best=Math.max(+A.best||0,+B.best||0);
+ if(lin&&ecoStale(A,B)){R.coins=Math.max(+A.coins||0,+B.coins||0)}else if(lin&&A.ecoBaseC!=null){/* 兩邊都改過：以上次同步時的柚子幣為基準，把兩邊各自賺的、花的都算進去，不會因為合併又把花掉的錢補回來 */const m=Math.round((+A.coins||0)+(+B.coins||0)-A.ecoBaseC);R.coins=m>=0?m:Math.max(+A.coins||0,+B.coins||0)}else R.coins=Math.max(+A.coins||0,+B.coins||0)}R.best=Math.max(+A.best||0,+B.best||0);
  if((O.lastStudy||'')>(R.lastStudy||'')||((O.lastStudy||'')===(R.lastStudy||'')&&(O.streak||0)>(R.streak||0))){R.streak=O.streak;R.lastStudy=O.lastStudy}
  for(const k of ['days','newDays','ext','tot','dex','unl','badges','msc','trophyAt']){const a=R[k]||{},b=O[k]||{};if(typeof a!=='object'||typeof b!=='object')continue;for(const [kk,v] of Object.entries(b)){const x=a[kk];if(x==null)a[kk]=clone(v);else if(typeof v==='number'&&typeof x==='number')a[kk]=Math.max(x,v);else if(k==='dex'&&typeof v==='object'){a[kk]={n:Math.max(x.n||0,v.n||0),max:Math.max(x.max||0,v.max||0)}}}if(R[k]!==undefined||Object.keys(a).length)R[k]=a}
  if(O.home&&R.home&&(O.home.lv||0)>(R.home.lv||0))R.home=clone(O.home);if(O.home&&!R.home)R.home=clone(O.home);
  {const RI=R.isl=R.isl||{at:'main',bm:0,seen:0},OI=O.isl||{};RI.bm=Math.max(RI.bm||0,OI.bm||0);RI.seen=Math.max(RI.seen||0,OI.seen||0);RI.b=Object.assign({},OI.b||{},RI.b||{})}
  const cid=new Set((R.custom||[]).map(c=>c.id||c.w));R.custom=(R.custom||[]).concat((O.custom||[]).filter(c=>!cid.has(c.id||c.w)));R.lex=Object.assign({},O.lex||{},R.lex||{});if(R.ytFav||O.ytFav)R.ytFav=(R.ytFav||[]).concat((O.ytFav||[]).filter(x=>!(R.ytFav||[]).some(y=>y.id===x.id)));if(R.auFav||O.auFav)R.auFav=(R.auFav||[]).concat((O.auFav||[]).filter(x=>!(R.auFav||[]).some(y=>y.id===x.id)));
  if((O.freeze||0)>(R.freeze||0))R.freeze=O.freeze;if(RODS.findIndex(r=>r[0]===O.rod)>RODS.findIndex(r=>r[0]===R.rod))R.rod=O.rod;
- for(const [k,v] of Object.entries(O))if(R[k]===undefined)R[k]=clone(v);if(EO){for(const k of ECOK){if(EO[k]===undefined)delete R[k];else R[k]=clone(EO[k])}R.ecoT=EO.ecoT}else R.ecoT=now();R.upd=Math.max(A.upd||0,B.upd||0);return R}
-function sameData(a,b){const strip=o=>{const c=clone(o);for(const k of['upd','syncUid','acct','muPos','ytPos','muTab','lastOpen','zoom','flat'])delete c[k];return JSON.stringify(c)};try{return strip(a)===strip(b)}catch(e){return false}}
+ for(const [k,v] of Object.entries(O))if(R[k]===undefined)R[k]=clone(v);if(EO){for(const k of ECOK){if(EO[k]===undefined)delete R[k];else R[k]=clone(EO[k])}R.ecoT=EO.ecoT}else{R.ecoT=now();if(A.gifts||B.gifts)R.gifts=Object.assign({},B.gifts,A.gifts)}
+ if(lin){R.ecoBase=B.ecoT||0;R.ecoBaseC=+B.coins||0}else for(const k of['ecoBase','ecoBaseC'])if(A[k]===undefined)delete R[k];else R[k]=A[k];/* 救援舊資料時，同步基準要用現在的，不能用舊資料的 */
+ if(A.ecoPend)R.ecoPend=clone(A.ecoPend);else delete R.ecoPend;R.upd=Math.max(A.upd||0,B.upd||0);return R}
+function sameData(a,b){const strip=o=>{const c=clone(o);for(const k of['upd','syncUid','acct','muPos','ytPos','muTab','lastOpen','zoom','flat','ecoPend','ecoBase','ecoBaseC'])delete c[k];return JSON.stringify(c)};try{return strip(a)===strip(b)}catch(e){return false}}
 /* 本機備份：最近 6 份 */
 function pushBackup(label,st){try{let L=[];try{L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]')}catch(e){}const sc=scoreOf(st);try{const B=JSON.parse(localStorage.getItem('vocab-island-best')||'null');if(!B||sc>B.sc)localStorage.setItem('vocab-island-best',JSON.stringify({t:Date.now(),label:'最多東西的時候',sc,st}))}catch(e){}if(L.length&&L[0].sc===sc&&Date.now()-L[0].t<6e5)return;if(label==='每日自動備份'&&L.some(x=>x.label===label&&new Date(x.t).toDateString()===new Date().toDateString()))return;L.unshift({t:Date.now(),label,sc,st});L=L.slice(0,6);while(L.length){try{localStorage.setItem('vocab-island-bks',JSON.stringify(L));break}catch(e){L.pop()}}}catch(e){}}
 function backups(){let L=[];try{L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]')}catch(e){}try{const b=JSON.parse(localStorage.getItem('vocab-island-best')||'null');if(b&&b.st)L.unshift(b)}catch(e){}try{const o=JSON.parse(localStorage.getItem('vocab-island-backup'));if(o&&o.v)L.push({t:o.upd||0,label:'登入前的資料',sc:scoreOf(o),st:o})}catch(e){}return L}
@@ -1805,10 +1812,11 @@ const learnedOf=st=>{try{return Object.values(st.words||{}).filter(o=>o&&o.b>0).
 function applyCloud(obj,merged){CW.skipUntil=Date.now()+2000;if(!merged)pushBackup('套用雲端前',S);if(ONB){ONB=false;closeOv()}const keepFlat=S.flat,su=S.syncUid,ac=S.acct;S=Object.assign(DEF(),obj);S.syncUid=su||obj.syncUid;S.acct=ac||obj.acct;if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;fixHome(S);ECOH=ecoHash(S);saveLocal();try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();if(!merged)toast('已載入雲端進度')}
 async function cloudPull(user,first){const {F,db}=FB,ref=F.doc(db,'users',user.uid);let snap;try{snap=await F.getDoc(ref)}catch(e){$('sync').textContent='雲端暫時連不上，進度先存在這台裝置';return}
  if(!snap.exists()){S.syncUid=user.uid;DB={set:d=>F.setDoc(ref,Object.assign(d,{name:user.displayName||''})),get:async()=>null};flush();return}
+ const PW=x=>!!(x.metadata&&(x.metadata.hasPendingWrites||x.metadata.fromCache));/* 還沒真的寫進雲端的不算 */
  const d=snap.data();let cloudS=null;try{cloudS=JSON.parse(d.state)}catch(e){}
- const setDB=()=>{S.syncUid=user.uid;DB={set:dd=>F.setDoc(ref,Object.assign(dd,{name:user.displayName||''})),get:async()=>{const sn=await F.getDoc(ref);if(!sn.exists())return null;try{return JSON.parse(sn.data().state)}catch(e){return null}}}};
+ const setDB=()=>{S.syncUid=user.uid;DB={set:dd=>F.setDoc(ref,Object.assign(dd,{name:user.displayName||''})),get:async()=>{const sn=await F.getDoc(ref);if(PW(sn))throw new Error('pending');if(!sn.exists())return null;try{return JSON.parse(sn.data().state)}catch(e){return null}}}};
  if(!cloudS){setDB();flush();return}
- setDB();S.syncUid=user.uid;
+ setDB();S.syncUid=user.uid;if(PW(snap))return;ecoSettle(S,cloudS);
  if(sameData(S,cloudS)){$('sync').textContent='已同步到雲端，換裝置也能接著學';return}
  if(!first&&(SS||FC||MG||placing||!$('room').hidden))return;
  const fresh=learnedOf(S)===0&&Object.keys(itemsOf(S)).length<=1&&!(S.coins>0);
@@ -1874,7 +1882,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.31-1156';
+const APP_VER='2026.12.31-1215';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
@@ -2811,7 +2819,7 @@ function addSheet(){
   S.custom.push({id:'c'+now().toString(36)+n,w,zh:m.slice(1).join('，').trim().slice(0,40),pos:'',ex:'',exZh:'',tip:''});n++}
   save();$('aMsg2').textContent=`加入了 ${n} 個字${skip?`，${skip} 個重複的跳過了`:''}。`;if(n){sfx('plant');S.deck='my';save()}if(view==='book')renderBook()}}
 /* 禮物碼：程式裡只放雜湊值，看不到原本的碼；每個存檔每組碼只能領一次 */
-const GIFTS={'fd8a19aa984c38e9514f69641ec2b23e37d25ec572b5c00b48af82f1526c92af':20000};let giftBusy=false;
+const GIFTS={'fd8a19aa984c38e9514f69641ec2b23e37d25ec572b5c00b48af82f1526c92af':20000,'b4c05925b8eef1213beecd192b5ba2db54b2fe96eaad2a404d7805e766fdc41e':20000};let giftBusy=false;
 async function redeemGift(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return toast('先輸入禮物碼');if(giftBusy)return;giftBusy=true;
  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vocaland:'+c)),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),n=Object.prototype.hasOwnProperty.call(GIFTS,h)?GIFTS[h]:0,k=h.slice(0,12);
   if(!n)return toast('這組禮物碼不對，再檢查一下');if(S.gifts&&S.gifts[k])return toast('這組禮物碼已經領過了');
