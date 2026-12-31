@@ -40,7 +40,7 @@ with sync_playwright() as p:
     exe = os.environ.get('CHROME')
     br = p.chromium.launch(executable_path=exe or None, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     for label, w, h in SIZES:
-        pg = br.new_page(viewport={'width': w, 'height': h}); errs = []
+        pg = br.new_page(viewport={'width': w, 'height': h}, service_workers='block'); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.route('**/index.html', lambda r: r.fulfill(body=test, content_type='text/html; charset=utf-8'))
         pg.route(re.compile(r'^https?://(?!127\.0\.0\.1)'), lambda r: r.abort())
