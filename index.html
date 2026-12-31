@@ -1742,15 +1742,19 @@ const spkI='<svg><use href="#s-spk"/></svg>';
 
 /* ================= state ================= */
 const DEF=()=>({v:1,upd:0,coins:0,streak:0,lastStudy:'',lastOpen:'',days:{},newDays:{},goal:10,auto:true,mute:false,deck:'d1',words:{},tiles:{'1_2':{t:'d',k:'palm'},'2_7':{t:'d',k:'palm'}},inv:{},custom:[],best:0,rq:{},island:'',name:'',ext:{},motion:true,zoom:1});
+/* 數字欄位壞掉時修回來（以前的錯會讓 0 變成物件，再加錢就變成「[object Object]20000」這種文字） */
+const NUMK=['coins','bait','freeze','best','streak','fpity'];
+function numOf(v){if(typeof v==='number')return Number.isFinite(v)?v:0;if(typeof v==='string'){const m=v.match(/(\d+)\s*$/);if(m)return +(m[1].length>5?m[1].slice(0,5):m[1])}return 0}
+function fixNum(st){if(!st||typeof st!=='object')return st;for(const k of NUMK){const v=st[k];if(v===undefined)continue;if(typeof v!=='number'||!Number.isFinite(v)||v<0)st[k]=Math.max(0,numOf(v))}for(const k of['rod','lastStudy'])if(st[k]&&typeof st[k]==='object')delete st[k];return st}
 let S=DEF();
-try{const l=JSON.parse(localStorage.getItem('vocab-island'));if(l&&l.v)S=Object.assign(DEF(),l)}catch(e){}
+try{const l=JSON.parse(localStorage.getItem('vocab-island'));if(l&&l.v)S=fixNum(Object.assign(DEF(),l))}catch(e){}
 let DB=null,saveT=0,saving=false,again=false;
 function saveLocal(force){try{if(!force&&(+localStorage.getItem('vocab-island-upd')||0)>(S.upd||0))return false}catch(e){}
  const d=JSON.stringify(S);for(let i=0;i<9;i++){try{localStorage.setItem('vocab-island',d);localStorage.setItem('vocab-island-upd',String(S.upd||0));return true}catch(e){/* 空間滿了：先丟最舊的備份，進度一定要存得進去 */try{const L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]');if(L.length){L.pop();localStorage.removeItem('vocab-island-bks');if(L.length)localStorage.setItem('vocab-island-bks',JSON.stringify(L))}else if(localStorage.getItem('vocab-island-backup'))localStorage.removeItem('vocab-island-backup');else if(localStorage.getItem('vocab-island-best'))localStorage.removeItem('vocab-island-best');else return false}catch(x){try{localStorage.removeItem('vocab-island-bks')}catch(y){}}}}return false}
 /* 同一台裝置開兩個分頁：別的分頁存了新的，這裡馬上跟上 */
 function tabSync(){let N=null;try{if((+localStorage.getItem('vocab-island-upd')||0)<(S.upd||0))return;N=JSON.parse(localStorage.getItem('vocab-island'))}catch(e){return}if(!N||!N.v)return;
  const pl=[].concat(S.ecoPend||[],N.ecoPend||[]).filter((x,i,a)=>x&&a.findIndex(y=>y&&y.t===x.t)===i).sort((x,y)=>x.t-y.t).slice(-8);
- if((N.upd||0)>(S.upd||0)){S=Object.assign(DEF(),N);if(pl.length)S.ecoPend=pl;ECOH=ecoHash(S);try{if(!(SS||FC||MG||placing||!$('room').hidden)){E3.dirty=true;E3.roomDirty=true;renderTop();renderView()}}catch(e){}}
+ if((N.upd||0)>(S.upd||0)){S=fixNum(Object.assign(DEF(),N));if(pl.length)S.ecoPend=pl;ECOH=ecoHash(S);try{if(!(SS||FC||MG||placing||!$('room').hidden)){E3.dirty=true;E3.roomDirty=true;renderTop();renderView()}}catch(e){}}
  else if((N.upd||0)===(S.upd||0)&&N.ecoT===S.ecoT){if((N.ecoBase||0)>(S.ecoBase||0))for(const k of ECOBK)if(N[k]!==undefined)S[k]=N[k];if(pl.length)S.ecoPend=pl}}
 addEventListener('storage',e=>{if(e.key==='vocab-island-upd'||e.key==='vocab-island')tabSync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tabSync();else if(DB&&saveT&&!saving){clearTimeout(saveT);saveT=0;flush()}});
 const ECOBK=['ecoBase','ecoBaseC','ecoBaseM','ecoIds','ecoPend'];
@@ -1763,7 +1767,7 @@ function fixHome(st){/* 小屋只能有一間：多的拿掉，沒擺在島上�
  all.sort((a,b)=>(a[0]==='main'?0:1)-(b[0]==='main'?0:1));for(let i=0;i<all.length;i++){if(i===0){keep=all[i];continue}delete all[i][1][all[i][2]];n++}
  st.inv=st.inv||{};if(keep){if(st.inv.homeicon){delete st.inv.homeicon;n++}}else if((st.inv.homeicon||0)!==1){st.inv.homeicon=1;n++}return n}catch(e){return 0}}
 try{if(fixHome(S))saveLocal()}catch(e){}
-function save(){try{lexSweep()}catch(e){}fixHome(S);ecoBump();S.upd=Math.max(now(),(S.upd||0)+1);saveLocal(1);if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
+function save(){try{lexSweep()}catch(e){}fixNum(S);fixHome(S);ecoBump();S.upd=Math.max(now(),(S.upd||0)+1);saveLocal(1);if(DB){clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 let syncFail=0;
 const inTime=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 const ecoSnap=st=>{const C=st.cook||{};return clone({bait:+st.bait||0,freeze:+st.freeze||0,pan:C.pan||{},dish:C.dish||{},fbag:st.fbag||{},it:itemsOf(st),fu:furnOf(st)})};
@@ -1786,7 +1790,7 @@ async function fbLoad(){if(FB)return FB;const base=`https://www.gstatic.com/fire
  const app=A.initializeApp(FBC),auth=Au.getAuth(app);let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
  try{await Au.setPersistence(auth,Au.browserLocalPersistence)}catch(e){}FB={A,Au,F,app,auth,db};return FB}
 /* ===== 安全同步：兩份資料合併，不再互相覆蓋 ===== */
-const clone=o=>JSON.parse(JSON.stringify(o||{}));
+const clone=o=>o==null?{}:JSON.parse(JSON.stringify(o));/* 0 要還是 0，不能變成空物件 */
 function itemsOf(st){const c={},add=(k,n=1)=>{if(k)c[k]=(c[k]||0)+n};const tl=o=>{for(const v of Object.values(o||{}))if(v&&v.t==='d'&&!v.lm)add(v.k);else if(v&&v.t==='h')add('homeicon')};tl(st.tiles);const I=st.isl||{};for(const o of Object.values(I.st||{}))tl(o);for(const [k,n] of Object.entries(st.inv||{}))add(k,+n||0);return c}
 function furnOf(st){const c={},R=st.room||{};for(const it of R.items||[])if(it&&it.k)c[it.k]=(c[it.k]||0)+1;for(const [k,n] of Object.entries(R.inv||{}))c[k]=(c[k]||0)+(+n||0);for(const r of Object.values(st.rooms||{}))for(const it of(r&&r.items)||[])if(it&&it.k)c[it.k]=(c[it.k]||0)+1;return c}
 function priceOf(k){const a=(typeof SHOP!=='undefined'&&SHOP.find(x=>x[0]===k))||(typeof FURN!=='undefined'&&FURN.find(x=>x[0]===k));return a?(+a[2]||50):50}
@@ -1822,7 +1826,7 @@ function ecoOwner(A,B){/* A=這台裝置，B=雲端。回傳誰的「小島擺�
  if(hasB&&(A.ecoT||0)===A.ecoBase)return B;   /* 這台裝置上次同步後沒改過擺設 → 用雲端較新的 */
  if(hasB&&A.ecoBase===tb&&ta>=tb)return A;      /* 雲端上次同步後沒被別台改過 → 用這台剛改的 */
  return null}                                    /* 兩邊都改過 → 合併、什麼都不丟 */
-function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);
+function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);fixNum(A);fixNum(B);
  if(lin&&(A.rst||0)!==(B.rst||0)){/* 有一邊按過「重置小島」：用重置後的那份，不把舊的加回來 */const a=(A.rst||0)>(B.rst||0),R=clone(a?A:B);R.ecoT=a?ecoNext(A.ecoT,B.ecoT):B.ecoT||0;R.ecoBase=B.ecoT||0;R.ecoBaseC=+B.coins||0;R.ecoBaseM=ecoSnap(B);R.ecoIds=B.ecoIds;delete R.ecoPend;return R}
  const EO=lin?ecoOwner(A,B):null;const sa=scoreOf(A),sb=scoreOf(B),ta=A.ecoT||0,tb=B.ecoT||0,base=EO?EO:((!lin||A.ecoBase!=null)&&ta&&tb&&ta!==tb?(ta>tb?A:B):(sa>=sb?A:B)),oth=base===A?B:A,R=clone(base),O=oth;
  R.words=R.words||{};for(const [id,o] of Object.entries(O.words||{})){const r=R.words[id];if(!r||(o.b||0)>(r.b||0)||((o.b||0)===(r.b||0)&&(o.n||0)>(r.n||0)))R.words[id]=clone(o)}
@@ -1843,7 +1847,7 @@ function mergeStates(A,B,lin){if(!A)return clone(B);if(!B)return clone(A);
 function sameData(a,b){const strip=o=>{const c=clone(o);for(const k of['upd','syncUid','acct','muPos','ytPos','muTab','lastOpen','zoom','flat','ecoPend','ecoBase','ecoBaseC','ecoBaseM','ecoIds'])delete c[k];return JSON.stringify(c)};try{return strip(a)===strip(b)}catch(e){return false}}
 /* 本機備份：最近 6 份 */
 function pushBackup(label,st){try{let L=[];try{L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]')}catch(e){}const sc=scoreOf(st);try{const B=JSON.parse(localStorage.getItem('vocab-island-best')||'null');if(!B||sc>B.sc)localStorage.setItem('vocab-island-best',JSON.stringify({t:Date.now(),label:'最多東西的時候',sc,st}))}catch(e){}if(L.length&&L[0].sc===sc&&Date.now()-L[0].t<6e5)return;if(label==='每日自動備份'&&L.some(x=>x.label===label&&new Date(x.t).toDateString()===new Date().toDateString()))return;L.unshift({t:Date.now(),label,sc,st});L=L.slice(0,6);while(L.length){try{localStorage.setItem('vocab-island-bks',JSON.stringify(L));break}catch(e){L.pop()}}}catch(e){}}
-function backups(){let L=[];try{L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]')}catch(e){}try{const b=JSON.parse(localStorage.getItem('vocab-island-best')||'null');if(b&&b.st)L.unshift(b)}catch(e){}try{const o=JSON.parse(localStorage.getItem('vocab-island-backup'));if(o&&o.v)L.push({t:o.upd||0,label:'登入前的資料',sc:scoreOf(o),st:o})}catch(e){}return L}
+function backups(){let L=[];try{L=JSON.parse(localStorage.getItem('vocab-island-bks')||'[]')}catch(e){}try{const b=JSON.parse(localStorage.getItem('vocab-island-best')||'null');if(b&&b.st)L.unshift(b)}catch(e){}try{const o=JSON.parse(localStorage.getItem('vocab-island-backup'));if(o&&o.v)L.push({t:o.upd||0,label:'登入前的資料',sc:scoreOf(o),st:o})}catch(e){}for(const x of L)fixNum(x.st);return L}
 function stSum(st){const it=itemsOf(st),n=Object.values(it).reduce((a,b)=>a+b,0),f=Object.values(furnOf(st)).reduce((a,b)=>a+b,0);return `學會 ${learnedOf(st)} 字・${st.coins||0} 柚子幣・裝飾 ${n} 個・家具 ${f} 件`}
 function applyMerged(R,why){pushBackup('合併前（'+why+'）',S);applyCloud(R,true)}
 async function rescueSheet(){let cloudS=null;if(USER&&FB){try{const snap=await FB.F.getDoc(FB.F.doc(FB.db,'users',USER.uid));if(snap.exists())cloudS=JSON.parse(snap.data().state)}catch(e){}}
@@ -1853,8 +1857,8 @@ async function rescueSheet(){let cloudS=null;if(USER&&FB){try{const snap=await F
  <p class="mut" style="font-size:12px;margin-top:10px">如果裝飾是在別台裝置（或 iPad 主畫面的小島 App）擺的，請在那裡打開網站並登入同一個 Google 帳號，會自動合併上來。</p><div class="center" style="margin-top:8px"><button class="btn s w" id="rsOk">關閉</button></div>`);
  $('rsOk').onclick=closeSheet;document.querySelectorAll('#sh [data-rs]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.rs];const M=mergeStates(S,r.st);applyMerged(M,'救援');save();closeSheet();toast('合併好了！'+stSum(S));sfx('win')})}
 const learnedOf=st=>{try{return Object.values(st.words||{}).filter(o=>o&&o.b>0).length}catch(e){return 0}};
-function applyCloud(obj,merged){CW.skipUntil=Date.now()+2000;if(!merged)pushBackup('套用雲端前',S);if(ONB){ONB=false;closeOv()}const keepFlat=S.flat,su2=S.upd,su=S.syncUid,ac=S.acct;S=Object.assign(DEF(),obj);S.syncUid=su||obj.syncUid;S.acct=ac||obj.acct;if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;fixHome(S);ECOH=ecoHash(S);S.upd=Math.max(now(),(su2||0)+1,(S.upd||0)+1);saveLocal(1);try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();if(!merged)toast('已載入雲端進度')}
-const cloudOf=sn=>{if(!sn.exists())return null;const raw=sn.data().state;let st=null;try{st=JSON.parse(raw)}catch(e){}return{raw:raw===undefined?null:raw,st}};
+function applyCloud(obj,merged){CW.skipUntil=Date.now()+2000;if(!merged)pushBackup('套用雲端前',S);if(ONB){ONB=false;closeOv()}const keepFlat=S.flat,su2=S.upd,su=S.syncUid,ac=S.acct;S=fixNum(Object.assign(DEF(),obj));S.syncUid=su||obj.syncUid;S.acct=ac||obj.acct;if(keepFlat!=null&&S.flat==null)S.flat=keepFlat;fixHome(S);ECOH=ecoHash(S);S.upd=Math.max(now(),(su2||0)+1,(S.upd||0)+1);saveLocal(1);try{E3.dirty=true;E3.roomDirty=true;applyIsl()}catch(e){}renderTop();renderView();if(!merged)toast('已載入雲端進度')}
+const cloudOf=sn=>{if(!sn.exists())return null;const raw=sn.data().state;let st=null;try{st=fixNum(JSON.parse(raw))}catch(e){}return{raw:raw===undefined?null:raw,st}};
 const PW=x=>!!(x.metadata&&(x.metadata.hasPendingWrites||x.metadata.fromCache));/* 還沒真的寫進雲端的不算 */
 function cloudDB(user){const {F,db}=FB,ref=F.doc(db,'users',user.uid),full=d=>Object.assign(d,{name:user.displayName||''});return{uid:user.uid,
  get:async()=>{const sn=await F.getDoc(ref);if(PW(sn))throw new Error('pending');return cloudOf(sn)},
@@ -1923,7 +1927,7 @@ function capy(m='happy'){const eyes=m==='happy'?'<path d="M38 50q5-5 10 0M72 50q
 
 
 /* ================= 版本更新通知 ================= */
-const APP_VER='2026.12.31-1246';
+const APP_VER='2026.12.31-1251';
 function updCan(){try{return window.top===window&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)}catch(e){return false}}
 async function checkUpdate(manual){if(!updCan()){if(manual)toast('這個版本不需要手動更新');return}
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
